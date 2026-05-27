@@ -20,9 +20,9 @@ We use the **Atomic Design pattern** to isolate layout boundaries and guarantee 
   * `PublicationItem.tsx`: Citation listing for scientific paper logs.
   * `TeamCard.tsx`: Researcher profile cards with status indicators.
 * **Organisms (`src/components/organisms/`)**: Complex components managing independent sections.
-  * `Header.tsx`: Sticky glassmorphism header with theme toggle (dark/light) and mobile accordion.
+  * `Sidebar.tsx`: Unified navigation manager providing a **left-aligned vertical collapsible sidebar** for desktop screens (with expanding accordion sub-menus, dark logo `/lipai_01_preto 1.svg`, and header-aligned icon actions) and a top sticky header bar for mobile drawer menus.
   * `Footer.tsx`: Information columns and monospace copyright stamp.
-  * `HeroSection.tsx`: Core visual brand introduction with glowing accents.
+  * `HeroSection.tsx`: Core visual brand introduction with glowing accents and a prominent `200px` centered colored logo `/lipai_01_cor.png`.
   * `FunderBar.tsx`: Grayscale supporting agency logos with colored hover filters.
   * `MissionSection.tsx` & `UpdatesSection.tsx`: Layout sections wrapping grids.
 * **Templates (`src/components/templates/`)**: Content grids and layout shells.
@@ -44,96 +44,14 @@ The routing is powered by `react-router-dom` using `<HashRouter>` to guarantee c
 
 ---
 
-## How to Integrate TanStack Query (React Query)
+## Core UI & Branding Features
 
-If this application transitions from a fully static model to a dynamic API model, follow these integration steps to configure **TanStack Query** for caching, fetching, and server synchronization:
+This portal incorporates modern, premium responsive layout features matching strict visual design parameters:
 
-### 1. Install Dependencies
-```bash
-bun install @tanstack/react-query
-```
+* **Left Collapsible Vertical Sidebar (`Sidebar.tsx`)**:
+  * **Expanded (`w-64`)**: Displays the dark brand logo `/lipai_01_preto 1.svg`, sitemap label, navigation items with custom outlines, and accordion click sub-menus. The Theme Toggler (icon-only) and Collapse trigger (icon-only) buttons are placed horizontally beside the logo (on its right side).
+  * **Collapsed (`w-20`)**: Hides text descriptions, expand markers, and sub-menus to keep only the compact, centered icons. The logo and the two header buttons automatically re-arrange vertically into a centered column layout (`flex-col items-center gap-3`).
+* **Dark Mode Inversion**: Inside `Logo.tsx`, the dark logo uses the `dark:invert` utility class to ensure `/lipai_01_preto 1.svg` instantly shifts to white in dark mode, maintaining high contrast against dark surface panels.
+* **Centered Colored Logo**: Rendered prominent at `200px` in the center of the Home page Hero banner, creating a beautiful first impression.
 
-### 2. Configure Query Client (`src/main.tsx`)
-Initialize the `QueryClient` and wrap your application in the `QueryClientProvider` to supply the reactive queries caching scope globally:
-
-```tsx
-// src/main.tsx
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { HashRouter } from 'react-router-dom';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import './index.css';
-import App from './App.tsx';
-
-// Create a client
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      refetchOnWindowFocus: false,
-      retry: 1,
-      staleTime: 5 * 60 * 1000, // 5 minutes cache stale
-    },
-  },
-});
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <HashRouter>
-        <App />
-      </HashRouter>
-    </QueryClientProvider>
-  </StrictMode>,
-);
-```
-
-### 3. Replace Mock Database with Custom API Hooks
-Create a hooks folder (e.g. `src/hooks/usePublications.ts`) and execute standard fetches using the `useQuery` hook:
-
-```typescript
-// src/hooks/usePublications.ts
-import { useQuery } from '@tanstack/react-query';
-
-export interface Publication {
-  id: string;
-  title: string;
-  authors: string;
-  source: string;
-  year: number;
-  type: string;
-}
-
-const fetchPublications = async (category: string): Promise<Publication[]> => {
-  const res = await fetch(`https://api.lipai.com/publications?category=${category}`);
-  if (!res.ok) throw new Error('Network error fetching publications');
-  return res.json();
-};
-
-export const usePublications = (category: string) => {
-  return useQuery({
-    queryKey: ['publications', category],
-    queryFn: () => fetchPublications(category),
-  });
-};
-```
-
-### 4. Consume inside Page Components
-Inside components, toggle loading indicators and display server content dynamically:
-
-```tsx
-// src/components/pages/PublicationsPage.tsx snippet
-import { usePublications } from '../../hooks/usePublications';
-
-const { data: publications, isLoading, error } = usePublications('Journal');
-
-if (isLoading) return <div className="text-center py-12">Loading scientific papers...</div>;
-if (error) return <div className="text-red-500">Failed to fetch publications.</div>;
-
-return (
-  <div className="flex flex-col gap-4">
-    {publications.map((pub) => (
-      <PublicationItem key={pub.id} {...pub} />
-    ))}
-  </div>
-);
-```
+* **Branded Favicon**: Linked to `/lipai-mini.png` inside `index.html` to natively display the LIPAI visual crest on browser tabs.
