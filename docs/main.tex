@@ -13,109 +13,110 @@
 \date{28 de maio de 2026}
 \begin{document}
 \maketitle
-\textbf{Ambiente:} Servidor Linux Compartilhado (\texttt{maq3-lipai})
+\textbf{Ambiente:} Servidor Linux Compartilhado (\texttt{maq3-lipai})\\
 \textbf{Hardware:} 1x NVIDIA RTX 4070 Ti, CPU multi-core
-
 
 Este documento descreve uma mudança na arquitetura proposta de gerenciamento de recursos.
 
 \section{Fila em Nível de Aplicação (Pueue)}
 
-  Implementar o \textbf{Pueue}, uma ferramenta de gerenciamento de tarefas por linha de comando, leve e de alta performance, escrita em Rust. Em vez de disputar permissões de usuário com o SO, o Pueue atua como um controlador de tráfego inteligente dentro do nosso ambiente \texttt{tmux} compartilhado. Ele intercepta comandos de execução e os coloca em filas lógicas com limites estritos de paralelização. Ganhamos a capacidade de serializar tarefas pesadas de GPU (executando-as em sequência 24/7) enquanto permitimos a paralelização segura de tarefas de processamento de dados limitadas pela CPU.
+Implementar o \textbf{Pueue}, uma ferramenta de gerenciamento de tarefas por linha de comando, leve e de alta performance, escrita em Rust. Em vez de disputar permissões de usuário com o SO, o Pueue atua como um controlador de tráfego inteligente dentro do nosso ambiente \texttt{tmux} compartilhado. Ele intercepta comandos de execução e os coloca em filas lógicas com limites estritos de paralelização. Ganhamos a capacidade de serializar tarefas pesadas de GPU (executando-as em sequência 24/7) enquanto permitimos a paralelização segura de tarefas de processamento de dados limitadas pela CPU.
+
+Ressalta-se que qualquer código que pode ser rodado em CLI no linux pode ser adicionado à fila do Pueue, ou seja, qualquer script de processamento, seja em python, matlab, rust, C ou qualquer tooling que os membros utilizam poderia ser enfileirado e removeria a concorrência por recursos e eventuais (e rotineiros) desligamentos da máquina.
 
 \section{Plano de Implementação}
 
-Vamos configurar o Pueue com dois grupos de execução distintos, mapeados diretamente
-às capacidades do nosso hardware:
+Vamos configurar o Pueue com dois grupos de execução distintos, mapeados diretamente às capacidades do nosso hardware:
 
 \subsection{Grupo GPU (\texttt{gpu})}
 
 \begin{itemize}
   \item \textbf{Limite de Paralelismo:} \texttt{1}
-  \item \textbf{Finalidade:} Dedicado exclusivamente a scripts de treinamento de GAN,
-        NeRF e PyTorch/TensorFlow pesados.
-  \item \textbf{Mecanismo:} Ao restringir este grupo a um único slot paralelo, eliminamos
-        matematicamente o risco de dois pesquisadores travarem simultaneamente a VRAM da
-        RTX 4070 Ti. Experimentos enfileirados na sexta-feira serão processados sequencialmente
-        ao longo do fim de semana, sem intervenção manual.
+  \item \textbf{Finalidade:} Dedicado exclusivamente a scripts de treinamento de PyTorch/TensorFlow pesados.
+  \item \textbf{Mecanismo:} Ao restringir este grupo a um único slot paralelo, eliminamos matematicamente o risco de dois pesquisadores travarem simultaneamente a VRAM da RTX 4070 Ti. Experimentos enfileirados na sexta-feira serão processados sequencialmente ao longo do fim de semana, sem intervenção manual.
 \end{itemize}
 
 \subsection{Grupo CPU (\texttt{default})}
 
 \begin{itemize}
-  \item \textbf{Limite de Paralelismo:} \texttt{3} (pendente de validação térmica ---
-        ver nota abaixo)
-  \item \textbf{Finalidade:} Pré-processamento de dados, scripts Python convencionais e
-        operações de I/O (ex.: nossos pipelines de divisão 70-15-15).
-  \item \textbf{Mecanismo:} Permite que os pesquisadores executem a preparação de dados
-        em paralelo sem travar o sistema ou interferir no treinamento ativo da GPU.
+  \item \textbf{Limite de Paralelismo:} \texttt{3} (pendente de validação térmica --- ver nota abaixo)
+  \item \textbf{Finalidade:} Pré-processamento de dados, scripts Python convencionais e operações de I/O (ex.: nossos pipelines de divisão 70-15-15).
+  \item \textbf{Mecanismo:} Permite que os pesquisadores executem a preparação de dados em paralelo sem travar o sistema ou interferir no treinamento ativo da GPU.
 \end{itemize}
 
-\textbf{Nota sobre o limite de paralelismo da CPU:} O valor \texttt{3} é um ponto de
-partida conservador. Para determinar se \texttt{4} é termicamente seguro, recomenda-se
-executar um teste de carga sustentado com \texttt{stress-ng} (ex.:
-\texttt{stress-ng --cpu 4 --timeout 30m}) enquanto se monitoram as temperaturas dos
-núcleos via \texttt{sensors}. Se as temperaturas permanecerem abaixo do limiar de
-throttling, o limite pode ser aumentado.
+\textbf{Nota sobre o limite de paralelismo da CPU:} O valor \texttt{3} é um ponto de partida conservador. Para determinar se \texttt{4} é termicamente seguro, recomenda-se executar um teste de carga sustentado com \texttt{stress-ng} (ex.: \texttt{stress-ng --cpu 4 --timeout 30m}) enquanto se monitoram as temperaturas dos núcleos via \texttt{sensors}. Se as temperaturas permanecerem abaixo do limiar de throttling, o limite pode ser aumentado. Podemos repetir este teste de stress até acharmos um limite agradável.
 
 \section{Procedimento Operacional Padrão (POP) para Membros do Laboratório}
 
-Após a implantação, o fluxo de trabalho exigirá um ajuste pequeno, porém bastante
-benéfico, da equipe.
+Após a implantação, o fluxo de trabalho exigirá um ajuste pequeno, porém bastante benéfico, da equipe.
 
 \textbf{Em vez de executar:}
 
 \begin{verbatim}
-python train_nerf.py --config nerfacto
+python main.py --args args
 \end{verbatim}
 
 \textbf{Os membros do laboratório executarão:}
 
 \begin{verbatim}
-pueue add -g gpu "python train_nerf.py --config nerfacto"
-pueue add "python prepare_data.py"
+pueue add -g gpu "python gpu_code.py --args args"
+pueue add "python prepare_data.py --args args"
 \end{verbatim}
 
 \textbf{Comandos Essenciais:}
 
 \begin{itemize}
-  \item \texttt{pueue status}: Visualiza a fila ativa, mostrando qual experimento está
-        em execução e qual é o próximo.
-  \item \texttt{pueue log}: Verifica a saída padrão (stdout) em tempo real do seu
-        experimento em execução, sem necessidade de um painel dedicado no tmux.
-  \item \texttt{pueue pause / resume}: Pausa a fila com segurança caso seja necessária
-        uma depuração de emergência.
+  \item \texttt{pueue status}: Visualiza a fila ativa, mostrando qual experimento está em execução e qual é o próximo.
+  \item \texttt{pueue log}: Verifica a saída padrão (stdout) em tempo real do seu experimento em execução, sem necessidade de um painel dedicado no tmux.
+  \item \texttt{pueue pause / resume}: Pausa a fila com segurança caso seja necessária uma depuração de emergência.
 \end{itemize}
 
 \section{Passos de Implantação (Administração do Sistema)}
 
-Para implementar isso na conta \texttt{maq3-lipai}, os seguintes passos serão executados
-em uma janela dedicada do \texttt{tmux} chamada \texttt{pueue-daemon}:
+Para implementar isso na conta \texttt{maq3-lipai}, os seguintes passos serão executados para garantir que o Pueue atue como um serviço contínuo e resiliente a falhas, utilizando as funcionalidades de usuário do Systemd.
 
 \begin{enumerate}
   \item \textbf{Instalar o Pueue:}
 \begin{verbatim}
-cargo install pueue
+cargo install --locked pueue
 \end{verbatim}
 
-  \item \textbf{Configurar Inicialização Automática via \texttt{.bashrc}:} Para garantir
-        que o daemon reinicie automaticamente a cada login ou reinicialização do servidor,
-        adicione o seguinte bloco ao \texttt{\textasciitilde/.bashrc} compartilhado:
+  \item \textbf{Adicionar o binário do Cargo ao \$PATH:} Para garantir que a CLI do pueue seja acessível em qualquer sessão.
 \begin{verbatim}
-# Inicia o pueued automaticamente se ainda não estiver em execução
-if ! pgrep -x "pueued" > /dev/null; then
-    pueued -d
-fi
+echo 'export PATH="$PATH:/home/maq3-lipai/.cargo/bin"' >> ~/.bashrc
+source ~/.bashrc
 \end{verbatim}
-        Isso verifica se o \texttt{pueued} já está em execução antes de tentar iniciá-lo,
-        sendo seguro incluir em um perfil compartilhado por todos os membros do laboratório.
 
-  \item \textbf{Inicializar o Daemon (somente na primeira execução):}
+  \item \textbf{Criar o Serviço Systemd do Usuário:} Vamos criar um arquivo de serviço para que o Systemd gerencie o \texttt{pueued} (daemon), reiniciando-o automaticamente em caso de falhas ou reinicialização do servidor.
+  
+  Primeiro, crie o diretório de serviços de usuário:
 \begin{verbatim}
-pueued -d
+mkdir -p ~/.config/systemd/user/
 \end{verbatim}
 
-  \item \textbf{Configurar os Grupos de Recursos:}
+  Em seguida, crie o arquivo \texttt{\textasciitilde/.config/systemd/user/pueue.service} com o seguinte conteúdo:
+\begin{verbatim}
+[Unit]
+Description=Pueue Daemon - Watchdog & Scheduler
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=%h/.cargo/bin/pueued --no-daemon
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+\end{verbatim}
+
+  \item \textbf{Ativar e Iniciar o Serviço (Watchdog):} Execute os comandos abaixo para iniciar o daemon e instruir o Systemd a inicializá-lo automaticamente no boot do servidor. O comando \texttt{enable-linger} garante que o serviço continue rodando mesmo quando nenhum pesquisador estiver logado na conta.
+\begin{verbatim}
+systemctl --user enable --now pueue.service
+loginctl enable-linger maq3-lipai
+\end{verbatim}
+
+  \item \textbf{Configurar os Grupos de Recursos:} Com o daemon rodando, inicializamos a estrutura das filas.
 \begin{verbatim}
 pueue parallel 4 default
 pueue group add gpu
@@ -123,17 +124,10 @@ pueue parallel 1 gpu
 \end{verbatim}
 \end{enumerate}
 
-\textbf{Nota:} A configuração dos grupos de recursos no Passo 4 precisa ser executada
-apenas uma vez; o Pueue a persiste em seu arquivo de estado. O bloco de inicialização
-automática no Passo 2 garante que o daemon esteja disponível para comandos
-\texttt{pueue add} mesmo após uma reinicialização inesperada.
+\textbf{Nota:} A configuração dos grupos de recursos no Passo 5 precisa ser executada apenas uma vez; o Pueue a persiste em seu arquivo de estado. O Systemd assegura que o daemon esteja permanentemente disponível para comandos \texttt{pueue add}, atuando como um verdadeiro watchdog do processo.
 
 \section{Conclusão}
 
-A implantação do Pueue não requer privilégios de root, integra-se perfeitamente ao
-ecossistema existente de \texttt{maq3-lipai} + \texttt{tmux}, e resolve completamente
-as travadas por concorrência de GPU. Proponho agendarmos uma janela de 15 minutos
-ainda esta semana para inicializar o daemon e migrar nosso fluxo de trabalho para
-este sistema de filas.
+A implantação do Pueue acoplada aos serviços de usuário do Systemd não requer privilégios de root, integra-se perfeitamente ao ecossistema existente de \texttt{maq3-lipai}, e resolve completamente as travadas por concorrência de GPU. Além disso, garante tolerância a falhas através de reinicializações automáticas do processo. Proponho agendarmos uma janela de 15 minutos ainda esta semana para inicializar o daemon e migrar nosso fluxo de trabalho para este sistema de filas.
 
 \end{document}
