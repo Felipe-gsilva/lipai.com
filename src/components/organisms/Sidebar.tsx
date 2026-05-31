@@ -24,8 +24,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
 
   // Reset responsive expanders on route transition
   useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect -- Close responsive UI on route changes. */
     setMobileDrawerOpen(false);
     setMobileExpandedGroup(null);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [location.pathname]);
 
   // Sync dark theme values on document tree

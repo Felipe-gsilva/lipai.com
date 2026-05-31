@@ -1,8 +1,9 @@
 import React from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { PageLayout } from '../templates/PageLayout';
-import { TeamCard } from '../molecules/TeamCard';
-import { teamData, coursesData, awardsData } from '../../mockData/database';
+
+import { TeamCarousel } from '../molecules/TeamCarousel';
+import { teamData, coursesData, awardsData } from '../../data/database';
 import { Icon } from '../atoms/Icon';
 
 export const AboutPage: React.FC = () => {
@@ -37,10 +38,7 @@ export const AboutPage: React.FC = () => {
             </h3>
             <div className="prose dark:prose-invert text-slate-600 dark:text-slate-400 leading-relaxed text-sm flex flex-col gap-6 font-sans">
               <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor. Ut eget imperdiet neque. 
-                In sit amet imperdiet ante. Curabitur convallis felis ac sodales tristique. Proin porta est eu ex facilisis 
-                vulputate. Proin molestie, erat eget facilisis rhoncus, massa quam dictum tellus, vel pretium libero leo ut leo. 
-                Praesent quis elit non sem rhoncus accumsan.
+                The Interdisciplinary Laboratory of Image Processing and Analysis (in Portuguese, Laboratório Interdisciplinar de Processamento e Análise de Imagens) is an interdisciplinary research group working at the intersection of computer vision, medical image computing, artificial intelligence, and machine learning, with projects mostly applied to histopathology images, white blood cell images, and magnetic resonance imaging (MRI).
               </p>
               <p>
                 Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Aliquam at erat 
@@ -73,58 +71,34 @@ export const AboutPage: React.FC = () => {
 
       case 'team':
         return (
-          <div className="flex flex-col gap-12 text-left">
-            {/* Leadership Group */}
-            <div>
-              <h3 className="text-lg font-bold uppercase tracking-wider text-slate-900 dark:text-slate-50 mb-6 flex items-center gap-3">
-                <Icon name="users" size={18} className="text-primary" />
-                <span>Laboratory Directors</span>
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {leadership.map(member => (
-                  <TeamCard key={member.id} {...member} />
-                ))}
-              </div>
-            </div>
-
-            {/* Collaborators Group */}
-            <div>
-              <h3 className="text-lg font-bold uppercase tracking-wider text-slate-900 dark:text-slate-50 mb-6 flex items-center gap-3">
-                <Icon name="users" size={18} className="text-secondary" />
-                <span>Inter-Institutional Collaborators</span>
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {collaborators.map(member => (
-                  <TeamCard key={member.id} {...member} />
-                ))}
-              </div>
-            </div>
-
-            {/* Graduates Group */}
-            <div>
-              <h3 className="text-lg font-bold uppercase tracking-wider text-slate-900 dark:text-slate-50 mb-6 flex items-center gap-3">
-                <Icon name="graduation-cap" size={18} className="text-tertiary" />
-                <span>PhD & MSc Candidates</span>
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {graduates.map(member => (
-                  <TeamCard key={member.id} {...member} />
-                ))}
-              </div>
-            </div>
-
-            {/* Undergraduates Group */}
-            <div>
-              <h3 className="text-lg font-bold uppercase tracking-wider text-slate-900 dark:text-slate-50 mb-6 flex items-center gap-3">
-                <Icon name="graduation-cap" size={18} className="text-emerald-500" />
-                <span>Scientific Initiation (IC) Students</span>
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {undergraduates.map(member => (
-                  <TeamCard key={member.id} {...member} />
-                ))}
-              </div>
-            </div>
+          <div className="flex flex-col gap-0 text-left">
+            <TeamCarousel 
+              title="Laboratory Directors" 
+              icon="users" 
+              iconColorClass="text-primary" 
+              members={leadership} 
+            />
+            
+            <TeamCarousel 
+              title="Inter-Institutional Collaborators" 
+              icon="users" 
+              iconColorClass="text-secondary" 
+              members={collaborators} 
+            />
+            
+            <TeamCarousel 
+              title="PhD & MSc Candidates" 
+              icon="graduation-cap" 
+              iconColorClass="text-tertiary" 
+              members={graduates} 
+            />
+            
+            <TeamCarousel 
+              title="Scientific Initiation (IC) Students" 
+              icon="graduation-cap" 
+              iconColorClass="text-emerald-500" 
+              members={undergraduates} 
+            />
           </div>
         );
 

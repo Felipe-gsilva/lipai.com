@@ -1,6 +1,6 @@
 import React from 'react';
 import { MissionCard } from '../molecules/MissionCard';
-import { missionData } from '../../mockData/database';
+import { missionData } from '../../data/database';
 
 export const MissionSection: React.FC = () => {
   return (
@@ -16,8 +16,8 @@ export const MissionSection: React.FC = () => {
             </h2>
             <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400 font-sans font-medium">
               To promote scientific and technological advancement through the integration of artificial 
-              intelligence and medical image processing, training high-caliber leaders, and 
-              developing high-impact digital healthcare diagnostic systems.
+              intelligence, computer vision, and medical image processing, training high-caliber researchers, and 
+              developing high-impact technological innovations.
             </p>
           </div>
 

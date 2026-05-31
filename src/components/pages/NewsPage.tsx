@@ -3,7 +3,7 @@ import { useParams, Navigate } from 'react-router-dom';
 import { PageLayout } from '../templates/PageLayout';
 import { Badge } from '../atoms/Badge';
 import { Icon } from '../atoms/Icon';
-import { newsData } from '../../mockData/database';
+import { newsData } from '../../data/database';
 
 export const NewsPage: React.FC = () => {
   const { section } = useParams<{ section: string }>();

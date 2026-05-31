@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { PageLayout } from '../templates/PageLayout';
 import { PublicationItem } from '../molecules/PublicationItem';
-import { publicationsData } from '../../mockData/database';
+import { publicationsData } from '../../data/database';
 
 export const PublicationsPage: React.FC = () => {
   const { section } = useParams<{ section: string }>();

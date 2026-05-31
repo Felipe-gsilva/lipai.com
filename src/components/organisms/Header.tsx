@@ -18,8 +18,10 @@ export const Header: React.FC = () => {
 
   // Close mobile menu on page shift
   useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect -- Close responsive UI on route changes. */
     setMobileMenuOpen(false);
     setMobileExpandedGroup(null);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [location.pathname]);
 
   // Synchronize themes on system environment

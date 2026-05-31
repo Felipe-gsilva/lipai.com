@@ -47,10 +47,19 @@ export const Footer: React.FC = () => {
             <p>
               &copy; {currentYear} LIPAI - Laboratory of Artificial Intelligence and Image Processing. All rights reserved.
             </p>
+
           </div>
 
         </div>
+
+        <div className="mt-10 pt-6 border-t border-slate-200 dark:border-border-dark text-slate-500 dark:text-slate-400">
+          <p className="font-sans text-[10px]">
+            Opinions, hypotheses, and conclusions or recommendations expressed in this material are the responsibility of the authors and do not necessarily reflect the vision of CAPES, CNPq, FAPEMIG, and FAPESP.
+          </p>
+        </div>
+
       </div>
+
     </footer>
   );
 };

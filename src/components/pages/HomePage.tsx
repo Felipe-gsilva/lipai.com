@@ -1,6 +1,7 @@
 import React from 'react';
 import { HeroSection } from '../organisms/HeroSection';
 import { FunderBar } from '../organisms/FunderBar';
+import { UniversitiesBar } from '../organisms/UniversitiesBar';
 import { MissionSection } from '../organisms/MissionSection';
 import { UpdatesSection } from '../organisms/UpdatesSection';
 import { Footer } from '../organisms/Footer';
@@ -14,7 +15,10 @@ export const HomePage: React.FC = () => {
         {/* Brand visual statement */}
         <HeroSection />
 
-        {/* Supporting university & research agencies logos */}
+        {/* Partner universities */}
+        <UniversitiesBar title="Universities" />
+
+        {/* Supporting research agencies */}
         <FunderBar />
 
         {/* 3-Column main priorities */}

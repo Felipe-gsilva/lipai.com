@@ -4,7 +4,7 @@ import { PageLayout } from '../templates/PageLayout';
 import { Button } from '../atoms/Button';
 import { Badge } from '../atoms/Badge';
 import { Icon } from '../atoms/Icon';
-import { openingsData } from '../../mockData/database';
+import { openingsData } from '../../data/database';
 
 export const JoinUsPage: React.FC = () => {
   const { section } = useParams<{ section: string }>();

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { UpdateCard } from '../molecules/UpdateCard';
-import { updatesData } from '../../mockData/database';
+import { updatesData } from '../../data/database';
 import { Icon } from '../atoms/Icon';
 
 export const UpdatesSection: React.FC = () => {

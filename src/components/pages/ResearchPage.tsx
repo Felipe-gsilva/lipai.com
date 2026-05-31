@@ -8,7 +8,7 @@ import {
   researchLinesData,
   activeProjectsData,
   repositoryData,
-} from '../../mockData/database';
+} from '../../data/database';
 
 export const ResearchPage: React.FC = () => {
   const { section } = useParams<{ section: string }>();
