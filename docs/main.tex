@@ -107,14 +107,17 @@ source ~/.bashrc
 mkdir -p ~/.config/systemd/user/
 \end{lstlisting}
 
-  Em seguida, crie o arquivo \texttt{\textasciitilde/.config/systemd/user/pueue.service} com o seguinte conteúdo:
+  Em seguida, crie o arquivo \texttt{\textasciitilde/.config/systemd/user/pueued.service} com o seguinte conteúdo:
 \begin{lstlisting}[language=bash]
 [Unit]
 Description=Pueue Daemon - CLI process scheduler and manager
+After=network.target
 
 [Service]
-Restart=no
-ExecStart=/usr/bin/pueued -vv
+Type=simple
+ExecStart=%h/.cargo/bin/pueued --no-daemon
+Restart=always
+RestartSec=5
 
 [Install]
 WantedBy=default.target
@@ -122,17 +125,32 @@ WantedBy=default.target
 
   \item \textbf{Ativar e Iniciar o Serviço (Watchdog):} Execute os comandos abaixo para iniciar o daemon e instruir o Systemd a inicializá-lo automaticamente no boot do servidor. O comando \texttt{enable-linger} garante que o serviço continue rodando mesmo quando nenhum pesquisador estiver logado na conta.
 \begin{lstlisting}[language=bash]
-systemctl --user enable --now pueue.service
+systemctl --user enable --now pueued.service
 loginctl enable-linger maq3-lipai
-systemctl --user start pueued.service
 \end{lstlisting}
 
   \item \textbf{Configurar os Grupos de Recursos:} Com o daemon rodando, inicializamos a estrutura das filas.
 \begin{lstlisting}[language=bash]
-pueue parallel 4 default
+pueue parallel 4 -g default
 pueue group add gpu
-pueue parallel 1 gpu
+pueue parallel 1 -g gpu
 \end{lstlisting}
+
+  \item \textbf{Limitar o uso da GPU no grupo default (Isolamento Nativo):} Edite o arquivo de configuração do daemon (\texttt{\textasciitilde/.config/pueue/pueue.yml}) e substitua a diretiva \texttt{shell\_command} na seção daemon para injetar a blindagem de hardware:
+\begin{lstlisting}[language=bash]
+daemon:
+  shell_command:
+    - "bash"
+    - "-c"
+    - |
+      if [ "$PUEUE_GROUP" = "gpu" ]; then
+          export CUDA_VISIBLE_DEVICES="0"
+      else
+          export CUDA_VISIBLE_DEVICES=""
+      fi
+      {{ pueue_command_string }}
+\end{lstlisting}
+  Após a edição, reinicie o serviço com \texttt{systemctl --user restart pueued.service} para aplicar a proteção.
 \end{enumerate}
 
 \textbf{Nota:} A configuração dos grupos de recursos no Passo 5 precisa ser executada apenas uma vez; o Pueue a persiste em seu arquivo de estado. O Systemd assegura que o daemon esteja permanentemente disponível para comandos \texttt{pueue add}, atuando como um verdadeiro watchdog do processo.
@@ -145,9 +163,11 @@ Durante o desenvolvimento desta proposta, consideramos o uso de outras ferrament
 
 A principal motivação para descartá-los reside no fato de que todos os pesquisadores operam sob uma única conta de usuário compartilhada. Gerenciar múltiplas filas independentes com níveis de concorrência completamente distintos (como limitar a GPU a 1 processo e a CPU a 3 processos) usando \texttt{ts} ou \texttt{nq} exigiria a gestão de múltiplos sockets virtuais, manipulação de variáveis de ambiente (como \texttt{TS\_SOCKET}) ou a criação de scripts de travamento (\textit{lockfiles}) complexos.
 
-\subsection{Partição de user}
+\subsection{Partição de Dados (Automount)}
 
-A partição maq3-lipai/{hash} não está sendo montada por padrão ao se religar a máquina, então todas as vezes em que ela é desligada, é preciso entrar no gnome-disks e religá-la. No entanto, não há motivo para que essa tarefa seja manual, pois poderiamos adicionar isto à própria inicialização da máquin. Para tal, podemos simplesmente usar o gnome-disks para setar esse comportamento, basta marcar a opção via GUI \textit{Mount at system startup}. Assim, não haverá mais problemas quanto a isso no futuro.
+A partição \texttt{maq3-lipai/\{hash\}} não estava sendo montada por padrão ao se religar a máquina. Identificamos que a montagem automática falhava silenciosamente durante o processo de inicialização devido ao tempo de resposta (spin-up) do disco mecânico secundário. 
+
+Para resolver isso de forma definitiva e sem atrasar o \textit{boot} do sistema, utilizamos o \texttt{GNOME Disks} para adicionar a flag \texttt{x-systemd.automount} nas opções avançadas de montagem (junto ao formato \texttt{ext4}). Essa configuração instrui o \texttt{systemd} a criar um ponto de montagem fantasma e inicializar o disco sob demanda, garantindo o acesso imediato aos dados a qualquer momento, sem intervenção manual.
 
 \section{Conclusão}
 
