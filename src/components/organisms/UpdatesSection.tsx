@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { UpdateCard } from '../molecules/UpdateCard';
 import { updatesData } from '../../data/database';
 import { Icon } from '../atoms/Icon';
+import { ScrollReveal } from '../atoms/ScrollReveal';
 
 export const UpdatesSection: React.FC = () => {
   const navigate = useNavigate();
@@ -30,7 +31,7 @@ export const UpdatesSection: React.FC = () => {
 
   return (
     <section className="py-20 px-6 transition-all duration-300">
-      <div className="max-w-7xl mx-auto flex flex-col gap-12">
+      <ScrollReveal className="max-w-7xl mx-auto flex flex-col gap-12">
         
         {/* Header containing heading on left and See All link on right */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -57,20 +58,21 @@ export const UpdatesSection: React.FC = () => {
 
         {/* 4-Card Responsive Grid Layout */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {recentUpdates.map((update) => (
-            <UpdateCard
-              key={update.id}
-              title={update.title}
-              category={update.category}
-              date={update.date}
-              imageUrl={update.imageUrl}
-              desc={update.desc}
-              onClick={() => handleCardClick(update.category)}
-            />
+          {recentUpdates.map((update, i) => (
+            <ScrollReveal key={update.id} delay={i * 100}>
+              <UpdateCard
+                title={update.title}
+                category={update.category}
+                date={update.date}
+                imageUrl={update.imageUrl}
+                desc={update.desc}
+                onClick={() => handleCardClick(update.category)}
+              />
+            </ScrollReveal>
           ))}
         </div>
 
-      </div>
+      </ScrollReveal>
     </section>
   );
 };

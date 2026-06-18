@@ -4,6 +4,7 @@ import { PageLayout } from '../templates/PageLayout';
 import { Button } from '../atoms/Button';
 import { Badge } from '../atoms/Badge';
 import { Icon } from '../atoms/Icon';
+import { ScrollReveal } from '../atoms/ScrollReveal';
 import { openingsData } from '../../data/database';
 
 export const JoinUsPage: React.FC = () => {
@@ -61,7 +62,7 @@ export const JoinUsPage: React.FC = () => {
     switch (section) {
       case 'information':
         return (
-          <div className="flex flex-col gap-8 text-left max-w-4xl">
+          <ScrollReveal className="flex flex-col gap-8 text-left max-w-4xl">
             <h3 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 mb-2 font-sans tracking-tight">
               Application & Collaboration Guidelines
             </h3>
@@ -74,41 +75,47 @@ export const JoinUsPage: React.FC = () => {
               
               {/* Informative Cards grid for specific candidate profiles */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-4 not-prose">
-                <div className="p-5 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col gap-3">
-                  <div className="p-2.5 bg-primary/8 text-primary dark:bg-primary/15 rounded-xl w-fit">
-                    <Icon name="graduation-cap" size={20} />
+                <ScrollReveal delay={100}>
+                  <div className="p-5 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col gap-3 h-full">
+                    <div className="p-2.5 bg-primary/8 text-primary dark:bg-primary/15 rounded-xl w-fit">
+                      <Icon name="graduation-cap" size={20} />
+                    </div>
+                    <h4 className="font-bold text-sm text-slate-900 dark:text-slate-50">
+                      For Students
+                    </h4>
+                    <p className="text-xxs leading-relaxed text-slate-500 dark:text-slate-400">
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor. Ut eget imperdiet neque.
+                    </p>
                   </div>
-                  <h4 className="font-bold text-sm text-slate-900 dark:text-slate-50">
-                    For Students
-                  </h4>
-                  <p className="text-xxs leading-relaxed text-slate-500 dark:text-slate-400">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor. Ut eget imperdiet neque.
-                  </p>
-                </div>
+                </ScrollReveal>
 
-                <div className="p-5 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col gap-3">
-                  <div className="p-2.5 bg-secondary/8 text-secondary dark:bg-secondary/15 rounded-xl w-fit">
-                    <Icon name="code" size={20} />
+                <ScrollReveal delay={200}>
+                  <div className="p-5 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col gap-3 h-full">
+                    <div className="p-2.5 bg-secondary/8 text-secondary dark:bg-secondary/15 rounded-xl w-fit">
+                      <Icon name="code" size={20} />
+                    </div>
+                    <h4 className="font-bold text-sm text-slate-900 dark:text-slate-50">
+                      For Software Engineers
+                    </h4>
+                    <p className="text-xxs leading-relaxed text-slate-500 dark:text-slate-400">
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor. Ut eget imperdiet neque.
+                    </p>
                   </div>
-                  <h4 className="font-bold text-sm text-slate-900 dark:text-slate-50">
-                    For Software Engineers
-                  </h4>
-                  <p className="text-xxs leading-relaxed text-slate-500 dark:text-slate-400">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor. Ut eget imperdiet neque.
-                  </p>
-                </div>
+                </ScrollReveal>
 
-                <div className="p-5 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col gap-3">
-                  <div className="p-2.5 bg-tertiary/8 text-tertiary dark:bg-tertiary/15 rounded-xl w-fit">
-                    <Icon name="microscope" size={20} />
+                <ScrollReveal delay={300}>
+                  <div className="p-5 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col gap-3 h-full">
+                    <div className="p-2.5 bg-tertiary/8 text-tertiary dark:bg-tertiary/15 rounded-xl w-fit">
+                      <Icon name="microscope" size={20} />
+                    </div>
+                    <h4 className="font-bold text-sm text-slate-900 dark:text-slate-50">
+                      For Postdocs & Scholars
+                    </h4>
+                    <p className="text-xxs leading-relaxed text-slate-500 dark:text-slate-400">
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor. Ut eget imperdiet neque.
+                    </p>
                   </div>
-                  <h4 className="font-bold text-sm text-slate-900 dark:text-slate-50">
-                    For Postdocs & Scholars
-                  </h4>
-                  <p className="text-xxs leading-relaxed text-slate-500 dark:text-slate-400">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor. Ut eget imperdiet neque.
-                  </p>
-                </div>
+                </ScrollReveal>
               </div>
 
               <p>
@@ -116,12 +123,12 @@ export const JoinUsPage: React.FC = () => {
                 Nullam convallis turpis erat, nec euismod arcu egestas et. Duis finibus, turpis imperdiet luctus hendrerit.
               </p>
             </div>
-          </div>
+          </ScrollReveal>
         );
 
       case 'openings':
         return (
-          <div className="flex flex-col gap-8 text-left max-w-4xl">
+          <ScrollReveal className="flex flex-col gap-8 text-left max-w-4xl">
             <h3 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 mb-2 font-sans tracking-tight">
               Open Research Positions
             </h3>
@@ -130,46 +137,47 @@ export const JoinUsPage: React.FC = () => {
             </p>
             
             <div className="flex flex-col gap-6">
-              {openingsData.map(opening => (
-                <div
-                  key={opening.id}
-                  className="p-6 sm:p-8 border border-slate-200/60 dark:border-border-dark rounded-2xl bg-white dark:bg-card-dark shadow-sm hover:shadow-md transition-all duration-200 flex flex-col gap-4"
-                >
-                  <div className="flex items-start justify-between gap-4 flex-wrap">
-                    <div>
-                      <h4 className="font-bold text-base text-slate-900 dark:text-slate-50 mb-1 leading-snug">
-                        {opening.title}
-                      </h4>
-                      <span className="font-mono text-xxs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide">
-                        {opening.type}
-                      </span>
+              {openingsData.map((opening, idx) => (
+                <ScrollReveal key={opening.id} delay={idx * 100}>
+                  <div
+                    className="p-6 sm:p-8 border border-slate-200/60 dark:border-border-dark rounded-2xl bg-white dark:bg-card-dark shadow-sm hover:shadow-md transition-all duration-200 flex flex-col gap-4"
+                  >
+                    <div className="flex items-start justify-between gap-4 flex-wrap">
+                      <div>
+                        <h4 className="font-bold text-base text-slate-900 dark:text-slate-50 mb-1 leading-snug">
+                          {opening.title}
+                        </h4>
+                        <span className="font-mono text-xxs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide">
+                          {opening.type}
+                        </span>
+                      </div>
+                      <Badge category="Opportunity">
+                        {opening.stipend.includes('FAPESP') ? 'FAPESP Funded' : 'CNPq Funded'}
+                      </Badge>
                     </div>
-                    <Badge category="Opportunity">
-                      {opening.stipend.includes('FAPESP') ? 'FAPESP Funded' : 'CNPq Funded'}
-                    </Badge>
-                  </div>
 
-                  <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    {opening.desc}
-                  </p>
+                    <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      {opening.desc}
+                    </p>
 
-                  <div className="border-t border-slate-100 dark:border-slate-800/80 pt-4 flex flex-col gap-2">
-                    <p className="text-xs font-sans text-slate-700 dark:text-slate-300">
-                      <span className="font-bold">Requirements:</span> {opening.requirements}
-                    </p>
-                    <p className="text-xs font-sans text-slate-700 dark:text-slate-300">
-                      <span className="font-bold">Stipend details:</span> {opening.stipend}
-                    </p>
+                    <div className="border-t border-slate-100 dark:border-slate-800/80 pt-4 flex flex-col gap-2">
+                      <p className="text-xs font-sans text-slate-700 dark:text-slate-300">
+                        <span className="font-bold">Requirements:</span> {opening.requirements}
+                      </p>
+                      <p className="text-xs font-sans text-slate-700 dark:text-slate-300">
+                        <span className="font-bold">Stipend details:</span> {opening.stipend}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
         );
 
       case 'contact':
         return (
-          <div className="flex flex-col gap-8 text-left max-w-2xl mx-auto w-full">
+          <ScrollReveal className="flex flex-col gap-8 text-left max-w-2xl mx-auto w-full">
             <div className="text-center sm:text-left">
               <h3 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 mb-2 font-sans tracking-tight">
                 Collaboration & Application Form
@@ -307,7 +315,7 @@ export const JoinUsPage: React.FC = () => {
                 </Button>
               </form>
             )}
-          </div>
+          </ScrollReveal>
         );
 
       default:

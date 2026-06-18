@@ -1,11 +1,12 @@
 import React from 'react';
 import { MissionCard } from '../molecules/MissionCard';
 import { missionData } from '../../data/database';
+import { ScrollReveal } from '../atoms/ScrollReveal';
 
 export const MissionSection: React.FC = () => {
   return (
     <section className="py-16 px-6 bg-white dark:bg-bg-dark transition-all duration-300">
-      <div className="max-w-7xl mx-auto">
+      <ScrollReveal className="max-w-7xl mx-auto">
         {/* Massive Lavender Container Block matching mockup */}
         <div className="bg-[#F5F7FF] dark:bg-[#131C30] rounded-[32px] p-8 sm:p-12 md:p-14 border border-[#E0E5FF] dark:border-slate-800/80 flex flex-col gap-10 text-left">
           
@@ -23,18 +24,19 @@ export const MissionSection: React.FC = () => {
 
           {/* 3-Column Grid representing atoms */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {missionData.map((item) => (
-              <MissionCard
-                key={item.id}
-                title={item.title}
-                desc={item.desc}
-                icon={item.icon}
-              />
+            {missionData.map((item, i) => (
+              <ScrollReveal key={item.id} delay={i * 150}>
+                <MissionCard
+                  title={item.title}
+                  desc={item.desc}
+                  icon={item.icon}
+                />
+              </ScrollReveal>
             ))}
           </div>
 
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 };

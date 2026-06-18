@@ -127,42 +127,48 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
         
         {/* Sidebar Header: Dark Logo & Branding Text + Icon Actions */}
         <div className={`
-          flex border-b border-slate-100 dark:border-border-dark px-4 shrink-0 overflow-hidden transition-all duration-300
-          ${collapsed ? 'flex-col py-4 gap-3 items-center' : 'h-20 flex-row items-center justify-between'}
+          relative border-b border-slate-100 dark:border-border-dark shrink-0 overflow-hidden transition-all duration-300
+          ${collapsed ? 'h-40' : 'h-20'}
         `}>
-          <Link to="/" className="flex items-center shrink-0">
-            <Logo size={collapsed ? 36 : 40} showText={!collapsed} variant="dark" />
-          </Link>
-
-          <div className={`flex items-center gap-1.5 ${collapsed ? 'flex-col w-full' : 'flex-row'}`}>
-            {/* Theme Toggle Button (Icon only) */}
-            <button
-              onClick={toggleTheme}
-              className={`
-                p-2 rounded-xl text-slate-500 hover:text-primary hover:bg-slate-100 dark:text-slate-400 dark:hover:text-primary dark:hover:bg-slate-800 transition-all duration-200 cursor-pointer border border-transparent dark:border-border-dark
-                ${collapsed ? 'w-10 h-10 flex items-center justify-center' : ''}
-              `}
-              title="Toggle theme"
-            >
-              <Icon name={theme === 'light' ? 'moon' : 'sun'} size={18} className="shrink-0" />
-            </button>
-
-            {/* Collapse/Expand Chevron Button (Icon only) */}
-            <button
-              onClick={onToggle}
-              className={`
-                p-2 rounded-xl text-slate-500 hover:text-primary hover:bg-slate-100 dark:text-slate-400 dark:hover:text-primary dark:hover:bg-slate-800 transition-all duration-200 cursor-pointer border border-transparent dark:border-border-dark bg-slate-50 dark:bg-slate-800/40
-                ${collapsed ? 'w-10 h-10 flex items-center justify-center' : ''}
-              `}
-              title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
-            >
-              <Icon 
-                name="chevron-right" 
-                size={18} 
-                className={`transition-transform duration-300 ${collapsed ? '' : 'rotate-180'}`} 
-              />
-            </button>
+          {/* Logo container */}
+          <div className={`
+            absolute transition-all duration-300 flex items-center
+            ${collapsed 
+              ? 'left-5 top-3 w-10 h-10 justify-center' 
+              : 'left-6 top-5 w-28 h-10 justify-start'}
+          `}>
+            <Link to="/" className="flex items-center shrink-0">
+              <Logo size={collapsed ? 36 : 40} showText={!collapsed} variant="dark" />
+            </Link>
           </div>
+
+          {/* Theme Toggle Button */}
+          <button
+            onClick={toggleTheme}
+            className={`
+              absolute transition-all duration-300 w-10 h-10 flex items-center justify-center rounded-xl text-slate-500 hover:text-primary hover:bg-slate-100 dark:text-slate-400 dark:hover:text-primary dark:hover:bg-slate-800 cursor-pointer border border-transparent dark:border-border-dark
+              ${collapsed ? 'left-5 top-[60px]' : 'left-[144px] top-5'}
+            `}
+            title="Toggle theme"
+          >
+            <Icon name={theme === 'light' ? 'moon' : 'sun'} size={18} className="shrink-0" />
+          </button>
+
+          {/* Collapse/Expand Chevron Button */}
+          <button
+            onClick={onToggle}
+            className={`
+              absolute transition-all duration-300 w-10 h-10 flex items-center justify-center rounded-xl text-slate-500 hover:text-primary hover:bg-slate-100 dark:text-slate-400 dark:hover:text-primary dark:hover:bg-slate-800 cursor-pointer border border-transparent dark:border-border-dark bg-slate-50 dark:bg-slate-800/40
+              ${collapsed ? 'left-5 top-[108px]' : 'left-[192px] top-5'}
+            `}
+            title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
+          >
+            <Icon 
+              name="chevron-right" 
+              size={18} 
+              className={`transition-transform duration-300 ${collapsed ? '' : 'rotate-180'}`} 
+            />
+          </button>
         </div>
 
         {/* Navigation links list */}
@@ -179,54 +185,62 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
                   <button
                     onClick={() => handleGroupToggle(item.label)}
                     className={`
-                      w-full flex items-center justify-between px-3.5 py-3 rounded-xl font-sans font-bold text-xs select-none transition-all duration-200 cursor-pointer
+                      w-full flex items-center justify-between rounded-xl font-sans font-bold text-sm select-none transition-all duration-300 cursor-pointer p-2.5
                       ${isGroupActive 
                         ? 'text-primary bg-primary/6 dark:bg-primary/10' 
                         : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-primary dark:hover:text-primary'}
                     `}
                   >
-                    <div className="flex items-center gap-3.5 shrink-0">
-                      <Icon name={item.icon} size={18} className="shrink-0" />
-                      {!collapsed && <span className="transition-opacity duration-200">{item.label}</span>}
+                    <div className="flex items-center shrink-0">
+                      <div className="flex items-center justify-center shrink-0 w-9 transition-all duration-300">
+                        <Icon name={item.icon} size={20} className="shrink-0" />
+                      </div>
+                      <span className={`transition-all duration-300 overflow-hidden whitespace-nowrap text-left ${collapsed ? 'max-w-0 opacity-0 ml-0' : 'max-w-xs opacity-100 ml-3'}`}>
+                        {item.label}
+                      </span>
                     </div>
-                    {!collapsed && (
+                    <div className={`flex items-center justify-center transition-all duration-300 ${collapsed ? 'max-w-0 opacity-0 scale-0' : 'max-w-4 opacity-70 scale-100'}`}>
                       <Icon 
                         name="chevron-down" 
-                        size={12} 
-                        className={`opacity-70 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-primary' : ''}`} 
+                        size={16} 
+                        className={`transition-transform duration-200 ${isExpanded ? 'rotate-180 text-primary' : ''}`} 
                       />
-                    )}
+                    </div>
                   </button>
                 ) : (
                   <NavLink
                     to={item.path || ''}
                     end={item.isEnd}
                     className={({ isActive }) => `
-                      flex items-center px-3.5 py-3 rounded-xl font-sans font-bold text-xs transition-all duration-200
+                      flex items-center rounded-xl font-sans font-bold text-sm transition-all duration-300 p-2.5
                       ${isActive 
                         ? 'text-primary bg-primary/6 dark:bg-primary/10' 
                         : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-primary dark:hover:text-primary'}
                     `}
                   >
-                    <div className="flex items-center gap-3.5 shrink-0">
-                      <Icon name={item.icon} size={18} className="shrink-0" />
-                      {!collapsed && <span className="transition-opacity duration-200">{item.label}</span>}
+                    <div className="flex items-center shrink-0">
+                      <div className="flex items-center justify-center shrink-0 w-9 transition-all duration-300">
+                        <Icon name={item.icon} size={20} className="shrink-0" />
+                      </div>
+                      <span className={`transition-all duration-300 overflow-hidden whitespace-nowrap text-left ${collapsed ? 'max-w-0 opacity-0 ml-0' : 'max-w-xs opacity-100 ml-3'}`}>
+                        {item.label}
+                      </span>
                     </div>
                   </NavLink>
                 )}
 
-                {/* Sub-links nested accordion (Hidden when collapsed or unexpanded) */}
-                {!collapsed && hasChildren && (
+                {/* Sub-links nested accordion (transitioned out when collapsed) */}
+                {hasChildren && (
                   <div className={`
-                    transition-all duration-300 ease-in-out overflow-hidden pl-7 flex flex-col gap-0.5
-                    ${isExpanded ? 'max-h-[220px] py-1 opacity-100' : 'max-h-0 py-0 opacity-0'}
+                    transition-all duration-300 ease-in-out overflow-hidden ml-11 flex flex-col gap-0.5
+                    ${!collapsed && isExpanded ? 'max-h-64 py-1 opacity-100' : 'max-h-0 py-0 opacity-0'}
                   `}>
                     {item.items?.map((sub, sIdx) => (
                       <NavLink
                         key={sIdx}
                         to={sub.path}
                         className={({ isActive: isSubActive }) => `
-                          block px-3 py-2 rounded-lg font-sans font-semibold text-[11px] transition-all duration-150
+                          block px-3 py-2.5 rounded-lg font-sans font-semibold text-xs transition-all duration-150
                           ${isSubActive 
                             ? 'bg-primary/5 dark:bg-primary/10 text-primary font-extrabold' 
                             : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-primary dark:hover:text-primary hover:pl-4'}
@@ -241,7 +255,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
             );
           })}
         </nav>
-
 
       </aside>
 

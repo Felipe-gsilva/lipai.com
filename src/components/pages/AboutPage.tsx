@@ -5,6 +5,7 @@ import { PageLayout } from '../templates/PageLayout';
 import { TeamCarousel } from '../molecules/TeamCarousel';
 import { teamData, coursesData, awardsData } from '../../data/database';
 import { Icon } from '../atoms/Icon';
+import { ScrollReveal } from '../atoms/ScrollReveal';
 
 export const AboutPage: React.FC = () => {
   const { section } = useParams<{ section: string }>();
@@ -32,7 +33,7 @@ export const AboutPage: React.FC = () => {
     switch (section) {
       case 'history':
         return (
-          <div className="flex flex-col gap-8 text-left max-w-4xl">
+          <ScrollReveal className="flex flex-col gap-8 text-left max-w-4xl">
             <h3 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 font-sans tracking-tight">
               Founding & Scientific Journey
             </h3>
@@ -52,7 +53,7 @@ export const AboutPage: React.FC = () => {
               </p>
             </div>
             {/* Laboratory Milestone Highlight */}
-            <div className="mt-6 p-6 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/10 dark:border-primary/20 flex items-start gap-4">
+            <ScrollReveal delay={200} className="mt-6 p-6 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/10 dark:border-primary/20 flex items-start gap-4">
               <div className="p-3 bg-primary/10 dark:bg-primary/20 rounded-xl text-primary shrink-0">
                 <Icon name="microscope" size={24} />
               </div>
@@ -65,78 +66,90 @@ export const AboutPage: React.FC = () => {
                   In sit amet imperdiet ante. Curabitur convallis felis ac sodales tristique.
                 </p>
               </div>
-            </div>
-          </div>
+            </ScrollReveal>
+          </ScrollReveal>
         );
 
       case 'team':
         return (
           <div className="flex flex-col gap-0 text-left">
-            <TeamCarousel 
-              title="Laboratory Directors" 
-              icon="users" 
-              iconColorClass="text-primary" 
-              members={leadership} 
-            />
+            <ScrollReveal delay={0}>
+              <TeamCarousel 
+                title="Laboratory Directors" 
+                icon="users" 
+                iconColorClass="text-primary" 
+                members={leadership} 
+              />
+            </ScrollReveal>
             
-            <TeamCarousel 
-              title="Inter-Institutional Collaborators" 
-              icon="users" 
-              iconColorClass="text-secondary" 
-              members={collaborators} 
-            />
+            <ScrollReveal delay={100}>
+              <TeamCarousel 
+                title="Inter-Institutional Collaborators" 
+                icon="users" 
+                iconColorClass="text-secondary" 
+                members={collaborators} 
+              />
+            </ScrollReveal>
             
-            <TeamCarousel 
-              title="PhD & MSc Candidates" 
-              icon="graduation-cap" 
-              iconColorClass="text-tertiary" 
-              members={graduates} 
-            />
+            <ScrollReveal delay={200}>
+              <TeamCarousel 
+                title="PhD & MSc Candidates" 
+                icon="graduation-cap" 
+                iconColorClass="text-tertiary" 
+                members={graduates} 
+              />
+            </ScrollReveal>
             
-            <TeamCarousel 
-              title="Scientific Initiation (IC) Students" 
-              icon="graduation-cap" 
-              iconColorClass="text-emerald-500" 
-              members={undergraduates} 
-            />
+            <ScrollReveal delay={300}>
+              <TeamCarousel 
+                title="Scientific Initiation (IC) Students" 
+                icon="graduation-cap" 
+                iconColorClass="text-emerald-500" 
+                members={undergraduates} 
+              />
+            </ScrollReveal>
           </div>
         );
 
       case 'teaching':
         return (
           <div className="flex flex-col gap-8 text-left max-w-4xl">
-            <h3 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 mb-2 font-sans tracking-tight">
-              Academic Courses & Seminars
-            </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400 font-sans mb-4">
-              LIPAI professors are active in computer science and engineering programs, teaching key subjects in computer vision and medicine.
-            </p>
+            <ScrollReveal>
+              <h3 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 mb-2 font-sans tracking-tight">
+                Academic Courses & Seminars
+              </h3>
+              <p className="text-sm text-slate-500 dark:text-slate-400 font-sans mb-4">
+                LIPAI professors are active in computer science and engineering programs, teaching key subjects in computer vision and medicine.
+              </p>
+            </ScrollReveal>
             <div className="flex flex-col gap-6">
-              {coursesData.map(course => (
-                <div key={course.id} className="p-6 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col sm:flex-row sm:items-start gap-4 hover:shadow-sm transition-all duration-200">
-                  <div className="shrink-0 flex items-center justify-center p-3 rounded-xl bg-secondary/8 text-secondary dark:bg-secondary/15">
-                    <Icon name="book" size={24} />
-                  </div>
-                  <div className="flex-grow flex flex-col gap-1.5">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-mono text-xs font-bold text-slate-400 dark:text-slate-500 tracking-wider uppercase">
-                        {course.code}
-                      </span>
-                      <span className="inline-flex px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-sans font-semibold text-[10px] uppercase">
-                        {course.level}
-                      </span>
+              {coursesData.map((course, idx) => (
+                <ScrollReveal key={course.id} delay={idx * 100}>
+                  <div className="p-6 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col sm:flex-row sm:items-start gap-4 hover:shadow-sm transition-all duration-200">
+                    <div className="shrink-0 flex items-center justify-center p-3 rounded-xl bg-secondary/8 text-secondary dark:bg-secondary/15">
+                      <Icon name="book" size={24} />
                     </div>
-                    <h4 className="font-bold text-base text-slate-900 dark:text-slate-50">
-                      {course.name}
-                    </h4>
-                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                      Instructor: <span className="text-slate-700 dark:text-slate-300">{course.instructor}</span>
-                    </p>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-                      {course.desc}
-                    </p>
+                    <div className="flex-grow flex flex-col gap-1.5">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-mono text-xs font-bold text-slate-400 dark:text-slate-500 tracking-wider uppercase">
+                          {course.code}
+                        </span>
+                        <span className="inline-flex px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-sans font-semibold text-[10px] uppercase">
+                          {course.level}
+                        </span>
+                      </div>
+                      <h4 className="font-bold text-base text-slate-900 dark:text-slate-50">
+                        {course.name}
+                      </h4>
+                      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        Instructor: <span className="text-slate-700 dark:text-slate-300">{course.instructor}</span>
+                      </p>
+                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                        {course.desc}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -145,35 +158,39 @@ export const AboutPage: React.FC = () => {
       case 'awards':
         return (
           <div className="flex flex-col gap-8 text-left max-w-4xl">
-            <h3 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 mb-2 font-sans tracking-tight">
-              Academic Recognition & Awards
-            </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400 font-sans mb-4">
-              LIPAI team members are frequently honored with awards for their impactful healthcare innovations and academic achievements.
-            </p>
+            <ScrollReveal>
+              <h3 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 mb-2 font-sans tracking-tight">
+                Academic Recognition & Awards
+              </h3>
+              <p className="text-sm text-slate-500 dark:text-slate-400 font-sans mb-4">
+                LIPAI team members are frequently honored with awards for their impactful healthcare innovations and academic achievements.
+              </p>
+            </ScrollReveal>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {awardsData.map(award => (
-                <div key={award.id} className="p-6 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col gap-4 hover:shadow-sm transition-all duration-200">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="p-3 bg-accent/8 text-accent dark:bg-accent/15 rounded-xl shrink-0">
-                      <Icon name="trophy" size={24} />
+              {awardsData.map((award, idx) => (
+                <ScrollReveal key={award.id} delay={idx * 100}>
+                  <div className="p-6 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col gap-4 hover:shadow-sm transition-all duration-200 h-full">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="p-3 bg-accent/8 text-accent dark:bg-accent/15 rounded-xl shrink-0">
+                        <Icon name="trophy" size={24} />
+                      </div>
+                      <span className="font-mono text-xs font-bold text-accent px-2 py-0.5 bg-accent/5 rounded-md">
+                        {award.year}
+                      </span>
                     </div>
-                    <span className="font-mono text-xs font-bold text-accent px-2 py-0.5 bg-accent/5 rounded-md">
-                      {award.year}
-                    </span>
+                    <div>
+                      <h4 className="font-bold text-base text-slate-900 dark:text-slate-50 mb-1">
+                        {award.title}
+                      </h4>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold mb-3">
+                        Recipient: <span className="text-slate-700 dark:text-slate-300 font-bold">{award.recepient}</span>
+                      </p>
+                      <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                        {award.desc}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-bold text-base text-slate-900 dark:text-slate-50 mb-1">
-                      {award.title}
-                    </h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold mb-3">
-                      Recipient: <span className="text-slate-700 dark:text-slate-300 font-bold">{award.recepient}</span>
-                    </p>
-                    <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      {award.desc}
-                    </p>
-                  </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>

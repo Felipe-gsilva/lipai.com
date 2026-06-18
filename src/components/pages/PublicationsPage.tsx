@@ -2,10 +2,21 @@ import React from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { PageLayout } from '../templates/PageLayout';
 import { PublicationItem } from '../molecules/PublicationItem';
+import { ScrollReveal } from '../atoms/ScrollReveal';
+import { Pagination } from '../molecules/Pagination';
 import { publicationsData } from '../../data/database';
 
 export const PublicationsPage: React.FC = () => {
   const { section } = useParams<{ section: string }>();
+  const [currentPage, setCurrentPage] = React.useState(1);
+  const [prevSection, setPrevSection] = React.useState(section);
+  const ITEMS_PER_PAGE = 10;
+
+  // Reset to page 1 when changing tabs
+  if (section !== prevSection) {
+    setCurrentPage(1);
+    setPrevSection(section);
+  }
 
   if (!section) {
     return <Navigate to="/publications/journals" replace />;
@@ -31,6 +42,13 @@ export const PublicationsPage: React.FC = () => {
   const currentType = getPublicationType();
   const filteredPubs = publicationsData.filter(pub => pub.type === currentType);
 
+  // Pagination logic
+  const totalPages = Math.ceil(filteredPubs.length / ITEMS_PER_PAGE);
+  const currentPubsChunk = filteredPubs.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
+
   const getPageSectionTitle = () => {
     switch (section) {
       case 'journals': return 'Journal Publications';
@@ -54,18 +72,28 @@ export const PublicationsPage: React.FC = () => {
         
         {filteredPubs.length > 0 ? (
           <div className="flex flex-col gap-4">
-            {filteredPubs.map((pub) => (
-              <PublicationItem
-                key={pub.id}
-                authors={pub.authors}
-                title={pub.title}
-                source={pub.source}
-                year={pub.year}
-                type={pub.type}
-                link={pub.link}
-                metrics={pub.metrics}
-              />
+            {currentPubsChunk.map((pub, index) => (
+              <ScrollReveal key={pub.id} delay={index * 50}>
+                <PublicationItem
+                  authors={pub.authors}
+                  title={pub.title}
+                  source={pub.source}
+                  year={pub.year}
+                  type={pub.type}
+                  link={pub.link}
+                  metrics={pub.metrics}
+                />
+              </ScrollReveal>
             ))}
+
+            <Pagination 
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={(page) => {
+                setCurrentPage(page);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
           </div>
         ) : (
           <p className="text-sm text-slate-500 dark:text-slate-400 font-sans italic p-8 border border-dashed border-slate-200 dark:border-border-dark rounded-2xl text-center">

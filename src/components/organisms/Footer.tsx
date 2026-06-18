@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ScrollReveal } from '../atoms/ScrollReveal';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="bg-[#EFF2FF] dark:bg-[#090D16] border-t border-slate-200 dark:border-border-dark py-12 px-6 mt-auto transition-all duration-300">
-      <div className="max-w-7xl mx-auto">
+      <ScrollReveal className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start text-left">
           
           {/* Left brand column */}
@@ -58,7 +59,7 @@ export const Footer: React.FC = () => {
           </p>
         </div>
 
-      </div>
+      </ScrollReveal>
 
     </footer>
   );
