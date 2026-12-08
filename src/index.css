@@ -4,23 +4,31 @@
 @variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Brand color overrides matching DESIGN.md */
+  /* Brand accents */
   --color-primary: #6366F1;
-  --color-primary-hover: #4f46e5;
+  --color-primary-hover: #4F46E5;
+  --color-primary-bright: #818CF8;
   --color-secondary: #06B6D4;
-  --color-secondary-hover: #0891b2;
+  --color-secondary-hover: #0891B2;
+  --color-secondary-bright: #22D3EE;
   --color-tertiary: #F43F5E;
-  --color-tertiary-hover: #e11d48;
+  --color-tertiary-hover: #E11D48;
   --color-accent: #F59E0B;
-  --color-accent-hover: #d97706;
+  --color-accent-hover: #D97706;
 
-  /* Scientific themes */
-  --color-bg-light: #F8FAFC;
-  --color-bg-dark: #090D16;
+  /* Neutral light & obsidian dark surface/border hierarchy (scenerepresentations.org inspired) */
+  --color-bg-light: #FAFAFA;
+  --color-surface-light: #F4F4F5;
   --color-card-light: #FFFFFF;
-  --color-card-dark: #161F30;
-  --color-border-light: #E2E8F0;
-  --color-border-dark: #243046;
+  --color-border-light: #E4E4E7;
+  --color-border-light-strong: #D4D4D8;
+
+  --color-bg-dark: #000000;
+  --color-surface-dark: #0A0A0B;
+  --color-card-dark: #111113;
+  --color-card-dark-hover: #18181B;
+  --color-border-dark: #222226;
+  --color-border-dark-strong: #2E2E34;
 
   /* Typography maps — Swiss neo-grotesque matching MIT Scene Representation Group (Messina Sans equivalent) */
   --font-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
@@ -30,6 +38,14 @@
 
 /* Global Reset & Scrollbars using standard classes */
 @layer base {
+  html {
+    color-scheme: light;
+  }
+
+  :is(.dark, [data-theme="dark"]) {
+    color-scheme: dark;
+  }
+
   html, body {
     width: 100%;
     height: 100%;
@@ -39,28 +55,28 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: var(--color-bg-light);
-    color: #334155;
+    color: #3F3F46;
     scroll-behavior: smooth;
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
 
-  [data-theme="dark"] body {
+  :is(.dark, [data-theme="dark"]) body {
     background-color: var(--color-bg-dark);
-    color: #94A3B8;
+    color: #D4D4D8;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-sans);
-    color: #0F172A;
+    color: #09090B;
   }
 
-  [data-theme="dark"] h1, 
-  [data-theme="dark"] h2, 
-  [data-theme="dark"] h3, 
-  [data-theme="dark"] h4, 
-  [data-theme="dark"] h5, 
-  [data-theme="dark"] h6 {
-    color: #F8FAFC;
+  :is(.dark, [data-theme="dark"]) h1,
+  :is(.dark, [data-theme="dark"]) h2,
+  :is(.dark, [data-theme="dark"]) h3,
+  :is(.dark, [data-theme="dark"]) h4,
+  :is(.dark, [data-theme="dark"]) h5,
+  :is(.dark, [data-theme="dark"]) h6 {
+    color: #FAFAFA;
   }
 }
 
@@ -73,32 +89,28 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 9999px;
+  background: #D4D4D8;
+  border-radius: 0px;
 }
-[data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background: #334155;
+:is(.dark, [data-theme="dark"]) ::-webkit-scrollbar-thumb {
+  background: #2E2E34;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: #A1A1AA;
+}
+:is(.dark, [data-theme="dark"]) ::-webkit-scrollbar-thumb:hover {
+  background: #52525B;
 }
 
-/* Dynamic visual overlay */
-.neural-dots {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.04;
-  background-image: radial-gradient(#6366F1 1.5px, transparent 0);
-  background-size: 24px 24px;
+/* Subtle repeating prism-triangle grid texture (for dedicated visual showcase grids only) */
+.bg-prism-grid {
+  background-color: var(--color-bg-light);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='10,8.2 12,11.7 8,11.7' fill='%2309090B' fill-opacity='0.09'/%3E%3C/svg%3E");
+  background-size: 20px 20px;
 }
-[data-theme="dark"] .neural-dots {
-  opacity: 0.08;
-  background-image: radial-gradient(#06B6D4 1.5px, transparent 0);
+:is(.dark, [data-theme="dark"]) .bg-prism-grid {
+  background-color: var(--color-bg-dark);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='10,8.2 12,11.7 8,11.7' fill='%23FFFFFF' fill-opacity='0.10'/%3E%3C/svg%3E");
 }
 
 .gradient-text-brand {
@@ -115,7 +127,7 @@
     background: transparent;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    @apply bg-slate-200 dark:bg-slate-700 rounded-full;
+    @apply bg-zinc-300 dark:bg-zinc-700 rounded-none;
   }
 }
 

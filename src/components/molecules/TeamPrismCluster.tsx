@@ -54,7 +54,7 @@ const AvatarCircle: React.FC<AvatarCircleProps> = ({
       {/* Floating Tooltip on Hover / Focus */}
       <span
         role="tooltip"
-        className={`pointer-events-none absolute -top-10 ${tooltipAlignClass} whitespace-nowrap px-2.5 py-1 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[11px] font-sans shadow-lg opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-150 z-50`}
+        className={`pointer-events-none absolute -top-10 ${tooltipAlignClass} whitespace-nowrap px-2.5 py-1 bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-sans shadow-lg opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-150 z-50`}
       >
         <span className="font-bold">{member.name}</span>
         <span className="opacity-75">
@@ -69,7 +69,7 @@ const AvatarCircle: React.FC<AvatarCircleProps> = ({
       </span>
 
       {/* Overlapping circular portrait */}
-      <span className="relative block w-9 h-9 xl:w-10 xl:h-10 2xl:w-11 2xl:h-11 rounded-full overflow-hidden ring-2 ring-white dark:ring-bg-dark bg-slate-100 dark:bg-slate-800 shadow-sm transition-transform duration-150 ease-out group-hover:scale-120 group-hover:-translate-y-0.5 group-hover:ring-primary group-focus-visible:scale-120">
+      <span className="relative block w-9 h-9 xl:w-10 xl:h-10 2xl:w-11 2xl:h-11 rounded-full overflow-hidden ring-2 ring-bg-light dark:ring-bg-dark bg-surface-light dark:bg-card-dark shadow-sm transition-transform duration-150 ease-out group-hover:scale-120 group-hover:-translate-y-0.5 group-hover:ring-primary dark:group-hover:ring-primary-bright group-focus-visible:scale-120">
         <img
           src={src}
           alt={member.name}
@@ -141,7 +141,7 @@ export const TeamPrismCluster: React.FC = () => {
 
       <Link
         to="/people/professors"
-        className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors whitespace-nowrap"
+        className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-primary dark:hover:text-primary-bright transition-colors whitespace-nowrap"
       >
         {members.length} members →
       </Link>

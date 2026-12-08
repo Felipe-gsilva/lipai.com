@@ -20,53 +20,49 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   desc,
   subTabs,
 }) => {
+  const hasSubTabs = Boolean(subTabs && subTabs.length > 0);
+
   return (
     <div className="flex flex-col min-h-screen w-full transition-colors duration-300">
 
-      {/* Hero Page Banner Section */}
-      <section className="relative py-14 bg-slate-100 dark:bg-[#0c1220]/60 border-b border-slate-200 dark:border-border-dark overflow-hidden shrink-0 transition-colors duration-300">
-        <div className="neural-dots" />
-        <div className="absolute top-1/2 left-10 w-[200px] h-[200px] rounded-full bg-primary/5 blur-3xl pointer-events-none" />
-        
-        <div className="max-w-7xl mx-auto px-6 relative z-10 text-left">
-          <h1 className="text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-slate-50 mb-2 tracking-tight">
+      {/* Header Banner Section */}
+      <section className="bg-bg-light dark:bg-bg-dark border-b border-border-light-strong dark:border-border-dark-strong shrink-0 transition-colors duration-300">
+        <div
+          className={`max-w-[1680px] mx-auto px-6 lg:px-10 pt-8 lg:pt-10 ${hasSubTabs ? 'pb-0' : 'pb-7 lg:pb-8'} text-left`}
+        >
+          <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-semibold text-zinc-950 dark:text-zinc-50 mb-1.5 tracking-tight">
             {title}
           </h1>
-          <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-sans max-w-2xl leading-relaxed font-normal">
+          <p className="text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400 font-sans max-w-3xl leading-relaxed font-normal">
             {desc}
           </p>
+
+          {/* Integrated hairline bottom-underlined Sub-Tabs */}
+          {hasSubTabs && (
+            <nav className="flex items-center gap-6 mt-6 overflow-x-auto select-none -mb-px">
+              {subTabs!.map((tab, idx) => (
+                <NavLink
+                  key={idx}
+                  to={tab.path}
+                  end
+                  className={({ isActive }) => `
+                    pb-3 text-xs sm:text-sm font-sans whitespace-nowrap transition-colors border-b-2
+                    ${isActive
+                      ? 'font-semibold text-zinc-950 dark:text-zinc-50 border-primary dark:border-primary-bright'
+                      : 'font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 border-transparent'}
+                  `}
+                >
+                  {tab.name}
+                </NavLink>
+              ))}
+            </nav>
+          )}
         </div>
       </section>
 
-      {/* Main Content Boundary containing sub-navigation and child components */}
-      <main className="flex-grow max-w-7xl w-full mx-auto px-6 py-12 flex flex-col gap-8 relative">
-        
-        {/* Floating background glowing node */}
-        <div className="absolute bottom-20 right-10 w-[300px] h-[300px] rounded-full bg-secondary/5 blur-3xl pointer-events-none" />
-        
-        {/* Horizontal Slide Tabs inside Pages */}
-        {subTabs && subTabs.length > 0 && (
-          <nav className="flex items-center gap-1.5 border-b border-slate-200 dark:border-border-dark pb-3 overflow-x-auto shrink-0 select-none">
-            {subTabs.map((tab, idx) => (
-              <NavLink
-                key={idx}
-                to={tab.path}
-                end
-                className={({ isActive }) => `
-                  px-4 py-2 text-xs sm:text-sm font-bold font-sans rounded-xl tracking-wide whitespace-nowrap transition-all duration-150
-                  ${isActive 
-                    ? 'text-primary bg-primary/6 dark:bg-primary/10 font-black shadow-sm border border-primary/10 dark:border-primary/15' 
-                    : 'text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800/80'}
-                `}
-              >
-                {tab.name}
-              </NavLink>
-            ))}
-          </nav>
-        )}
-
-        {/* Dynamic Inner Layout Body */}
-        <div className="relative z-10 flex flex-col gap-10">
+      {/* Main Content Boundary */}
+      <main className="flex-grow w-full bg-bg-light dark:bg-bg-dark">
+        <div className="max-w-[1680px] w-full mx-auto px-6 lg:px-10 py-8 lg:py-10 flex flex-col gap-10">
           {children}
         </div>
       </main>

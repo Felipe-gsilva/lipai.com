@@ -89,7 +89,7 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/85 dark:bg-bg-dark/90 backdrop-blur-xl border-b border-slate-200 dark:border-border-dark transition-all duration-300">
+    <header className="sticky top-0 z-50 bg-card-light/90 dark:bg-surface-dark/95 backdrop-blur-xl border-b border-border-light-strong dark:border-border-dark-strong transition-all duration-300">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
 
         {/* Brand Logo Link */}
@@ -113,10 +113,10 @@ export const Header: React.FC = () => {
                   key={entry.label}
                   to={entry.path || '/'}
                   className={({ isActive }) => `
-                    px-3.5 py-2 font-sans font-semibold text-sm rounded-lg transition-all duration-200
+                    px-3.5 py-2 font-sans font-semibold text-sm rounded-none transition-all duration-200
                     ${isActive
-                      ? 'text-primary bg-primary/6 dark:bg-primary/10 font-bold'
-                      : 'text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800/80'}
+                      ? 'text-primary dark:text-primary-bright bg-primary/8 dark:bg-primary/15 font-bold'
+                      : 'text-zinc-700 dark:text-zinc-300 hover:text-primary dark:hover:text-zinc-100 hover:bg-surface-light dark:hover:bg-card-dark-hover'}
                   `}
                 >
                   {entry.label}
@@ -126,12 +126,12 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* Subtle divider on desktop */}
-          <div className="hidden lg:block h-6 w-px bg-slate-200 dark:bg-border-dark mx-1" />
+          <div className="hidden lg:block h-6 w-px bg-border-light-strong dark:bg-border-dark-strong mx-1" />
 
           {/* Light/Dark Theme Switch */}
           <button
             onClick={toggleTheme}
-            className="p-2.5 rounded-xl border border-slate-200 dark:border-border-dark text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 cursor-pointer"
+            className="p-2.5 rounded-none border border-border-light dark:border-border-dark text-zinc-600 dark:text-zinc-400 hover:text-primary dark:hover:text-primary-bright hover:bg-surface-light dark:hover:bg-card-dark-hover transition-all duration-200 cursor-pointer"
             aria-label="Toggle dark mode theme"
             title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           >
@@ -141,7 +141,7 @@ export const Header: React.FC = () => {
           {/* Mobile Hamburger Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(prev => !prev)}
-            className="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-border-dark text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 cursor-pointer"
+            className="lg:hidden p-2.5 rounded-none border border-border-light dark:border-border-dark text-zinc-700 dark:text-zinc-300 hover:bg-surface-light dark:hover:bg-card-dark-hover transition-all duration-200 cursor-pointer"
             aria-label="Toggle navigation menu"
           >
             <Icon name={mobileMenuOpen ? 'x' : 'menu'} size={20} />
@@ -152,7 +152,7 @@ export const Header: React.FC = () => {
       {/* Mobile Sliding Drawer Menu */}
       <div
         className={`
-          fixed top-20 left-0 w-full h-[calc(100vh-80px)] bg-white dark:bg-card-dark border-t border-slate-200 dark:border-border-dark z-45 p-6 flex flex-col gap-3 overflow-y-auto transition-transform duration-300 lg:hidden
+          fixed top-20 left-0 w-full h-[calc(100vh-80px)] bg-card-light dark:bg-surface-dark border-t border-border-light-strong dark:border-border-dark-strong z-45 p-6 flex flex-col gap-3 overflow-y-auto transition-transform duration-300 lg:hidden
           ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
       >
@@ -164,27 +164,27 @@ export const Header: React.FC = () => {
             return (
               <div
                 key={entry.label}
-                className="flex flex-col border border-slate-100 dark:border-slate-800/80 rounded-xl overflow-hidden bg-slate-50/50 dark:bg-bg-dark/40"
+                className="flex flex-col border border-border-light dark:border-border-dark rounded-none overflow-hidden bg-surface-light dark:bg-card-dark"
               >
                 <button
                   onClick={() => toggleMobileGroup(entry.label)}
                   className={`
                     w-full py-3.5 px-4 font-sans font-bold text-sm flex items-center justify-between cursor-pointer transition-all duration-150
-                    ${isGroupActive ? 'text-primary' : 'text-slate-800 dark:text-slate-200'}
+                    ${isGroupActive ? 'text-primary dark:text-primary-bright' : 'text-zinc-800 dark:text-zinc-200'}
                   `}
                 >
                   <span>{entry.label}</span>
                   <Icon
                     name="chevron-down"
                     size={16}
-                    className={`opacity-70 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-primary' : ''}`}
+                    className={`opacity-70 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-primary dark:text-primary-bright' : ''}`}
                   />
                 </button>
 
                 <div
                   className={`
                     transition-all duration-300 ease-in-out overflow-hidden
-                    ${isExpanded ? 'max-h-[300px] border-t border-slate-100 dark:border-slate-800/80 bg-white dark:bg-card-dark p-2' : 'max-h-0'}
+                    ${isExpanded ? 'max-h-[300px] border-t border-border-light dark:border-border-dark bg-card-light dark:bg-bg-dark p-2' : 'max-h-0'}
                   `}
                 >
                   <ul className="flex flex-col gap-1">
@@ -193,10 +193,10 @@ export const Header: React.FC = () => {
                         <NavLink
                           to={item.path}
                           className={({ isActive: isSubActive }) => `
-                            block w-full py-2.5 px-3 rounded-lg font-sans font-medium text-xs transition-all duration-150
+                            block w-full py-2.5 px-3 rounded-none font-sans font-medium text-xs transition-all duration-150
                             ${isSubActive
-                              ? 'bg-primary/5 dark:bg-primary/10 text-primary font-bold'
-                              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-bg-dark/40 hover:text-primary dark:hover:text-primary'}
+                              ? 'bg-primary/8 dark:bg-primary/15 text-primary dark:text-primary-bright font-bold'
+                              : 'text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover hover:text-primary dark:hover:text-zinc-100'}
                           `}
                         >
                           {item.name}
@@ -214,10 +214,10 @@ export const Header: React.FC = () => {
               key={entry.label}
               to={entry.path || '/'}
               className={({ isActive }) => `
-                block w-full py-3.5 px-4 font-sans font-bold text-sm rounded-xl border border-slate-100 dark:border-slate-800/80 transition-all duration-150
+                block w-full py-3.5 px-4 font-sans font-bold text-sm rounded-none border border-border-light dark:border-border-dark transition-all duration-150
                 ${isActive
-                  ? 'text-primary bg-primary/5 dark:bg-primary/10 border-primary/20'
-                  : 'text-slate-800 dark:text-slate-200 bg-slate-50/50 dark:bg-bg-dark/40 hover:bg-slate-100 dark:hover:bg-slate-800'}
+                  ? 'text-primary dark:text-primary-bright bg-primary/8 dark:bg-primary/15 border-primary/30 dark:border-primary/40'
+                  : 'text-zinc-800 dark:text-zinc-200 bg-surface-light dark:bg-card-dark hover:bg-zinc-200/70 dark:hover:bg-card-dark-hover'}
               `}
             >
               {entry.label}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, useLocation, Link } from 'react-router-dom';
 import { Logo } from '../atoms/Logo';
 import { Icon, type IconType } from '../atoms/Icon';
@@ -23,8 +23,18 @@ export const Sidebar: React.FC = () => {
   const [mobileExpandedGroup, setMobileExpandedGroup] = useState<string | null>(null);
   const [desktopExpandedGroup, setDesktopExpandedGroup] = useState<string | null>(null);
 
+  const hoverTimerRef = useRef<number | null>(null);
   const location = useLocation();
-  const collapsed = !hovered;
+  const expanded = hovered;
+
+  // Clear pending hover timer on unmount
+  useEffect(() => {
+    return () => {
+      if (hoverTimerRef.current !== null) {
+        window.clearTimeout(hoverTimerRef.current);
+      }
+    };
+  }, []);
 
   // Close mobile drawer on route change
   useEffect(() => {
@@ -47,6 +57,28 @@ export const Sidebar: React.FC = () => {
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
+
+  const clearHoverTimer = () => {
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+  };
+
+  const handleMouseEnter = () => {
+    clearHoverTimer();
+    hoverTimerRef.current = window.setTimeout(() => {
+      setHovered(true);
+    }, 60);
+  };
+
+  const handleMouseLeave = () => {
+    clearHoverTimer();
+    hoverTimerRef.current = window.setTimeout(() => {
+      setHovered(false);
+      setDesktopExpandedGroup(null);
+    }, 140);
   };
 
   // LIDIA-inspired topics matching layout.excalidraw
@@ -94,47 +126,54 @@ export const Sidebar: React.FC = () => {
     },
   ];
 
-  const handleGroupToggle = (label: string) => {
-    setDesktopExpandedGroup((prev) => (prev === label ? null : label));
+  const handleGroupToggle = (label: string, currentlyExpanded: boolean) => {
+    setDesktopExpandedGroup(currentlyExpanded ? '' : label);
   };
 
   return (
     <>
       {/* =================================================================== */}
-      {/* DESKTOP SIDEBAR (Expands automatically on hover; no chevron arrow)  */}
+      {/* DESKTOP SIDEBAR (Icons stay anchored on 80px rail; smooth drawer)   */}
       {/* =================================================================== */}
       <aside
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => {
-          setHovered(false);
-          setDesktopExpandedGroup(null);
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onFocus={() => {
+          clearHoverTimer();
+          setHovered(true);
+        }}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            clearHoverTimer();
+            setHovered(false);
+            setDesktopExpandedGroup(null);
+          }
         }}
         className={`
-          hidden lg:flex fixed top-0 left-0 h-screen bg-white dark:bg-card-dark border-r border-slate-200/80 dark:border-border-dark flex-col justify-between transition-all duration-200 ease-out z-50
-          ${collapsed ? 'w-20' : 'w-60 shadow-2xl'}
+          hidden lg:flex fixed top-0 left-0 h-screen bg-card-light dark:bg-surface-dark border-r border-border-light-strong dark:border-border-dark-strong flex-col justify-between overflow-hidden will-change-[width] transition-[width,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] z-50
+          ${expanded ? 'w-60 shadow-lg dark:shadow-black/70' : 'w-20'}
         `}
       >
-        {/* Top bar: Logo (no text, no expand arrow) */}
-        <div className="h-20 border-b border-slate-100 dark:border-border-dark shrink-0 flex items-center justify-between px-5">
-          <Link to="/" className="flex items-center shrink-0" aria-label="LIPAI Home">
-            <Logo size={collapsed ? 36 : 40} showText={false} variant="dark" />
-          </Link>
-
-          {!collapsed && (
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="w-9 h-9 flex items-center justify-center text-slate-500 hover:text-primary hover:bg-slate-100 dark:text-slate-400 dark:hover:text-primary dark:hover:bg-slate-800 cursor-pointer transition-colors"
-              title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              aria-label="Toggle dark mode theme"
+        {/* Top bar: Logo anchored at 79px slot + fading wordmark */}
+        <div className="h-20 border-b border-border-light dark:border-border-dark shrink-0 flex items-center overflow-hidden">
+          <Link to="/" className="flex items-center h-full w-full" aria-label="LIPAI Home">
+            <span className="w-[79px] shrink-0 flex items-center justify-center">
+              <Logo size={36} showText={false} variant="dark" />
+            </span>
+            <span
+              className={`font-sans font-semibold text-base tracking-tight text-zinc-950 dark:text-zinc-50 whitespace-nowrap transition-all ${
+                expanded
+                  ? 'opacity-100 translate-x-0 duration-200 delay-75'
+                  : 'opacity-0 -translate-x-1 duration-150 pointer-events-none'
+              }`}
             >
-              <Icon name={theme === 'light' ? 'moon' : 'sun'} size={17} className="shrink-0" />
-            </button>
-          )}
+              LIPAI
+            </span>
+          </Link>
         </div>
 
-        {/* Navigation Links (collapsed: icons only | expanded on hover: text only) */}
-        <nav className="flex-grow py-6 px-3 overflow-y-auto overflow-x-hidden flex flex-col gap-1 scrollbar-thin">
+        {/* Navigation Links (icons stay permanently anchored; labels fade in) */}
+        <nav className="flex-grow py-4 overflow-y-auto overflow-x-hidden flex flex-col gap-0.5 scrollbar-thin">
           {navItems.map((item) => {
             const hasChildren = Boolean(item.items && item.items.length > 0);
             const isGroupActive = item.basePath
@@ -145,83 +184,116 @@ export const Sidebar: React.FC = () => {
               (desktopExpandedGroup === null && isGroupActive);
 
             return (
-              <div key={item.label} className="flex flex-col gap-0.5 w-full">
+              <div key={item.label} className="flex flex-col w-full">
                 {hasChildren ? (
                   <button
                     type="button"
-                    onClick={() => handleGroupToggle(item.label)}
-                    title={collapsed ? item.label : undefined}
+                    onClick={() => handleGroupToggle(item.label, isExpanded)}
+                    title={!expanded ? item.label : undefined}
+                    aria-expanded={expanded ? isExpanded : undefined}
                     className={`
-                      w-full flex items-center font-sans font-normal text-sm select-none transition-all duration-150 cursor-pointer
-                      ${collapsed ? 'justify-center p-2.5' : 'justify-between px-3.5 py-2.5'}
+                      relative w-full h-11 flex items-center font-sans text-sm select-none transition-colors duration-150 cursor-pointer
                       ${
                         isGroupActive
-                          ? 'text-primary bg-primary/6 dark:bg-primary/10 font-semibold'
-                          : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-primary dark:hover:text-primary'
+                          ? 'text-primary dark:text-primary-bright bg-primary/8 dark:bg-primary/15 font-semibold'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover hover:text-primary dark:hover:text-zinc-100 font-normal'
                       }
                     `}
                   >
-                    {collapsed ? (
-                      <Icon name={item.icon} size={20} className="shrink-0" />
-                    ) : (
-                      <>
-                        <span className="whitespace-nowrap text-left">{item.label}</span>
-                        <Icon
-                          name="chevron-down"
-                          size={15}
-                          className={`opacity-60 transition-transform duration-200 shrink-0 ${
-                            isExpanded ? 'rotate-180 text-primary opacity-100' : ''
-                          }`}
-                        />
-                      </>
-                    )}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 top-0 bottom-0 w-0.5 transition-colors ${
+                        isGroupActive ? 'bg-primary dark:bg-primary-bright' : 'bg-transparent'
+                      }`}
+                    />
+                    <span className="w-[79px] shrink-0 flex items-center justify-center">
+                      <Icon name={item.icon} size={19} className="shrink-0" />
+                    </span>
+                    <span
+                      className={`flex-1 min-w-0 pr-4 flex items-center justify-between gap-2 whitespace-nowrap transition-all ${
+                        expanded
+                          ? 'opacity-100 translate-x-0 duration-200 delay-75'
+                          : 'opacity-0 -translate-x-1 duration-150 pointer-events-none'
+                      }`}
+                    >
+                      <span className="truncate text-left">{item.label}</span>
+                      <Icon
+                        name="chevron-down"
+                        size={14}
+                        className={`opacity-60 transition-transform duration-200 shrink-0 ${
+                          isExpanded ? 'rotate-180 text-primary dark:text-primary-bright opacity-100' : ''
+                        }`}
+                      />
+                    </span>
                   </button>
                 ) : (
                   <NavLink
                     to={item.path || '/'}
-                    title={collapsed ? item.label : undefined}
+                    title={!expanded ? item.label : undefined}
                     className={({ isActive }) => `
-                      flex items-center font-sans font-normal text-sm transition-all duration-150
-                      ${collapsed ? 'justify-center p-2.5' : 'justify-start px-3.5 py-2.5'}
+                      relative w-full h-11 flex items-center font-sans text-sm select-none transition-colors duration-150
                       ${
                         isActive
-                          ? 'text-primary bg-primary/6 dark:bg-primary/10 font-semibold'
-                          : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-primary dark:hover:text-primary'
+                          ? 'text-primary dark:text-primary-bright bg-primary/8 dark:bg-primary/15 font-semibold'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover hover:text-primary dark:hover:text-zinc-100 font-normal'
                       }
                     `}
                   >
-                    {collapsed ? (
-                      <Icon name={item.icon} size={20} className="shrink-0" />
-                    ) : (
-                      <span className="whitespace-nowrap text-left">{item.label}</span>
+                    {({ isActive }) => (
+                      <>
+                        <span
+                          aria-hidden="true"
+                          className={`absolute left-0 top-0 bottom-0 w-0.5 transition-colors ${
+                            isActive ? 'bg-primary dark:bg-primary-bright' : 'bg-transparent'
+                          }`}
+                        />
+                        <span className="w-[79px] shrink-0 flex items-center justify-center">
+                          <Icon name={item.icon} size={19} className="shrink-0" />
+                        </span>
+                        <span
+                          className={`flex-1 min-w-0 pr-4 flex items-center whitespace-nowrap transition-all ${
+                            expanded
+                              ? 'opacity-100 translate-x-0 duration-200 delay-75'
+                              : 'opacity-0 -translate-x-1 duration-150 pointer-events-none'
+                          }`}
+                        >
+                          <span className="truncate text-left">{item.label}</span>
+                        </span>
+                      </>
                     )}
                   </NavLink>
                 )}
 
-                {/* Sub-links nested accordion (shown when sidebar is expanded on hover) */}
-                {hasChildren && !collapsed && (
+                {/* Smooth CSS grid-rows accordion for sub-links */}
+                {hasChildren && (
                   <div
-                    className={`
-                      transition-all duration-200 ease-in-out overflow-hidden ml-3 pl-3 border-l border-slate-200/80 dark:border-border-dark flex flex-col gap-0.5
-                      ${isExpanded ? 'max-h-64 py-1 opacity-100' : 'max-h-0 py-0 opacity-0'}
-                    `}
+                    className={`grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      expanded && isExpanded
+                        ? 'grid-rows-[1fr] opacity-100'
+                        : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+                    }`}
                   >
-                    {item.items?.map((sub) => (
-                      <NavLink
-                        key={sub.path}
-                        to={sub.path}
-                        className={({ isActive: isSubActive }) => `
-                          block px-3 py-2 font-sans font-medium text-xs transition-all duration-150
-                          ${
-                            isSubActive
-                              ? 'bg-primary/5 dark:bg-primary/10 text-primary font-bold'
-                              : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-primary dark:hover:text-primary'
-                          }
-                        `}
-                      >
-                        {sub.name}
-                      </NavLink>
-                    ))}
+                    <div className="overflow-hidden">
+                      <div className="ml-[39px] pl-[40px] pr-3 py-1 border-l border-border-light dark:border-border-dark flex flex-col gap-0.5">
+                        {item.items?.map((sub) => (
+                          <NavLink
+                            key={sub.path}
+                            to={sub.path}
+                            tabIndex={expanded && isExpanded ? 0 : -1}
+                            className={({ isActive: isSubActive }) => `
+                              block py-1.5 px-2 font-sans text-xs whitespace-nowrap transition-colors duration-150
+                              ${
+                                isSubActive
+                                  ? 'text-primary dark:text-primary-bright font-semibold bg-primary/8 dark:bg-primary/15'
+                                  : 'text-zinc-500 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover hover:text-zinc-950 dark:hover:text-zinc-100'
+                              }
+                            `}
+                          >
+                            {sub.name}
+                          </NavLink>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
@@ -229,26 +301,35 @@ export const Sidebar: React.FC = () => {
           })}
         </nav>
 
-        {/* Collapsed bottom Theme Toggle */}
-        {collapsed && (
-          <div className="py-4 flex items-center justify-center border-t border-slate-100 dark:border-border-dark shrink-0">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="w-10 h-10 flex items-center justify-center text-slate-500 hover:text-primary hover:bg-slate-100 dark:text-slate-400 dark:hover:text-primary dark:hover:bg-slate-800 cursor-pointer transition-colors"
-              title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              aria-label="Toggle dark mode theme"
-            >
+        {/* Bottom Theme Toggle (permanently anchored on the 79px rail) */}
+        <div className="border-t border-border-light dark:border-border-dark shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="w-full h-14 flex items-center text-zinc-600 hover:text-primary hover:bg-surface-light dark:text-zinc-400 dark:hover:text-primary-bright dark:hover:bg-card-dark-hover cursor-pointer transition-colors"
+            title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            aria-label="Toggle dark mode theme"
+          >
+            <span className="w-[79px] shrink-0 flex items-center justify-center">
               <Icon name={theme === 'light' ? 'moon' : 'sun'} size={18} className="shrink-0" />
-            </button>
-          </div>
-        )}
+            </span>
+            <span
+              className={`pr-4 font-sans text-xs font-medium whitespace-nowrap transition-all ${
+                expanded
+                  ? 'opacity-100 translate-x-0 duration-200 delay-75'
+                  : 'opacity-0 -translate-x-1 duration-150 pointer-events-none'
+              }`}
+            >
+              {theme === 'light' ? 'Dark mode' : 'Light mode'}
+            </span>
+          </button>
+        </div>
       </aside>
 
       {/* =================================================================== */}
       {/* MOBILE TOP BAR (< lg)                                               */}
       {/* =================================================================== */}
-      <header className="lg:hidden sticky top-0 z-50 bg-white/85 dark:bg-bg-dark/90 backdrop-blur-xl border-b border-slate-200 dark:border-border-dark transition-all duration-300 h-20 w-full flex items-center justify-between px-6 shrink-0">
+      <header className="lg:hidden sticky top-0 z-50 bg-card-light/95 dark:bg-surface-dark/95 backdrop-blur-xl border-b border-border-light-strong dark:border-border-dark-strong transition-all duration-300 h-20 w-full flex items-center justify-between px-6 shrink-0">
         <Link to="/" className="flex items-center shrink-0" aria-label="LIPAI Home">
           <Logo size={40} showText={false} variant="dark" />
         </Link>
@@ -257,7 +338,7 @@ export const Sidebar: React.FC = () => {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2.5 border border-slate-200 dark:border-border-dark text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 cursor-pointer"
+            className="p-2.5 border border-border-light dark:border-border-dark text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover transition-all duration-200 cursor-pointer"
             aria-label="Toggle dark mode theme"
           >
             <Icon name={theme === 'light' ? 'moon' : 'sun'} size={18} />
@@ -266,7 +347,7 @@ export const Sidebar: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileDrawerOpen((prev) => !prev)}
-            className="p-2.5 border border-slate-200 dark:border-border-dark text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 cursor-pointer"
+            className="p-2.5 border border-border-light dark:border-border-dark text-zinc-700 dark:text-zinc-300 hover:bg-surface-light dark:hover:bg-card-dark-hover transition-all duration-200 cursor-pointer"
             aria-label="Toggle navigation menu"
           >
             <Icon name={mobileDrawerOpen ? 'x' : 'menu'} size={20} />
@@ -274,10 +355,10 @@ export const Sidebar: React.FC = () => {
         </div>
       </header>
 
-      {/* Mobile Drawer (text only) */}
+      {/* Mobile Drawer */}
       <div
         className={`
-          fixed top-20 left-0 w-full h-[calc(100vh-80px)] bg-white dark:bg-card-dark border-t border-slate-200 dark:border-border-dark z-45 p-6 flex flex-col gap-3 overflow-y-auto transition-transform duration-300 lg:hidden
+          fixed top-20 left-0 w-full h-[calc(100vh-80px)] bg-card-light dark:bg-surface-dark border-t border-border-light-strong dark:border-border-dark-strong z-45 p-6 flex flex-col gap-3 overflow-y-auto transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden
           ${mobileDrawerOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
       >
@@ -289,7 +370,7 @@ export const Sidebar: React.FC = () => {
             return (
               <div
                 key={entry.label}
-                className="flex flex-col border border-slate-100 dark:border-slate-800/80 overflow-hidden bg-slate-50/50 dark:bg-bg-dark/40"
+                className="flex flex-col border border-border-light dark:border-border-dark overflow-hidden bg-surface-light dark:bg-card-dark"
               >
                 <button
                   type="button"
@@ -297,16 +378,19 @@ export const Sidebar: React.FC = () => {
                     setMobileExpandedGroup((prev) => (prev === entry.label ? null : entry.label))
                   }
                   className={`
-                    w-full py-3.5 px-4 font-sans font-bold text-sm flex items-center justify-between cursor-pointer transition-all duration-150
-                    ${isGroupActive ? 'text-primary' : 'text-slate-800 dark:text-slate-200'}
+                    w-full py-3.5 px-4 font-sans font-semibold text-sm flex items-center justify-between cursor-pointer transition-all duration-150
+                    ${isGroupActive ? 'text-primary dark:text-primary-bright' : 'text-zinc-800 dark:text-zinc-200'}
                   `}
                 >
-                  <span>{entry.label}</span>
+                  <span className="flex items-center gap-3">
+                    <Icon name={entry.icon} size={17} className="shrink-0" />
+                    <span>{entry.label}</span>
+                  </span>
                   <Icon
                     name="chevron-down"
                     size={16}
                     className={`opacity-70 transition-transform duration-200 ${
-                      isExpanded ? 'rotate-180 text-primary' : ''
+                      isExpanded ? 'rotate-180 text-primary dark:text-primary-bright' : ''
                     }`}
                   />
                 </button>
@@ -316,7 +400,7 @@ export const Sidebar: React.FC = () => {
                     transition-all duration-300 ease-in-out overflow-hidden
                     ${
                       isExpanded
-                        ? 'max-h-[300px] border-t border-slate-100 dark:border-slate-800/80 bg-white dark:bg-card-dark p-2'
+                        ? 'max-h-[300px] border-t border-border-light dark:border-border-dark bg-card-light dark:bg-bg-dark p-2'
                         : 'max-h-0'
                     }
                   `}
@@ -330,8 +414,8 @@ export const Sidebar: React.FC = () => {
                             block w-full py-2.5 px-3 font-sans font-medium text-xs transition-all duration-150
                             ${
                               isSubActive
-                                ? 'bg-primary/5 dark:bg-primary/10 text-primary font-bold'
-                                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-bg-dark/40 hover:text-primary dark:hover:text-primary'
+                                ? 'bg-primary/8 dark:bg-primary/15 text-primary dark:text-primary-bright font-semibold'
+                                : 'text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover hover:text-primary dark:hover:text-zinc-100'
                             }
                           `}
                         >
@@ -350,15 +434,16 @@ export const Sidebar: React.FC = () => {
               key={entry.label}
               to={entry.path || '/'}
               className={({ isActive }) => `
-                block w-full py-3.5 px-4 font-sans font-bold text-sm border border-slate-100 dark:border-slate-800/80 transition-all duration-150
+                flex items-center gap-3 w-full py-3.5 px-4 font-sans font-semibold text-sm border border-border-light dark:border-border-dark transition-all duration-150
                 ${
                   isActive
-                    ? 'text-primary bg-primary/5 dark:bg-primary/10 border-primary/20'
-                    : 'text-slate-800 dark:text-slate-200 bg-slate-50/50 dark:bg-bg-dark/40 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'text-primary dark:text-primary-bright bg-primary/8 dark:bg-primary/15 border-primary/30 dark:border-primary/40'
+                    : 'text-zinc-800 dark:text-zinc-200 bg-surface-light dark:bg-card-dark hover:bg-zinc-200/70 dark:hover:bg-card-dark-hover'
                 }
               `}
             >
-              {entry.label}
+              <Icon name={entry.icon} size={17} className="shrink-0" />
+              <span>{entry.label}</span>
             </NavLink>
           );
         })}

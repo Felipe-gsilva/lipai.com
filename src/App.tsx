@@ -10,7 +10,7 @@ import { ContactPage } from './components/pages/ContactPage';
 
 function App() {
   return (
-    <div className="flex flex-col lg:flex-row min-h-screen w-full bg-slate-50 dark:bg-bg-dark transition-colors duration-300">
+    <div className="flex flex-col lg:flex-row min-h-screen w-full bg-bg-light dark:bg-bg-dark transition-colors duration-300">
       {/* Global hover-expandable left Sidebar */}
       <Sidebar />
 

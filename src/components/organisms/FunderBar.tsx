@@ -15,10 +15,10 @@ export const FunderBar: React.FC<FunderBarProps> = ({
 }) => {
   return (
     <section
-      className={`py-10 sm:py-12 bg-white dark:bg-card-dark border-y border-slate-200/80 dark:border-border-dark transition-all duration-300 ${className}`}
+      className={`py-10 sm:py-12 bg-card-light dark:bg-card-dark border-y border-border-light dark:border-border-dark transition-all duration-300 ${className}`}
     >
       <ScrollReveal className="max-w-7xl mx-auto px-6">
-        <h3 className="text-center text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 mb-8 font-sans">
+        <h3 className="text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 mb-8 font-sans">
           {title}
         </h3>
 
@@ -29,7 +29,7 @@ export const FunderBar: React.FC<FunderBarProps> = ({
               href={f.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full max-w-[220px] h-16 sm:h-20 flex items-center justify-center p-2 rounded-xl opacity-85 hover:opacity-100 hover:scale-[1.03] transition-all duration-300"
+              className="w-full max-w-[220px] h-16 sm:h-20 flex items-center justify-center p-2 rounded-none opacity-85 hover:opacity-100 hover:scale-[1.03] transition-all duration-300"
               aria-label={f.fullName}
               title={f.fullName}
               style={{ transitionDelay: `${i * 100}ms` }}
@@ -37,7 +37,7 @@ export const FunderBar: React.FC<FunderBarProps> = ({
               <img
                 src={f.logoSrc}
                 alt={`${f.fullName} logo`}
-                className={`w-auto max-w-full object-contain ${f.logoClassName ?? 'h-12 sm:h-14 md:h-16'}`}
+                className={`w-auto max-w-full object-contain dark:brightness-0 dark:invert dark:opacity-75 dark:hover:opacity-100 transition-all ${f.logoClassName ?? 'h-12 sm:h-14 md:h-16'}`}
                 loading="lazy"
                 decoding="async"
               />

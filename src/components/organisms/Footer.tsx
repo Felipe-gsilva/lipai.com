@@ -14,16 +14,16 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-slate-50/90 dark:bg-[#090D16] border-t border-slate-200 dark:border-border-dark py-4 px-6 lg:px-10 mt-auto transition-colors duration-300">
+    <footer className="bg-surface-light dark:bg-surface-dark border-t border-border-light-strong dark:border-border-dark-strong py-4 px-6 lg:px-10 mt-auto transition-colors duration-300">
       <div className="w-full max-w-[1680px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         {/* Left: Copyright & Contact Email */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-[13px] font-light text-slate-500 dark:text-slate-400 font-sans">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-[13px] font-light text-zinc-500 dark:text-zinc-400 font-sans">
           <span>
             &copy; {currentYear} {labInfo.acronym}
           </span>
           <a
             href={`mailto:${labInfo.contact.email}`}
-            className="hover:text-primary transition-colors"
+            className="hover:text-primary dark:hover:text-primary-bright transition-colors"
           >
             {labInfo.contact.email}
           </a>
@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
         <div className="flex flex-wrap items-center gap-y-3 gap-x-4 lg:justify-end">
           {/* Universities group */}
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-light text-slate-500 dark:text-slate-400 font-sans select-none">
+            <span className="text-xs font-light text-zinc-500 dark:text-zinc-400 font-sans select-none">
               Universities
             </span>
             <div className="flex flex-wrap items-center gap-3.5">
@@ -50,7 +50,7 @@ export const Footer: React.FC = () => {
                   <img
                     src={u.logoSrc}
                     alt={`${u.shortName} logo`}
-                    className="h-6 sm:h-7 w-auto object-contain"
+                    className="h-6 sm:h-7 w-auto object-contain dark:brightness-0 dark:invert dark:opacity-75 dark:hover:opacity-100 transition-all"
                     loading="lazy"
                     decoding="async"
                   />
@@ -62,12 +62,12 @@ export const Footer: React.FC = () => {
           {/* Vertical separator (inset, does not touch footer borders) */}
           <span
             aria-hidden="true"
-            className="hidden sm:block h-6 w-px bg-slate-300 dark:bg-slate-700 shrink-0"
+            className="hidden sm:block h-6 w-px bg-border-light-strong dark:bg-border-dark-strong shrink-0"
           />
 
           {/* Fundings group */}
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-light text-slate-500 dark:text-slate-400 font-sans select-none">
+            <span className="text-xs font-light text-zinc-500 dark:text-zinc-400 font-sans select-none">
               Fundings
             </span>
             <div className="flex flex-wrap items-center gap-4">
@@ -84,7 +84,7 @@ export const Footer: React.FC = () => {
                   <img
                     src={f.logoSrc}
                     alt={`${f.shortName} logo`}
-                    className={`${FOOTER_FUNDER_HEIGHT[f.id]} w-auto object-contain`}
+                    className={`${FOOTER_FUNDER_HEIGHT[f.id]} w-auto object-contain dark:brightness-0 dark:invert dark:opacity-75 dark:hover:opacity-100 transition-all`}
                     loading="lazy"
                     decoding="async"
                   />

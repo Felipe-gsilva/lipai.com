@@ -13,19 +13,21 @@ const MemberGrid: React.FC<{ title?: string; members: TeamMember[] }> = ({ title
     <div className="flex flex-col gap-5">
       {title && (
         <div className="flex items-center gap-2.5">
-          <Icon name="graduation-cap" size={18} className="text-primary" />
-          <h3 className="text-base font-extrabold uppercase tracking-wider text-slate-900 dark:text-slate-50">
+          <Icon name="graduation-cap" size={18} className="text-primary dark:text-primary-bright" />
+          <h3 className="text-base font-semibold uppercase tracking-wider text-zinc-950 dark:text-zinc-50">
             {title}
           </h3>
-          <span className="text-xs font-mono font-bold text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
+          <span className="text-xs font-mono font-semibold text-zinc-600 dark:text-zinc-400 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark px-2 py-0.5 rounded-none">
             {members.length}
           </span>
         </div>
       )}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {members.map((member) => (
-          <TeamCard key={member.id} {...member} />
-        ))}
+      <div className="p-5 sm:p-6 border border-border-light-strong dark:border-border-dark-strong bg-prism-grid">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
+          {members.map((member) => (
+            <TeamCard key={member.id} {...member} />
+          ))}
+        </div>
       </div>
     </div>
   );

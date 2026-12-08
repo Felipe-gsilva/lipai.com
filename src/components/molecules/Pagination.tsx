@@ -40,10 +40,10 @@ export const Pagination: React.FC<PaginationProps> = ({
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
         aria-label="Previous Page"
-        className={`p-2 rounded-lg flex items-center justify-center transition-colors duration-200 ${
+        className={`p-2 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark flex items-center justify-center transition-colors duration-200 ${
           currentPage === 1
-            ? 'text-slate-300 dark:text-slate-700 cursor-not-allowed'
-            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+            ? 'text-zinc-300 dark:text-zinc-700 cursor-not-allowed'
+            : 'text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover hover:text-primary dark:hover:text-zinc-100 cursor-pointer'
         }`}
       >
         <Icon name="chevron-left" size={18} />
@@ -53,10 +53,10 @@ export const Pagination: React.FC<PaginationProps> = ({
         <button
           key={page}
           onClick={() => onPageChange(page)}
-          className={`min-w-[36px] h-9 rounded-lg flex items-center justify-center text-sm font-bold font-mono transition-all duration-200 ${
+          className={`min-w-[36px] h-9 rounded-none border flex items-center justify-center text-sm font-bold font-mono transition-all duration-200 cursor-pointer ${
             currentPage === page
-              ? 'bg-primary text-white shadow-sm'
-              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              ? 'bg-primary text-white border-primary'
+              : 'bg-card-light dark:bg-card-dark border-border-light dark:border-border-dark text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover hover:text-primary dark:hover:text-zinc-100'
           }`}
         >
           {page}
@@ -67,10 +67,10 @@ export const Pagination: React.FC<PaginationProps> = ({
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         aria-label="Next Page"
-        className={`p-2 rounded-lg flex items-center justify-center transition-colors duration-200 ${
+        className={`p-2 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark flex items-center justify-center transition-colors duration-200 ${
           currentPage === totalPages
-            ? 'text-slate-300 dark:text-slate-700 cursor-not-allowed'
-            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+            ? 'text-zinc-300 dark:text-zinc-700 cursor-not-allowed'
+            : 'text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover hover:text-primary dark:hover:text-zinc-100 cursor-pointer'
         }`}
       >
         <Icon name="chevron-right" size={18} />

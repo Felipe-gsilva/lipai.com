@@ -102,9 +102,9 @@ export const PublicationsPage: React.FC = () => {
       title="Publications"
       desc="Papers published by lab members in scientific journals, conference proceedings, and recorded lectures & defenses."
     >
-      <div className="flex flex-col gap-6 text-left max-w-5xl">
+      <div className="flex flex-col gap-6 text-left max-w-6xl">
         {/* LIDIA-style Search + Year + Type Filter Bar */}
-        <div className="p-5 rounded-2xl border border-slate-200/70 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col gap-4 shadow-sm">
+        <div className="p-4 rounded-none border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row gap-3">
             <input
               type="search"
@@ -114,7 +114,7 @@ export const PublicationsPage: React.FC = () => {
                 setCurrentPage(1);
               }}
               placeholder="Search by title, venue or author..."
-              className="flex-grow px-4 py-2.5 rounded-xl border border-slate-200 dark:border-border-dark bg-slate-50/70 dark:bg-bg-dark/40 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50"
+              className="flex-grow px-4 py-2.5 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-bg-dark text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-primary/60 dark:focus:border-primary-bright/60 focus:ring-1 focus:ring-primary/40"
             />
             <select
               value={selectedYear}
@@ -123,7 +123,7 @@ export const PublicationsPage: React.FC = () => {
                 setCurrentPage(1);
               }}
               aria-label="Filter by year"
-              className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-border-dark bg-slate-50/70 dark:bg-bg-dark/40 text-sm font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-primary/50"
+              className="px-4 py-2.5 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-bg-dark text-sm font-semibold text-zinc-700 dark:text-zinc-200 focus:outline-none focus:border-primary/60 dark:focus:border-primary-bright/60"
             >
               <option value="all">All years</option>
               {availableYears.map((yr) => (
@@ -143,10 +143,10 @@ export const PublicationsPage: React.FC = () => {
                   setSelectedType(btn.key);
                   setCurrentPage(1);
                 }}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                className={`px-3.5 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border ${
                   selectedType === btn.key
-                    ? 'bg-primary text-white border-primary shadow-sm'
-                    : 'bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-border-dark hover:border-primary/40 hover:text-primary'
+                    ? 'bg-primary text-white border-primary'
+                    : 'bg-card-light dark:bg-card-dark text-zinc-700 dark:text-zinc-300 border-border-light dark:border-border-dark hover:border-primary/50 dark:hover:border-primary-bright/50 hover:text-primary dark:hover:text-primary-bright'
                 }`}
               >
                 {btn.label}
@@ -156,7 +156,7 @@ export const PublicationsPage: React.FC = () => {
         </div>
 
         {/* Result counter */}
-        <p className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">
+        <p className="text-xs font-mono font-bold text-zinc-600 dark:text-zinc-400">
           {filteredPubs.length} {filteredPubs.length === 1 ? 'entry' : 'entries'}
         </p>
 
@@ -165,7 +165,7 @@ export const PublicationsPage: React.FC = () => {
           <div className="flex flex-col gap-8">
             {groupedByYear.map((group) => (
               <div key={group.label} className="flex flex-col gap-4">
-                <h2 className="text-lg font-extrabold text-slate-900 dark:text-slate-50 border-b border-slate-200 dark:border-border-dark pb-2 font-mono">
+                <h2 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 border-b border-border-light-strong dark:border-border-dark-strong pb-2 font-mono">
                   {group.label}
                 </h2>
                 <div className="flex flex-col gap-4">
@@ -198,7 +198,7 @@ export const PublicationsPage: React.FC = () => {
             />
           </div>
         ) : (
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-sans italic p-8 border border-dashed border-slate-200 dark:border-border-dark rounded-2xl text-center">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400 font-sans italic p-8 border border-dashed border-border-light-strong dark:border-border-dark-strong bg-card-light dark:bg-card-dark rounded-none text-center">
             No publications matched your filter criteria.
           </p>
         )}

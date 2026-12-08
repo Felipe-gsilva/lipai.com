@@ -29,21 +29,21 @@ export const UpdatesSection: React.FC = () => {
   };
 
   return (
-    <section className="py-5 pb-8 lg:py-6 lg:pb-8 bg-white dark:bg-bg-dark transition-all duration-300">
+    <section className="flex-grow py-8 lg:py-10 bg-prism-grid transition-all duration-300">
       <ScrollReveal className="w-full max-w-[1680px] mx-auto px-6 lg:px-10 flex flex-col gap-5">
         {/* Inline section header */}
         <div className="flex items-baseline justify-between gap-4">
           <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 text-left">
-            <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-slate-50 tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-semibold text-zinc-950 dark:text-zinc-50 tracking-tight">
               Latest Updates
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-sans font-normal">
+            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 font-sans font-normal">
               Recent news, milestones, and active scientific releases.
             </p>
           </div>
           <Link
             to="/media/news"
-            className="group shrink-0 inline-flex items-center gap-1 font-sans font-medium text-sm text-primary hover:text-primary-hover transition-all duration-200"
+            className="group shrink-0 inline-flex items-center gap-1 font-sans font-medium text-sm text-primary dark:text-primary-bright hover:text-primary-hover transition-all duration-200"
           >
             <span>See all</span>
             <Icon

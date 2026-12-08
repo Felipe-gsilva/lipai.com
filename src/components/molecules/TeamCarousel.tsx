@@ -52,10 +52,10 @@ export const TeamCarousel: React.FC<TeamCarouselProps> = ({ title, icon, iconCol
   return (
     <div className="flex flex-col mb-12 last:mb-0">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-bold uppercase tracking-wider text-slate-900 dark:text-slate-50 flex items-center gap-3">
+        <h3 className="text-lg font-bold uppercase tracking-wider text-zinc-950 dark:text-zinc-50 flex items-center gap-3">
           <Icon name={icon as IconType} size={18} className={iconColorClass} />
           <span>{title}</span>
-          <span className="text-sm font-normal text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full ml-2">
+          <span className="text-sm font-normal text-zinc-600 dark:text-zinc-400 bg-surface-light dark:bg-card-dark border border-border-light dark:border-border-dark px-2 py-0.5 rounded-none ml-2">
             {members.length}
           </span>
         </h3>
@@ -63,7 +63,7 @@ export const TeamCarousel: React.FC<TeamCarouselProps> = ({ title, icon, iconCol
         {members.length > 4 && (
           <button
             onClick={() => setShowAll(!showAll)}
-            className="text-sm font-semibold text-primary hover:text-primary-dark transition-colors flex items-center gap-1"
+            className="text-sm font-semibold text-primary dark:text-primary-bright hover:text-primary-hover transition-colors flex items-center gap-1"
           >
             {showAll ? (
               <>Show Less <Icon name="chevron-up" size={14} /></>
@@ -87,7 +87,7 @@ export const TeamCarousel: React.FC<TeamCarouselProps> = ({ title, icon, iconCol
           {members.length > 4 && !isAtStart && (
             <button
               onClick={() => handleScroll('left')}
-              className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark shadow-md text-slate-600 hover:text-primary transition-all opacity-0 group-hover:opacity-100"
+              className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 p-2 rounded-none bg-card-light dark:bg-card-dark border border-border-light-strong dark:border-border-dark-strong shadow-md text-zinc-600 dark:text-zinc-400 hover:text-primary dark:hover:text-primary-bright transition-all opacity-0 group-hover:opacity-100"
             >
               <Icon name="chevron-left" size={20} />
             </button>
@@ -107,7 +107,7 @@ export const TeamCarousel: React.FC<TeamCarouselProps> = ({ title, icon, iconCol
           {members.length > 4 && !isAtEnd && (
             <button
               onClick={() => handleScroll('right')}
-              className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark shadow-md text-slate-600 hover:text-primary transition-all opacity-0 group-hover:opacity-100"
+              className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 p-2 rounded-none bg-card-light dark:bg-card-dark border border-border-light-strong dark:border-border-dark-strong shadow-md text-zinc-600 dark:text-zinc-400 hover:text-primary dark:hover:text-primary-bright transition-all opacity-0 group-hover:opacity-100"
             >
               <Icon name="chevron-right" size={20} />
             </button>

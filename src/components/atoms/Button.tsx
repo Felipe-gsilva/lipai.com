@@ -20,17 +20,17 @@ export const Button: React.FC<ButtonProps> = ({
   const getVariantClasses = () => {
     switch (variant) {
       case 'primary':
-        return 'bg-gradient-to-r from-primary to-secondary text-white shadow-md hover:shadow-primary/20 hover:-translate-y-0.5 active:scale-96 focus:ring-primary/50';
+        return 'bg-primary hover:bg-primary-hover text-white border border-primary hover:border-primary-hover focus:ring-primary/50';
       case 'secondary':
-        return 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 hover:-translate-y-0.5 active:scale-96 focus:ring-slate-300';
+        return 'bg-card-light dark:bg-card-dark text-zinc-900 dark:text-zinc-100 border border-border-light-strong dark:border-border-dark-strong hover:bg-surface-light dark:hover:bg-card-dark-hover hover:border-zinc-400 dark:hover:border-zinc-500 focus:ring-zinc-400';
       case 'tertiary':
-        return 'bg-gradient-to-r from-tertiary to-primary text-white shadow-md hover:shadow-tertiary/20 hover:-translate-y-0.5 active:scale-96 focus:ring-tertiary/50';
+        return 'bg-tertiary hover:bg-tertiary-hover text-white border border-tertiary focus:ring-tertiary/50';
       case 'accent':
-        return 'bg-gradient-to-r from-accent to-orange-600 text-white shadow-md hover:shadow-accent/20 hover:-translate-y-0.5 active:scale-96 focus:ring-accent/50';
+        return 'bg-accent hover:bg-accent-hover text-zinc-950 border border-accent focus:ring-accent/50';
       case 'outline':
-        return 'bg-transparent border-2 border-primary text-primary hover:bg-primary/5 hover:-translate-y-0.5 active:scale-96 focus:ring-primary/50';
+        return 'bg-transparent border border-primary dark:border-primary-bright text-primary dark:text-primary-bright hover:bg-primary/8 dark:hover:bg-primary/15 focus:ring-primary/50';
       case 'ghost':
-        return 'bg-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-primary active:scale-98';
+        return 'bg-transparent text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover hover:text-primary dark:hover:text-primary-bright';
       default:
         return '';
     }

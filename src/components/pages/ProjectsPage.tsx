@@ -73,9 +73,9 @@ export const ProjectsPage: React.FC = () => {
       subTabs={subTabs}
     >
       {activeTab === 'all' && (
-        <ScrollReveal className="flex flex-col gap-6 text-left max-w-5xl">
+        <ScrollReveal className="flex flex-col gap-6 text-left max-w-6xl">
           {/* LIDIA-inspired Filter Controls */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-2xl border border-slate-200/70 dark:border-border-dark bg-white dark:bg-card-dark shadow-sm">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-none border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark">
             {/* Status pills */}
             <div className="flex items-center gap-1.5 flex-wrap">
               {(
@@ -89,10 +89,10 @@ export const ProjectsPage: React.FC = () => {
                   key={pill.key}
                   type="button"
                   onClick={() => setStatusFilter(pill.key)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                  className={`px-3 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border ${
                     statusFilter === pill.key
                       ? 'bg-primary text-white border-primary'
-                      : 'bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-border-dark hover:border-primary/40'
+                      : 'bg-card-light dark:bg-card-dark text-zinc-700 dark:text-zinc-300 border-border-light dark:border-border-dark hover:border-primary/50 dark:hover:border-primary-bright/50'
                   }`}
                 >
                   {pill.label}
@@ -106,7 +106,7 @@ export const ProjectsPage: React.FC = () => {
                 value={agencyFilter}
                 onChange={(e) => setAgencyFilter(e.target.value)}
                 aria-label="Filter by funding agency"
-                className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-border-dark bg-slate-50/70 dark:bg-bg-dark/40 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-primary/50"
+                className="px-3.5 py-2 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-bg-dark text-xs font-semibold text-zinc-700 dark:text-zinc-200 focus:outline-none focus:border-primary/60 dark:focus:border-primary-bright/60"
               >
                 {agencies.map((ag) => (
                   <option key={ag} value={ag}>
@@ -120,7 +120,7 @@ export const ProjectsPage: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search projects..."
-                className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-border-dark bg-slate-50/70 dark:bg-bg-dark/40 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-primary/50 min-w-[200px]"
+                className="px-3.5 py-2 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-bg-dark text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-primary/60 dark:focus:border-primary-bright/60 min-w-[200px]"
               />
             </div>
           </div>
@@ -130,40 +130,40 @@ export const ProjectsPage: React.FC = () => {
             <div className="flex flex-col gap-5">
               {filteredProjects.map((project, idx) => (
                 <ScrollReveal key={project.id} delay={Math.min(idx * 30, 200)}>
-                  <div className="p-6 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col sm:flex-row gap-4 sm:items-start hover:shadow-sm transition-all duration-200">
-                    <div className="shrink-0 p-3 bg-primary/8 text-primary dark:bg-primary/15 rounded-xl flex items-center justify-center">
+                  <div className="p-6 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark flex flex-col sm:flex-row gap-4 sm:items-start hover:border-primary/45 dark:hover:border-primary-bright/45 transition-all duration-200">
+                    <div className="shrink-0 p-3 bg-primary/8 text-primary dark:bg-primary/15 dark:text-primary-bright rounded-none flex items-center justify-center">
                       <Icon name="award" size={22} />
                     </div>
                     <div className="flex-grow flex flex-col gap-1">
                       <div className="flex items-center gap-2 flex-wrap mb-1">
                         <span
-                          className={`inline-flex px-2 py-0.5 rounded font-sans font-bold text-[10px] uppercase ${
+                          className={`inline-flex px-2 py-0.5 rounded-none font-sans font-bold text-[10px] uppercase ${
                             project.status === 'Active'
-                              ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                              : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                              ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
+                              : 'bg-surface-light dark:bg-card-dark-hover text-zinc-600 dark:text-zinc-400 border border-border-light dark:border-border-dark'
                           }`}
                         >
                           {project.status}
                         </span>
-                        <span className="inline-flex px-2 py-0.5 rounded bg-primary/5 text-primary dark:bg-primary/10 font-sans font-bold text-[10px] uppercase">
+                        <span className="inline-flex px-2 py-0.5 rounded-none bg-primary/8 text-primary dark:bg-primary/15 dark:text-primary-bright border border-primary/20 font-sans font-bold text-[10px] uppercase">
                           {project.agency}
                         </span>
-                        <span className="font-mono text-xxs font-semibold text-slate-400 dark:text-slate-500 tracking-wider">
+                        <span className="font-mono text-xxs font-semibold text-zinc-500 dark:text-zinc-400 tracking-wider">
                           {project.duration}
                         </span>
                       </div>
-                      <h3 className="font-bold text-base text-slate-900 dark:text-slate-50 leading-snug">
+                      <h3 className="font-bold text-base text-zinc-950 dark:text-zinc-50 leading-snug">
                         {project.title}
                       </h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 italic mt-0.5">
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 italic mt-0.5">
                         {project.titlePt}
                       </p>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-                        <span className="font-semibold text-slate-700 dark:text-slate-300">Institution:</span>{' '}
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+                        <span className="font-semibold text-zinc-800 dark:text-zinc-200">Institution:</span>{' '}
                         {project.institution}
                       </p>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                        <span className="font-semibold text-slate-700 dark:text-slate-300">Team:</span>{' '}
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        <span className="font-semibold text-zinc-800 dark:text-zinc-200">Team:</span>{' '}
                         {project.integrants.join(', ')}
                       </p>
                     </div>
@@ -172,7 +172,7 @@ export const ProjectsPage: React.FC = () => {
               ))}
             </div>
           ) : (
-            <p className="text-sm text-slate-500 dark:text-slate-400 italic p-8 border border-dashed border-slate-200 dark:border-border-dark rounded-2xl text-center">
+            <p className="text-sm text-zinc-500 dark:text-zinc-400 italic p-8 border border-dashed border-border-light-strong dark:border-border-dark-strong bg-card-light dark:bg-card-dark rounded-none text-center">
               No projects matched your filters.
             </p>
           )}
@@ -180,9 +180,9 @@ export const ProjectsPage: React.FC = () => {
       )}
 
       {activeTab === 'repository' && (
-        <ScrollReveal className="flex flex-col gap-6 text-left max-w-5xl">
+        <ScrollReveal className="flex flex-col gap-6 text-left max-w-6xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
               Public datasets and open-source implementations released by LIPAI on GitHub (LIPAI-Org), Software Impacts, and Zenodo.
             </p>
             <div className="flex items-center gap-1.5 shrink-0">
@@ -203,10 +203,10 @@ export const ProjectsPage: React.FC = () => {
                   key={pill.key}
                   type="button"
                   onClick={() => setRepoFilter(pill.key)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                  className={`px-3 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border ${
                     repoFilter === pill.key
                       ? 'bg-primary text-white border-primary'
-                      : 'bg-white dark:bg-card-dark text-slate-600 dark:text-slate-300 border-slate-200 dark:border-border-dark hover:border-primary/40'
+                      : 'bg-card-light dark:bg-card-dark text-zinc-700 dark:text-zinc-300 border-border-light dark:border-border-dark hover:border-primary/50 dark:hover:border-primary-bright/50'
                   }`}
                 >
                   {pill.label}
@@ -218,21 +218,21 @@ export const ProjectsPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filteredRepos.map((repo, idx) => (
               <ScrollReveal key={repo.id} delay={Math.min(idx * 40, 240)}>
-                <div className="p-6 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col justify-between hover:shadow-sm transition-all duration-200 h-full">
+                <div className="p-6 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark flex flex-col justify-between hover:border-primary/45 dark:hover:border-primary-bright/45 transition-all duration-200 h-full">
                   <div>
                     <div className="flex items-start justify-between gap-4 mb-3.5">
                       <Badge category={repo.type} />
-                      <span className="font-mono text-[10px] font-bold text-slate-400 dark:text-slate-500">
+                      <span className="font-mono text-[10px] font-bold text-zinc-500 dark:text-zinc-400">
                         {repo.year} · {repo.sizeOrLang}
                       </span>
                     </div>
-                    <h3 className="font-bold text-base text-slate-900 dark:text-slate-50 mb-1 leading-snug">
+                    <h3 className="font-bold text-base text-zinc-950 dark:text-zinc-50 mb-1 leading-snug">
                       {repo.title}
                     </h3>
-                    <p className="text-[11px] font-semibold text-primary/80 dark:text-secondary mb-2">
+                    <p className="text-[11px] font-semibold text-primary dark:text-secondary-bright mb-2">
                       {repo.venue}
                     </p>
-                    <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 mb-5">
+                    <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 mb-5">
                       {repo.desc}
                     </p>
                   </div>
@@ -247,7 +247,7 @@ export const ProjectsPage: React.FC = () => {
                       <Button
                         variant="secondary"
                         size="sm"
-                        className="w-full text-xs font-bold gap-1.5 hover:text-primary dark:hover:text-primary"
+                        className="w-full text-xs font-bold gap-1.5 hover:text-primary dark:hover:text-primary-bright"
                         icon={<Icon name={repo.type === 'Dataset' ? 'database' : 'github'} size={14} />}
                       >
                         {repo.type === 'Dataset' ? 'Access Dataset' : 'View Repository Code'}
@@ -258,7 +258,7 @@ export const ProjectsPage: React.FC = () => {
                         href={repo.secondaryLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-primary transition-colors"
+                        className="inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 hover:text-primary dark:hover:text-primary-bright transition-colors"
                       >
                         <Icon name="external-link" size={12} />
                         <span>Additional Source Link</span>
@@ -273,21 +273,21 @@ export const ProjectsPage: React.FC = () => {
       )}
 
       {activeTab === 'lines' && (
-        <ScrollReveal className="flex flex-col gap-6 text-left max-w-4xl">
+        <ScrollReveal className="flex flex-col gap-6 text-left max-w-6xl">
           {researchLinesData.map((line, idx) => (
             <ScrollReveal key={line.id} delay={idx * 80}>
-              <div className="p-6 sm:p-8 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col gap-4 hover:shadow-sm transition-all duration-200">
-                <h3 className="font-extrabold text-lg text-slate-900 dark:text-slate-50 leading-snug">
+              <div className="p-6 sm:p-8 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark flex flex-col gap-4 hover:border-primary/45 dark:hover:border-primary-bright/45 transition-all duration-200">
+                <h3 className="font-semibold text-lg text-zinc-950 dark:text-zinc-50 leading-snug">
                   {line.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">
                   {line.desc}
                 </p>
                 <div className="flex flex-wrap items-center gap-2 mt-1">
                   {line.keywords.map((kw) => (
                     <span
                       key={kw}
-                      className="inline-flex px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono text-[10px] font-bold"
+                      className="inline-flex px-2.5 py-0.5 rounded-none bg-surface-light dark:bg-card-dark-hover border border-border-light dark:border-border-dark text-zinc-600 dark:text-zinc-300 font-mono text-[10px] font-bold"
                     >
                       {kw}
                     </span>
