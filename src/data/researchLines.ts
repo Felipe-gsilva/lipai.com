@@ -5,25 +5,24 @@ export interface ResearchLine {
   keywords: string[];
 }
 
-
+// Aligned with research interests and applications published on https://lipai.unifesp.br/
 export const researchLinesData: ResearchLine[] = [
   {
     id: 'rl1',
-    title: 'Medical Image Classification & Segmentation',
-    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor. Ut eget imperdiet neque. In sit amet imperdiet ante. Curabitur convallis felis ac sodales tristique. Proin porta est eu ex facilisis vulputate.',
-    keywords: ['Convolutional Networks', 'UNet', 'Magnetic Resonance', 'CT Scans', 'Self-Supervised Learning'],
+    title: 'Medical Image Computing & Histopathology',
+    desc: 'Development of computational methods for H&E stain color normalization, nuclei and lesion segmentation, and automated grading across histopathological images (oral epithelial dysplasia, breast, colorectal, prostate, and lymphoma), white blood cell images, and magnetic resonance imaging (MRI).',
+    keywords: ['Histopathology (H&E)', 'Stain Normalization', 'Nuclei Segmentation', 'White Blood Cells', 'MRI'],
   },
   {
     id: 'rl2',
-    title: 'Digital Pathology & Computational Histology',
-    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor. Ut eget imperdiet neque. In sit amet imperdiet ante. Curabitur convallis felis ac sodales tristique. Proin porta est eu ex facilisis vulputate.',
-    keywords: ['Whole Slide Images', 'Cell Segmentation', 'Cancer Grading', 'Vision Transformers', 'Weakly-Supervised Learning'],
+    title: 'Computer Vision & Pattern Recognition',
+    desc: 'Extraction and combination of handcrafted and deep visual representations—including fractal geometry, percolation features, multidimensional sample entropy, polynomial classifiers, and convolutional and hybrid Vision Transformer ensembles.',
+    keywords: ['Computer Vision', 'Fractal Geometry', 'Percolation Features', 'Sample Entropy', 'Vision Transformers'],
   },
   {
     id: 'rl3',
-    title: 'Generative AI & Image Synthesis for Data Scarcity',
-    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor. Ut eget imperdiet neque. In sit amet imperdiet ante. Curabitur convallis felis ac sodales tristique. Proin porta est eu ex facilisis vulputate.',
-    keywords: ['Diffusion Models', 'Generative Adversarial Networks (GANs)', 'Virtual Histology', 'Data Augmentation', 'Class Imbalance'],
+    title: 'Artificial Intelligence, Machine Learning & XAI',
+    desc: 'Investigation of deep learning, ensemble learning, explainable artificial intelligence (XAI), generative models (GANs and autoencoders), data augmentation, evolutionary optimization, and model compression for reliable clinical decision support.',
+    keywords: ['Deep Learning', 'Explainable AI (XAI)', 'Generative Models (GANs)', 'Ensemble Learning', 'Model Compression'],
   },
 ];
-

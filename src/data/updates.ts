@@ -7,39 +7,38 @@ export interface UpdateItem {
   desc: string;
 }
 
-
+// Highlighted real items from https://lipai.unifesp.br/
 export const updatesData: UpdateItem[] = [
   {
     id: 'u1',
-    title: 'New medical computer vision model published in top-tier journal...',
+    title: 'Fractal descriptors, deep features & XAI for H&E classification (BSPC)',
     category: 'Publication',
-    date: 'October 12, 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&w=400&q=80',
-    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor.',
+    date: '2026',
+    imageUrl: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=400&q=80',
+    desc: 'New journal article by Pereira et al. in Biomedical Signal Processing and Control (Vol. 112) combining fractal descriptors, deep features, and LASSO-regularized Hermite polynomial classification.',
   },
   {
     id: 'u2',
-    title: 'LIPAI hosts state-of-the-art medical AI workshop...',
+    title: 'Upcoming scientific events calendar & SIBGRAPI 2025 Honorable Mention',
     category: 'Event',
-    date: 'October 05, 2026',
+    date: 'Feb. 19, 2026',
     imageUrl: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=400&q=80',
-    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor.',
+    desc: 'Updated calendar of scientific conferences in image processing and computer vision, plus our SIBGRAPI 2025 Honorable Mention for ameloblastoma classification.',
   },
   {
     id: 'u3',
-    title: 'Open applications for undergraduate research fellowships...',
+    title: 'Manuscript reviewer registration & research opportunities at LIPAI',
     category: 'Opportunity',
-    date: 'September 28, 2026',
+    date: 'Open Call',
     imageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=400&q=80',
-    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor.',
+    desc: 'Register to review manuscripts in image processing and computer vision, or contact lipai.group@gmail.com regarding scientific initiation, MSc, PhD, and postdoc tracks.',
   },
   {
     id: 'u4',
-    title: 'High-resolution histopathology dataset released for public use...',
+    title: 'Open datasets & code on LIPAI-Org GitHub and Zenodo (OralEpitheliumDB)',
     category: 'Repository',
-    date: 'September 15, 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=400&q=80',
-    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor.',
+    date: '2024–2025',
+    imageUrl: 'https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&w=400&q=80',
+    desc: 'Public datasets (OralEpitheliumDB and Zenodo RCAug histological tissue segmentation) and open-source implementations available on github.com/LIPAI-Org.',
   },
 ];
-

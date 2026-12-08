@@ -1,34 +1,20 @@
 import React from 'react';
 import { HeroSection } from '../organisms/HeroSection';
-import { FunderBar } from '../organisms/FunderBar';
-import { UniversitiesBar } from '../organisms/UniversitiesBar';
 import { MissionSection } from '../organisms/MissionSection';
 import { UpdatesSection } from '../organisms/UpdatesSection';
 import { Footer } from '../organisms/Footer';
 
 export const HomePage: React.FC = () => {
   return (
-    <div className="flex flex-col min-h-screen w-full transition-colors duration-300">
-
-      {/* Main Home Sections */}
-      <main className="flex-grow flex flex-col">
-        {/* Brand visual statement */}
+    <div className="flex flex-col min-h-screen w-full bg-white dark:bg-bg-dark transition-colors duration-300">
+      {/* Evenly distributed single-viewport landing layout */}
+      <main className="flex-grow flex flex-col justify-evenly">
         <HeroSection />
-
-        {/* Partner universities */}
-        <UniversitiesBar title="Universities" />
-
-        {/* Supporting research agencies */}
-        <FunderBar />
-
-        {/* 3-Column main priorities */}
         <MissionSection />
-
-        {/* Updates newsletter grid */}
         <UpdatesSection />
       </main>
 
-      {/* Global Footer */}
+      {/* MIT Scene Representation Group inspired single-row Footer with logos */}
       <Footer />
     </div>
   );

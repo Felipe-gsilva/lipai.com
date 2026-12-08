@@ -14,6 +14,7 @@ export const UpdateCard: React.FC<UpdateCardProps> = ({
   category,
   date,
   imageUrl,
+  desc,
   onClick,
 }) => {
   const getCategoryColor = () => {
@@ -28,12 +29,12 @@ export const UpdateCard: React.FC<UpdateCardProps> = ({
 
   return (
     <div
-      className="group bg-transparent flex flex-col text-left transition-transform duration-300"
+      className="group bg-transparent flex flex-col text-left transition-transform duration-200 h-full"
       onClick={onClick}
       style={{ cursor: onClick ? 'pointer' : 'default' }}
     >
-      {/* High fidelity image container with exact rounded corners */}
-      <div className="relative w-full h-[180px] sm:h-[160px] md:h-[180px] overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800 shrink-0 shadow-sm border border-slate-100 dark:border-border-dark">
+      {/* Sharp showcase image container */}
+      <div className="relative w-full h-[155px] sm:h-[175px] lg:h-[195px] overflow-hidden rounded-none bg-slate-100 dark:bg-slate-800 shrink-0 border border-slate-200/80 dark:border-border-dark">
         <img
           src={imageUrl}
           alt={title}
@@ -42,17 +43,22 @@ export const UpdateCard: React.FC<UpdateCardProps> = ({
         />
       </div>
 
-      {/* Meta Text below Image matching base image mockup */}
-      <div className="pt-4 px-1 flex flex-col gap-1.5">
-        <span className={`text-[11px] font-extrabold uppercase tracking-wide ${getCategoryColor()}`}>
-          {category}
-        </span>
-        <h4 className="text-[14px] font-bold leading-snug text-slate-900 dark:text-slate-50 line-clamp-2 group-hover:text-primary transition-colors duration-200">
+      {/* Meta & excerpt below image */}
+      <div className="pt-3 flex flex-col gap-1.5 flex-grow">
+        <div className="flex items-center justify-between gap-2">
+          <span className={`text-xs font-medium ${getCategoryColor()}`}>
+            {category}
+          </span>
+          <span className="text-[11px] text-slate-400 dark:text-slate-500 font-sans font-light">
+            {date}
+          </span>
+        </div>
+        <h4 className="text-sm sm:text-[15px] font-semibold leading-snug text-slate-900 dark:text-slate-50 line-clamp-2 group-hover:text-primary transition-colors duration-200">
           {title}
         </h4>
-        <span className="text-[11px] text-slate-400 dark:text-slate-500 font-sans tracking-wide">
-          {date}
-        </span>
+        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2 font-normal">
+          {desc}
+        </p>
       </div>
     </div>
   );

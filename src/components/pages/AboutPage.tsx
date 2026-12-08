@@ -1,213 +1,236 @@
 import React from 'react';
-import { useParams, Navigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { PageLayout } from '../templates/PageLayout';
-
-import { TeamCarousel } from '../molecules/TeamCarousel';
-import { teamData, coursesData, awardsData } from '../../data/database';
+import { Button } from '../atoms/Button';
 import { Icon } from '../atoms/Icon';
 import { ScrollReveal } from '../atoms/ScrollReveal';
+import { UniversitiesBar } from '../organisms/UniversitiesBar';
+import { FunderBar } from '../organisms/FunderBar';
+import {
+  teamData,
+  coursesData,
+  researchLinesData,
+  labInfo,
+} from '../../data/database';
 
 export const AboutPage: React.FC = () => {
-  const { section } = useParams<{ section: string }>();
-
-  // If no section specified, default to history redirect
-  if (!section) {
-    return <Navigate to="/about-us/history" replace />;
-  }
-
-  // Available sub-tabs
-  const subTabs = [
-    { name: 'History of the Lab', path: '/about-us/history' },
-    { name: 'Research Team', path: '/about-us/team' },
-    { name: 'Teaching & Seminars', path: '/about-us/teaching' },
-    { name: 'Awards & Honors', path: '/about-us/awards' },
-  ];
-
-  // Group members into categories
-  const leadership = teamData.filter(m => m.category === 'Leadership');
-  const collaborators = teamData.filter(m => m.category === 'Collaborators');
-  const graduates = teamData.filter(m => m.category === 'PhD Students' || m.category === 'MSc Students');
-  const undergraduates = teamData.filter(m => m.category === 'Undergraduate Students');
-
-  const renderContent = () => {
-    switch (section) {
-      case 'history':
-        return (
-          <ScrollReveal className="flex flex-col gap-8 text-left max-w-4xl">
-            <h3 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 font-sans tracking-tight">
-              Founding & Scientific Journey
-            </h3>
-            <div className="prose dark:prose-invert text-slate-600 dark:text-slate-400 leading-relaxed text-sm flex flex-col gap-6 font-sans">
-              <p>
-                The Interdisciplinary Laboratory of Image Processing and Analysis (in Portuguese, Laboratório Interdisciplinar de Processamento e Análise de Imagens) is an interdisciplinary research group working at the intersection of computer vision, medical image computing, artificial intelligence, and machine learning, with projects mostly applied to histopathology images, white blood cell images, and magnetic resonance imaging (MRI).
-              </p>
-              <p>
-                Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Aliquam at erat 
-                porttitor, lobortis leo id, finibus ex. Sed vel feugiat erat, et scelerisque dui. Cras tempor dolor leo, 
-                non laoreet ante dictum vitae. Nunc vestibulum sapien non interdum pretium. Suspendisse non elementum nisl.
-              </p>
-              <p>
-                Aenean eleifend, dolor ac aliquam tincidunt, sem lacus volutpat ante, sit amet tincidunt odio lacus in diam. 
-                Nullam convallis turpis erat, nec euismod arcu egestas et. Duis finibus, turpis imperdiet luctus hendrerit, 
-                leo libero accumsan lectus, congue imperdiet dui erat non augue.
-              </p>
-            </div>
-            {/* Laboratory Milestone Highlight */}
-            <ScrollReveal delay={200} className="mt-6 p-6 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/10 dark:border-primary/20 flex items-start gap-4">
-              <div className="p-3 bg-primary/10 dark:bg-primary/20 rounded-xl text-primary shrink-0">
-                <Icon name="microscope" size={24} />
-              </div>
-              <div>
-                <h4 className="font-bold text-sm text-slate-900 dark:text-slate-50 mb-1">
-                  Clinical Integration Focus
-                </h4>
-                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut pretium pretium tempor. Ut eget imperdiet neque. 
-                  In sit amet imperdiet ante. Curabitur convallis felis ac sodales tristique.
-                </p>
-              </div>
-            </ScrollReveal>
-          </ScrollReveal>
-        );
-
-      case 'team':
-        return (
-          <div className="flex flex-col gap-0 text-left">
-            <ScrollReveal delay={0}>
-              <TeamCarousel 
-                title="Laboratory Directors" 
-                icon="users" 
-                iconColorClass="text-primary" 
-                members={leadership} 
-              />
-            </ScrollReveal>
-            
-            <ScrollReveal delay={100}>
-              <TeamCarousel 
-                title="Inter-Institutional Collaborators" 
-                icon="users" 
-                iconColorClass="text-secondary" 
-                members={collaborators} 
-              />
-            </ScrollReveal>
-            
-            <ScrollReveal delay={200}>
-              <TeamCarousel 
-                title="PhD & MSc Candidates" 
-                icon="graduation-cap" 
-                iconColorClass="text-tertiary" 
-                members={graduates} 
-              />
-            </ScrollReveal>
-            
-            <ScrollReveal delay={300}>
-              <TeamCarousel 
-                title="Scientific Initiation (IC) Students" 
-                icon="graduation-cap" 
-                iconColorClass="text-emerald-500" 
-                members={undergraduates} 
-              />
-            </ScrollReveal>
-          </div>
-        );
-
-      case 'teaching':
-        return (
-          <div className="flex flex-col gap-8 text-left max-w-4xl">
-            <ScrollReveal>
-              <h3 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 mb-2 font-sans tracking-tight">
-                Academic Courses & Seminars
-              </h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 font-sans mb-4">
-                LIPAI professors are active in computer science and engineering programs, teaching key subjects in computer vision and medicine.
-              </p>
-            </ScrollReveal>
-            <div className="flex flex-col gap-6">
-              {coursesData.map((course, idx) => (
-                <ScrollReveal key={course.id} delay={idx * 100}>
-                  <div className="p-6 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col sm:flex-row sm:items-start gap-4 hover:shadow-sm transition-all duration-200">
-                    <div className="shrink-0 flex items-center justify-center p-3 rounded-xl bg-secondary/8 text-secondary dark:bg-secondary/15">
-                      <Icon name="book" size={24} />
-                    </div>
-                    <div className="flex-grow flex flex-col gap-1.5">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-mono text-xs font-bold text-slate-400 dark:text-slate-500 tracking-wider uppercase">
-                          {course.code}
-                        </span>
-                        <span className="inline-flex px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-sans font-semibold text-[10px] uppercase">
-                          {course.level}
-                        </span>
-                      </div>
-                      <h4 className="font-bold text-base text-slate-900 dark:text-slate-50">
-                        {course.name}
-                      </h4>
-                      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                        Instructor: <span className="text-slate-700 dark:text-slate-300">{course.instructor}</span>
-                      </p>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-                        {course.desc}
-                      </p>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        );
-
-      case 'awards':
-        return (
-          <div className="flex flex-col gap-8 text-left max-w-4xl">
-            <ScrollReveal>
-              <h3 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 mb-2 font-sans tracking-tight">
-                Academic Recognition & Awards
-              </h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 font-sans mb-4">
-                LIPAI team members are frequently honored with awards for their impactful healthcare innovations and academic achievements.
-              </p>
-            </ScrollReveal>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {awardsData.map((award, idx) => (
-                <ScrollReveal key={award.id} delay={idx * 100}>
-                  <div className="p-6 rounded-2xl border border-slate-200/60 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col gap-4 hover:shadow-sm transition-all duration-200 h-full">
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="p-3 bg-accent/8 text-accent dark:bg-accent/15 rounded-xl shrink-0">
-                        <Icon name="trophy" size={24} />
-                      </div>
-                      <span className="font-mono text-xs font-bold text-accent px-2 py-0.5 bg-accent/5 rounded-md">
-                        {award.year}
-                      </span>
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-base text-slate-900 dark:text-slate-50 mb-1">
-                        {award.title}
-                      </h4>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold mb-3">
-                        Recipient: <span className="text-slate-700 dark:text-slate-300 font-bold">{award.recepient}</span>
-                      </p>
-                      <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                        {award.desc}
-                      </p>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        );
-
-      default:
-        return <Navigate to="/about-us/history" replace />;
-    }
-  };
+  const professors = teamData.filter((m) => m.category === 'Leadership');
 
   return (
     <PageLayout
-      title="About the Laboratory"
-      desc="Learn about our foundational history, coordinate members, graduate research pipelines, and academic achievements."
-      subTabs={subTabs}
+      title="About"
+      desc={`${labInfo.acronym} (${labInfo.fullNamePt}) — multi-institutional research in computer vision, medical image computing, artificial intelligence, and machine learning.`}
     >
-      {renderContent()}
+      <div className="flex flex-col gap-14 text-left max-w-5xl">
+        {/* Who we are */}
+        <ScrollReveal className="flex flex-col gap-4">
+          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 font-sans tracking-tight">
+            Who we are
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
+            {labInfo.aboutUs}
+          </p>
+          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
+            {labInfo.applicationDomains}
+          </p>
+        </ScrollReveal>
+
+        {/* What we do */}
+        <ScrollReveal delay={80} className="flex flex-col gap-5">
+          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 font-sans tracking-tight">
+            What we do
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
+            Our research covers the main areas of image processing and artificial intelligence:
+          </p>
+
+          <ul className="flex flex-col gap-4">
+            {researchLinesData.map((line) => (
+              <li
+                key={line.id}
+                className="p-5 rounded-2xl border border-slate-200/70 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col gap-2"
+              >
+                <h3 className="font-bold text-base text-slate-900 dark:text-slate-50">
+                  {line.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {line.desc}
+                </p>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {line.keywords.map((kw) => (
+                    <span
+                      key={kw}
+                      className="inline-flex px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-mono text-[10px] font-bold"
+                    >
+                      {kw}
+                    </span>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          {/* Quick links mirroring LIDIA About page */}
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link to="/projects">
+              <Button variant="primary" size="md" icon={<Icon name="chevron-right" size={14} />}>
+                Our projects
+              </Button>
+            </Link>
+            <Link to="/publications">
+              <Button variant="secondary" size="md">
+                Publications
+              </Button>
+            </Link>
+          </div>
+        </ScrollReveal>
+
+        {/* Partner Universities & Funding Agencies */}
+        <div className="flex flex-col gap-6">
+          <UniversitiesBar
+            title="Partner Universities"
+            className="rounded-3xl border border-slate-200/80 dark:border-border-dark shadow-sm"
+          />
+          <FunderBar
+            title="Supported By Key Agencies"
+            className="rounded-3xl border border-slate-200/80 dark:border-border-dark shadow-sm"
+          />
+        </div>
+
+        {/* Advisors / Professors summary (LIDIA Coordinators pattern) */}
+        <ScrollReveal delay={140} className="flex flex-col gap-5">
+          <div className="flex items-center justify-between gap-4 flex-wrap">
+            <h2 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 font-sans tracking-tight">
+              Professors &amp; Advisors
+            </h2>
+            <Link
+              to="/people/professors"
+              className="text-xs font-bold text-primary hover:underline inline-flex items-center gap-1"
+            >
+              <span>View all people</span>
+              <Icon name="chevron-right" size={14} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {professors.map((prof) => (
+              <div
+                key={prof.id}
+                className="p-5 rounded-2xl border border-slate-200/70 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col gap-2 hover:shadow-sm transition-all"
+              >
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                  {prof.role}
+                </span>
+                <h3 className="font-bold text-base text-slate-900 dark:text-slate-50">
+                  {prof.name}
+                </h3>
+                {prof.affiliation && (
+                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    {prof.affiliation}
+                  </p>
+                )}
+                <div className="flex items-center justify-between gap-3 pt-3 mt-auto border-t border-slate-100 dark:border-slate-800/60">
+                  {prof.email ? (
+                    <a
+                      href={`mailto:${prof.email}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-primary truncate"
+                    >
+                      <Icon name="mail" size={14} />
+                      <span className="truncate">{prof.email}</span>
+                    </a>
+                  ) : (
+                    <span />
+                  )}
+                  <div className="flex items-center gap-2 shrink-0">
+                    {prof.lattes && (
+                      <a
+                        href={prof.lattes}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-bold text-primary hover:underline"
+                      >
+                        Lattes
+                      </a>
+                    )}
+                    {prof.scholar && (
+                      <a
+                        href={prof.scholar}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-bold text-secondary hover:underline"
+                      >
+                        Scholar
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </ScrollReveal>
+
+        {/* Teaching & Academic Courses */}
+        <ScrollReveal delay={180} className="flex flex-col gap-5" >
+          <div id="teaching" className="scroll-mt-24">
+            <h2 className="text-2xl font-extrabold text-slate-900 dark:text-slate-50 mb-1 font-sans tracking-tight">
+              Teaching &amp; Courses (in Portuguese)
+            </h2>
+            <p className="text-sm text-slate-500 dark:text-slate-400 font-sans">
+              Graduate and undergraduate courses taught by LIPAI faculty with open slides and recorded lectures.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {coursesData.map((course) => (
+              <div
+                key={course.id}
+                className="p-5 rounded-2xl border border-slate-200/70 dark:border-border-dark bg-white dark:bg-card-dark flex flex-col gap-2 hover:shadow-sm transition-all"
+              >
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-mono text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">
+                    {course.code}
+                  </span>
+                  <span className="inline-flex px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-sans font-semibold text-[10px] uppercase">
+                    {course.level}
+                  </span>
+                </div>
+                <h3 className="font-bold text-sm text-slate-900 dark:text-slate-50">
+                  {course.name}
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {course.institution}
+                </p>
+                {(course.slidesUrl || course.videosUrl) && (
+                  <div className="flex flex-wrap items-center gap-2 pt-2 mt-auto">
+                    {course.slidesUrl && (
+                      <a
+                        href={course.slidesUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-border-dark text-[11px] font-semibold text-primary hover:bg-primary/5 transition-colors"
+                      >
+                        <Icon name="external-link" size={12} />
+                        <span>Slides (Drive)</span>
+                      </a>
+                    )}
+                    {course.videosUrl && (
+                      <a
+                        href={course.videosUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-border-dark text-[11px] font-semibold text-secondary hover:bg-secondary/5 transition-colors"
+                      >
+                        <Icon name="external-link" size={12} />
+                        <span>Videos (Eduplay)</span>
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </ScrollReveal>
+      </div>
     </PageLayout>
   );
 };

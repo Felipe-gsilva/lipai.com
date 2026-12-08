@@ -54,6 +54,7 @@ export interface TeamCardProps {
   github?: string;
   linkedin?: string;
   lattes?: string;
+  scholar?: string;
   email?: string;
 }
 
@@ -67,6 +68,7 @@ export const TeamCard: React.FC<TeamCardProps> = ({
   github,
   linkedin,
   lattes,
+  scholar,
   email,
 }) => {
   const getBadgeCategory = () => {
@@ -83,7 +85,7 @@ export const TeamCard: React.FC<TeamCardProps> = ({
   const hasImage = imageUrl && imageUrl.trim().length > 0;
 
   return (
-    <div className="group bg-white dark:bg-card-dark border border-slate-200/60 dark:border-border-dark rounded-2xl p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center text-center h-full w-[280px] sm:w-[320px] max-w-full mx-auto">
+    <div className="group bg-white dark:bg-card-dark border border-slate-200/60 dark:border-border-dark rounded-2xl p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col items-center text-center h-full w-full">
       {/* Avatar Image Profile */}
       {hasImage ? (
         <img
@@ -139,6 +141,11 @@ export const TeamCard: React.FC<TeamCardProps> = ({
           {lattes && (
             <a href={lattes} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors" title="Lattes">
               <Icon name="link" size={18} />
+            </a>
+          )}
+          {scholar && (
+            <a href={scholar} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" title="Google Scholar">
+              <Icon name="graduation-cap" size={18} />
             </a>
           )}
           {email && (

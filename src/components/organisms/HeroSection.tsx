@@ -1,52 +1,36 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Logo } from '../atoms/Logo';
-import { Button } from '../atoms/Button';
-import { Icon } from '../atoms/Icon';
+import { TeamPrismCluster } from '../molecules/TeamPrismCluster';
 
 export const HeroSection: React.FC = () => {
   return (
-    <section className="relative py-20 lg:py-24 text-center bg-white dark:bg-bg-dark transition-colors duration-300">
-      <div className="max-w-5xl mx-auto px-6 relative z-10">
+    <section className="relative pt-8 pb-6 lg:pt-10 lg:pb-7 text-left bg-white dark:bg-bg-dark transition-colors duration-300 border-b border-slate-100 dark:border-border-dark/60">
+      <div className="w-full max-w-[1680px] mx-auto px-6 lg:px-10 relative z-10 flex flex-col gap-5">
+        {/* Single-line full lab name + single-line English summary */}
+        <div className="flex flex-col gap-2">
+          <h1 className="text-2xl sm:text-3xl lg:text-[32px] xl:text-[36px] 2xl:text-[40px] xl:whitespace-nowrap font-semibold leading-tight tracking-tight text-slate-900 dark:text-slate-50">
+            Laboratório Interdisciplinar de{' '}
+            <span className="text-primary font-semibold bg-gradient-to-r from-primary to-indigo-400 bg-clip-text text-transparent">
+              Processamento
+            </span>{' '}
+            e{' '}
+            <span className="text-secondary font-semibold bg-gradient-to-r from-secondary to-cyan-400 bg-clip-text text-transparent">
+              Análise de Imagens
+            </span>
+          </h1>
 
-        {/* Logo centered */}
-        <div className="inline-flex mb-10 select-none">
-          <Logo size={200} showText={false} />
-        </div>
-
-        <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.12] sm:leading-[1.15] tracking-tight text-slate-900 dark:text-slate-50 max-w-4xl mx-auto mb-6">
-          Interdisciplinary Laboratory of{' '}
-          <span className="text-primary font-extrabold bg-gradient-to-r from-primary to-indigo-400 bg-clip-text text-transparent">
-            Image Processing
-          </span>{' '}
-          and{' '}
-          <span className="text-secondary font-extrabold bg-gradient-to-r from-secondary to-cyan-400 bg-clip-text text-transparent">
-            Analysis
-          </span>
-        </h1>
-
-        <div className="text-base sm:text-lg text-slate-500 dark:text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxed font-sans font-medium">
-          <p>
-            A pioneering research laboratory advancing the state-of-the-art at the intersection of computer vision, medical image computing, and machine learning to drive impactful scientific discoveries and technological innovations.
+          <p className="text-sm sm:text-[15px] text-slate-500 dark:text-slate-400 leading-snug font-sans font-normal">
+            We are an{' '}
+            <strong className="font-semibold text-slate-700 dark:text-slate-200">
+              Interdisciplinary Laboratory of Image Processing and Analysis
+            </strong>{' '}
+            advancing computer vision, medical image computing, artificial intelligence, and machine learning.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-          <Link to="/join-us/contact">
-            <Button
-              variant="primary"
-              size="lg"
-              icon={<Icon name="chevron-right" size={16} className="group-hover:translate-x-0.5 transition-transform" />}
-              className="group py-3.5 px-7 text-sm shrink-0 shadow-lg"
-            >
-              Join Us
-            </Button>
-          </Link>
-          <span className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 font-sans tracking-wide">
-            For students, engineers, and researchers.
-          </span>
+        {/* Circular team avatars */}
+        <div className="flex flex-wrap items-center gap-4 pt-1">
+          <TeamPrismCluster />
         </div>
-
       </div>
     </section>
   );

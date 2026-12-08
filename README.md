@@ -115,3 +115,9 @@ The project includes core automation and scraper utilities in the `scripts/` dir
   node scripts/parsePublications.mjs
   ```
 
+-- 
+
+## References
+
+- https://scenerepresentations.org/
+- https://www.lidia.dcce.ibilce.unesp.br/

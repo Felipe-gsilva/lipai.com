@@ -29,7 +29,7 @@ export const FunderBar: React.FC<FunderBarProps> = ({
               href={f.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full max-w-[220px] flex items-center justify-center p-2 rounded-xl opacity-80 hover:opacity-100 hover:scale-[1.03] transition-all duration-300"
+              className="w-full max-w-[220px] h-16 sm:h-20 flex items-center justify-center p-2 rounded-xl opacity-85 hover:opacity-100 hover:scale-[1.03] transition-all duration-300"
               aria-label={f.fullName}
               title={f.fullName}
               style={{ transitionDelay: `${i * 100}ms` }}
@@ -37,7 +37,7 @@ export const FunderBar: React.FC<FunderBarProps> = ({
               <img
                 src={f.logoSrc}
                 alt={`${f.fullName} logo`}
-                className={`h-12 sm:h-14 md:h-16 w-auto object-contain origin-center ${f.logoClassName ?? ''}`}
+                className={`w-auto max-w-full object-contain ${f.logoClassName ?? 'h-12 sm:h-14 md:h-16'}`}
                 loading="lazy"
                 decoding="async"
               />

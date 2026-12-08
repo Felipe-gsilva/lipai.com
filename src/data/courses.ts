@@ -2,12 +2,15 @@ export interface CourseItem {
   id: string;
   code: string;
   name: string;
-  level: string;
+  level: 'Graduate' | 'Undergraduate';
   instructor: string;
+  institution: string;
   desc: string;
+  slidesUrl?: string;
+  videosUrl?: string;
 }
 
-
+// Source: https://lipai.unifesp.br/teaching (all 10 courses with slides & video links)
 export const coursesData: CourseItem[] = [
   {
     id: 'c1',
@@ -15,7 +18,10 @@ export const coursesData: CourseItem[] = [
     name: 'Visão Computacional',
     level: 'Graduate',
     instructor: 'LIPAI Team',
-    desc: 'Universidade Federal de São Paulo'
+    institution: 'Universidade Federal de São Paulo (UNIFESP)',
+    desc: 'Disciplina de Pós-Graduação ministrada na Universidade Federal de São Paulo (em português).',
+    slidesUrl: 'https://drive.google.com/drive/folders/1L8SKAoxXQv2j9bpFrXFHI9r7pHbJtz3B?usp=sharing',
+    videosUrl: 'https://eduplay.rnp.br/portal/playlist/187017',
   },
   {
     id: 'c2',
@@ -23,7 +29,10 @@ export const coursesData: CourseItem[] = [
     name: 'Processamento de Imagens Médicas',
     level: 'Graduate',
     instructor: 'LIPAI Team',
-    desc: 'Universidade Federal de São Paulo'
+    institution: 'Universidade Federal de São Paulo (UNIFESP)',
+    desc: 'Disciplina de Pós-Graduação ministrada na Universidade Federal de São Paulo (em português).',
+    slidesUrl: 'https://drive.google.com/drive/folders/1B3bhDsQIlMPGemik8E2VCHGUPrD2xvUK?usp=sharing',
+    videosUrl: 'https://eduplay.rnp.br/portal/playlist/187795',
   },
   {
     id: 'c3',
@@ -31,7 +40,9 @@ export const coursesData: CourseItem[] = [
     name: 'Introdução à Computação I',
     level: 'Undergraduate',
     instructor: 'LIPAI Team',
-    desc: 'Universidade de São Paulo'
+    institution: 'Universidade de São Paulo (USP)',
+    desc: 'Disciplina de Graduação ministrada na Universidade de São Paulo (em português).',
+    slidesUrl: 'https://drive.google.com/drive/folders/18CZQp49Q3NdlTZBU7zzVI4W6wb3cBmpT?usp=sharing',
   },
   {
     id: 'c4',
@@ -39,7 +50,9 @@ export const coursesData: CourseItem[] = [
     name: 'Arquitetura e Organização de Computadores',
     level: 'Undergraduate',
     instructor: 'LIPAI Team',
-    desc: 'Universidade Federal de São Paulo'
+    institution: 'Universidade Federal de São Paulo (UNIFESP)',
+    desc: 'Disciplina de Graduação ministrada na Universidade Federal de São Paulo (em português).',
+    slidesUrl: 'https://drive.google.com/drive/folders/1ZMfzwXhxImc6O-tnwmzEJ9YRdqToH1MW?usp=sharing',
   },
   {
     id: 'c5',
@@ -47,7 +60,9 @@ export const coursesData: CourseItem[] = [
     name: 'Circuitos Digitais',
     level: 'Undergraduate',
     instructor: 'LIPAI Team',
-    desc: 'Universidade Federal de São Paulo'
+    institution: 'Universidade Federal de São Paulo (UNIFESP)',
+    desc: 'Disciplina de Graduação ministrada na Universidade Federal de São Paulo (em português).',
+    slidesUrl: 'https://drive.google.com/drive/folders/1sgmMBLArrTDK-DRz9Yk1gYm4emGMCR2g?usp=sharing',
   },
   {
     id: 'c6',
@@ -55,7 +70,8 @@ export const coursesData: CourseItem[] = [
     name: 'Compiladores',
     level: 'Undergraduate',
     instructor: 'LIPAI Team',
-    desc: 'Universidade Federal de São Paulo'
+    institution: 'Universidade Federal de São Paulo (UNIFESP)',
+    desc: 'Disciplina de Graduação ministrada na Universidade Federal de São Paulo (em português).',
   },
   {
     id: 'c7',
@@ -63,7 +79,8 @@ export const coursesData: CourseItem[] = [
     name: 'Laboratório de Sistemas Computacionais: Compiladores',
     level: 'Undergraduate',
     instructor: 'LIPAI Team',
-    desc: 'Universidade Federal de São Paulo'
+    institution: 'Universidade Federal de São Paulo (UNIFESP)',
+    desc: 'Disciplina de Graduação ministrada na Universidade Federal de São Paulo (em português).',
   },
   {
     id: 'c8',
@@ -71,7 +88,9 @@ export const coursesData: CourseItem[] = [
     name: 'Reconhecimento de Padrões em Imagens',
     level: 'Undergraduate',
     instructor: 'LIPAI Team',
-    desc: 'Universidade de São Paulo'
+    institution: 'Universidade de São Paulo (USP)',
+    desc: 'Disciplina de Graduação ministrada na Universidade de São Paulo (em português).',
+    slidesUrl: 'https://drive.google.com/drive/folders/19blbrAnvE2xfJ2KIltL-xoB2cAD6CJBP?usp=drive_link',
   },
   {
     id: 'c9',
@@ -79,7 +98,9 @@ export const coursesData: CourseItem[] = [
     name: 'Sistemas Operacionais',
     level: 'Undergraduate',
     instructor: 'LIPAI Team',
-    desc: 'Universidade Federal de São Paulo'
+    institution: 'Universidade Federal de São Paulo (UNIFESP)',
+    desc: 'Disciplina de Graduação ministrada na Universidade Federal de São Paulo (em português).',
+    slidesUrl: 'https://drive.google.com/drive/folders/15WdrI1ope2IRyKpbLZotoOlByxhzsxOt?usp=sharing',
   },
   {
     id: 'c10',
@@ -87,7 +108,8 @@ export const coursesData: CourseItem[] = [
     name: 'Trabalho de Conclusão de Curso I',
     level: 'Undergraduate',
     instructor: 'LIPAI Team',
-    desc: 'Universidade Federal de São Paulo'
-  }
+    institution: 'Universidade Federal de São Paulo (UNIFESP)',
+    desc: 'Disciplina de Graduação ministrada na Universidade Federal de São Paulo (em português).',
+    slidesUrl: 'https://drive.google.com/drive/folders/1lvyZ1eYZOzf1ggJskWjWVsAqKQ0Y8Gah?usp=sharing',
+  },
 ];
-

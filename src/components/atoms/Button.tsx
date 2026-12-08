@@ -39,12 +39,12 @@ export const Button: React.FC<ButtonProps> = ({
   const getSizeClasses = () => {
     switch (size) {
       case 'sm':
-        return 'px-3 py-1.5 text-xs font-semibold rounded-md';
+        return 'px-3 py-1.5 text-xs font-semibold rounded-none';
       case 'lg':
-        return 'px-7 py-3.5 text-base font-bold rounded-2xl';
+        return 'px-7 py-3.5 text-base font-bold rounded-none';
       case 'md':
       default:
-        return 'px-5 py-2.5 text-sm font-semibold rounded-xl';
+        return 'px-5 py-2.5 text-sm font-semibold rounded-none';
     }
   };
 

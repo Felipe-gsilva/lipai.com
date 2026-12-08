@@ -1,3 +1,4 @@
+export * from './labInfo';
 export * from './mission';
 export * from './updates';
 export * from './team';

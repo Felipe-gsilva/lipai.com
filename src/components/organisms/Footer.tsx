@@ -1,66 +1,99 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ScrollReveal } from '../atoms/ScrollReveal';
+import { labInfo } from '../../data/database';
+import { DEFAULT_UNIVERSITIES } from '../../data/universities';
+import { DEFAULT_FUNDERS, type FunderId } from '../../data/funders';
+
+const FOOTER_FUNDER_HEIGHT: Record<FunderId, string> = {
+  capes: 'h-6 sm:h-7',
+  cnpq: 'h-[26px] sm:h-[30px]',
+  fapemig: 'h-6 sm:h-7',
+  fapesp: 'h-4 sm:h-[18px]',
+};
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#EFF2FF] dark:bg-[#090D16] border-t border-slate-200 dark:border-border-dark py-12 px-6 mt-auto transition-all duration-300">
-      <ScrollReveal className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start text-left">
-          
-          {/* Left brand column */}
-          <div className="md:col-span-3">
-            <h4 className="font-extrabold text-xl tracking-tight text-slate-900 dark:text-slate-50 font-sans">
-              LIPAI
-            </h4>
-          </div>
-
-          {/* Middle link column 1 */}
-          <div className="md:col-span-3 flex flex-col gap-3">
-            <Link to="/about-us/history" className="text-[13px] font-semibold text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors">
-              History
-            </Link>
-            <Link to="/research/lines" className="text-[13px] font-semibold text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors">
-              Research Lines
-            </Link>
-            <Link to="/join-us/contact" className="text-[13px] font-semibold text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors">
-              Contact
-            </Link>
-          </div>
-
-          {/* Middle link column 2 */}
-          <div className="md:col-span-3 flex flex-col gap-3">
-            <Link to="/about-us/team" className="text-[13px] font-semibold text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors">
-              Team
-            </Link>
-            <Link to="/research/repository" className="text-[13px] font-semibold text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors">
-              Repository
-            </Link>
-            <Link to="/join-us/contact" className="text-[13px] font-semibold text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors">
-              Privacy
-            </Link>
-          </div>
-
-          {/* Right copyright column */}
-          <div className="md:col-span-3 text-left md:text-right font-mono text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-            <p>
-              &copy; {currentYear} LIPAI - Laboratory of Artificial Intelligence and Image Processing. All rights reserved.
-            </p>
-
-          </div>
-
+    <footer className="bg-slate-50/90 dark:bg-[#090D16] border-t border-slate-200 dark:border-border-dark py-4 px-6 lg:px-10 mt-auto transition-colors duration-300">
+      <div className="w-full max-w-[1680px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        {/* Left: Copyright & Contact Email */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-[13px] font-light text-slate-500 dark:text-slate-400 font-sans">
+          <span>
+            &copy; {currentYear} {labInfo.acronym}
+          </span>
+          <a
+            href={`mailto:${labInfo.contact.email}`}
+            className="hover:text-primary transition-colors"
+          >
+            {labInfo.contact.email}
+          </a>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-slate-200 dark:border-border-dark text-slate-500 dark:text-slate-400">
-          <p className="font-sans text-[10px]">
-            Opinions, hypotheses, and conclusions or recommendations expressed in this material are the responsibility of the authors and do not necessarily reflect the vision of CAPES, CNPq, FAPEMIG, and FAPESP.
-          </p>
+        {/* Right: Universities | Fundings with raw transparent PNG logos */}
+        <div className="flex flex-wrap items-center gap-y-3 gap-x-4 lg:justify-end">
+          {/* Universities group */}
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-xs font-light text-slate-500 dark:text-slate-400 font-sans select-none">
+              Universities
+            </span>
+            <div className="flex flex-wrap items-center gap-3.5">
+              {DEFAULT_UNIVERSITIES.map((u) => (
+                <a
+                  key={u.id}
+                  href={u.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={u.fullName}
+                  aria-label={u.fullName}
+                  className="inline-flex items-center opacity-85 hover:opacity-100 transition-opacity"
+                >
+                  <img
+                    src={u.logoSrc}
+                    alt={`${u.shortName} logo`}
+                    className="h-6 sm:h-7 w-auto object-contain"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Vertical separator (inset, does not touch footer borders) */}
+          <span
+            aria-hidden="true"
+            className="hidden sm:block h-6 w-px bg-slate-300 dark:bg-slate-700 shrink-0"
+          />
+
+          {/* Fundings group */}
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-xs font-light text-slate-500 dark:text-slate-400 font-sans select-none">
+              Fundings
+            </span>
+            <div className="flex flex-wrap items-center gap-4">
+              {DEFAULT_FUNDERS.map((f) => (
+                <a
+                  key={f.id}
+                  href={f.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={f.fullName}
+                  aria-label={f.fullName}
+                  className="inline-flex items-center opacity-85 hover:opacity-100 transition-opacity"
+                >
+                  <img
+                    src={f.logoSrc}
+                    alt={`${f.shortName} logo`}
+                    className={`${FOOTER_FUNDER_HEIGHT[f.id]} w-auto object-contain`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
-
-      </ScrollReveal>
-
+      </div>
     </footer>
   );
 };

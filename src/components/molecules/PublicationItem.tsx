@@ -1,14 +1,17 @@
 import React from 'react';
 import { Badge } from '../atoms/Badge';
 import { Icon } from '../atoms/Icon';
+import type { PublicationResource } from '../../data/publications';
 
 export interface PublicationItemProps {
   authors: string;
   title: string;
   source: string;
-  year: number;
+  year?: number;
+  date?: string;
   type: 'Journal' | 'Conference' | 'Book' | 'Talk';
   link: string;
+  resources?: PublicationResource[];
   metrics?: string;
 }
 
@@ -17,8 +20,10 @@ export const PublicationItem: React.FC<PublicationItemProps> = ({
   title,
   source,
   year,
+  date,
   type,
   link,
+  resources,
   metrics,
 }) => {
   return (
@@ -39,13 +44,38 @@ export const PublicationItem: React.FC<PublicationItemProps> = ({
           {authors}
         </p>
         <p className="text-xs text-slate-500 dark:text-slate-400 font-sans italic">
-          {source}, <span className="font-semibold not-italic">{year}</span>
+          {source}
+          {date ? (
+            <>, <span className="font-semibold not-italic">{date}</span></>
+          ) : year ? (
+            <>, <span className="font-semibold not-italic">{year}</span></>
+          ) : null}
         </p>
-        
+
         {metrics && (
           <div className="mt-1.5 flex items-center gap-1.5 text-xxs text-primary dark:text-secondary font-mono bg-primary/5 dark:bg-secondary/10 px-2 py-0.5 rounded-md w-fit font-bold">
             <Icon name="award" size={12} />
             <span>{metrics}</span>
+          </div>
+        )}
+
+        {resources && resources.length > 0 && (
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            {resources.map((res, idx) => (
+              <a
+                key={idx}
+                href={res.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-border-dark text-[11px] font-semibold text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary hover:border-primary/40 transition-colors"
+              >
+                <Icon
+                  name={res.kind === 'dataset' ? 'database' : res.kind === 'code' ? 'github' : 'external-link'}
+                  size={12}
+                />
+                <span>{res.label}</span>
+              </a>
+            ))}
           </div>
         )}
       </div>
