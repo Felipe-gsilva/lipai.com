@@ -1,4 +1,5 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Sidebar } from './components/organisms/Sidebar';
 import { HomePage } from './components/pages/HomePage';
 import { AboutPage } from './components/pages/AboutPage';
@@ -9,14 +10,26 @@ import { TeachingPage } from './components/pages/TeachingPage';
 import { MediaPage } from './components/pages/MediaPage';
 import { ContactPage } from './components/pages/ContactPage';
 
+const ScrollToTop: React.FC = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
+
 function App() {
   return (
-    <div className="flex flex-col lg:flex-row min-h-screen w-full bg-bg-light dark:bg-bg-dark transition-colors duration-300">
+    <div className="flex flex-col lg:flex-row min-h-[100dvh] w-full bg-bg-light dark:bg-bg-dark transition-colors duration-300">
+      <ScrollToTop />
+
       {/* Global hover-expandable left Sidebar */}
       <Sidebar />
 
       {/* Main Content Area keeps stable left offset while sidebar expands cleanly over on hover */}
-      <div className="flex-grow flex flex-col min-h-screen w-full lg:pl-20">
+      <div className="flex-1 min-w-0 flex flex-col w-full lg:pl-20">
         <Routes>
           {/* Home */}
           <Route path="/" element={<HomePage />} />

@@ -44,6 +44,26 @@ export const Sidebar: React.FC = () => {
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [location.pathname]);
 
+  // Lock body scroll and listen for Escape key when mobile drawer is open
+  useEffect(() => {
+    if (!mobileDrawerOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileDrawerOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileDrawerOpen]);
+
   // Synchronize light/dark theme class on document root
   useEffect(() => {
     localStorage.setItem('lipai-theme', theme);
@@ -333,16 +353,21 @@ export const Sidebar: React.FC = () => {
       {/* =================================================================== */}
       {/* MOBILE TOP BAR (< lg)                                               */}
       {/* =================================================================== */}
-      <header className="lg:hidden sticky top-0 z-50 bg-card-light/95 dark:bg-surface-dark/95 backdrop-blur-xl border-b border-border-light-strong dark:border-border-dark-strong transition-all duration-300 h-20 w-full flex items-center justify-between px-6 shrink-0">
-        <Link to="/" className="flex items-center shrink-0" aria-label="LIPAI Home">
-          <Logo size={48} showText={false} variant="color" />
+      <header className="lg:hidden sticky top-0 z-50 bg-card-light/95 dark:bg-surface-dark/95 backdrop-blur-xl border-b border-border-light-strong dark:border-border-dark-strong transition-all duration-300 h-16 w-full flex items-center justify-between px-4 sm:px-6 shrink-0">
+        <Link
+          to="/"
+          onClick={() => setMobileDrawerOpen(false)}
+          className="flex items-center shrink-0"
+          aria-label="LIPAI Home"
+        >
+          <Logo size={38} showText={false} variant="color" />
         </Link>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2.5 border border-border-light dark:border-border-dark text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover transition-all duration-200 cursor-pointer"
+            className="p-2.5 border border-border-light dark:border-border-dark text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover transition-colors duration-200 cursor-pointer"
             aria-label="Toggle dark mode theme"
           >
             <Icon name={theme === 'light' ? 'moon' : 'sun'} size={18} />
@@ -351,8 +376,10 @@ export const Sidebar: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileDrawerOpen((prev) => !prev)}
-            className="p-2.5 border border-border-light dark:border-border-dark text-zinc-700 dark:text-zinc-300 hover:bg-surface-light dark:hover:bg-card-dark-hover transition-all duration-200 cursor-pointer"
+            className="p-2.5 border border-border-light dark:border-border-dark text-zinc-700 dark:text-zinc-300 hover:bg-surface-light dark:hover:bg-card-dark-hover transition-colors duration-200 cursor-pointer"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileDrawerOpen}
+            aria-controls="mobile-nav-drawer"
           >
             <Icon name={mobileDrawerOpen ? 'x' : 'menu'} size={20} />
           </button>
@@ -361,15 +388,37 @@ export const Sidebar: React.FC = () => {
 
       {/* Mobile Drawer */}
       <div
+        id="mobile-nav-drawer"
+        aria-hidden={!mobileDrawerOpen}
         className={`
-          fixed top-20 left-0 w-full h-[calc(100vh-80px)] bg-card-light dark:bg-surface-dark border-t border-border-light-strong dark:border-border-dark-strong z-40 p-6 flex flex-col gap-3 overflow-y-auto transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden
-          ${mobileDrawerOpen ? 'translate-x-0' : '-translate-x-full'}
+          fixed top-16 inset-x-0 bottom-0 bg-card-light dark:bg-surface-dark border-t border-border-light-strong dark:border-border-dark-strong z-40 px-4 sm:px-6 pt-5 pb-[calc(2rem+env(safe-area-inset-bottom))] flex flex-col gap-2.5 overflow-y-auto overscroll-contain transition-[transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden
+          ${mobileDrawerOpen ? 'translate-x-0 visible pointer-events-auto' : '-translate-x-full invisible pointer-events-none'}
         `}
       >
+        {/* Explicit Home Link */}
+        <NavLink
+          to="/"
+          end
+          onClick={() => setMobileDrawerOpen(false)}
+          className={({ isActive }) => `
+            flex items-center gap-3 w-full py-3.5 px-4 font-sans font-semibold text-sm border border-border-light dark:border-border-dark transition-colors duration-150
+            ${
+              isActive
+                ? 'text-primary dark:text-primary-bright bg-primary/8 dark:bg-primary/15 border-primary/30 dark:border-primary/40'
+                : 'text-zinc-800 dark:text-zinc-200 bg-surface-light dark:bg-card-dark hover:bg-zinc-200/70 dark:hover:bg-card-dark-hover'
+            }
+          `}
+        >
+          <Icon name="home" size={17} className="shrink-0" />
+          <span>Home</span>
+        </NavLink>
+
         {navItems.map((entry) => {
           if (entry.items && entry.basePath) {
-            const isExpanded = mobileExpandedGroup === entry.label;
             const isGroupActive = location.pathname.startsWith(entry.basePath);
+            const isExpanded =
+              mobileExpandedGroup === entry.label ||
+              (mobileExpandedGroup === null && isGroupActive);
 
             return (
               <div
@@ -378,11 +427,12 @@ export const Sidebar: React.FC = () => {
               >
                 <button
                   type="button"
+                  aria-expanded={isExpanded}
                   onClick={() =>
-                    setMobileExpandedGroup((prev) => (prev === entry.label ? null : entry.label))
+                    setMobileExpandedGroup(isExpanded ? '' : entry.label)
                   }
                   className={`
-                    w-full py-3.5 px-4 font-sans font-semibold text-sm flex items-center justify-between cursor-pointer transition-all duration-150
+                    w-full py-3.5 px-4 font-sans font-semibold text-sm flex items-center justify-between cursor-pointer transition-colors duration-150
                     ${isGroupActive ? 'text-primary dark:text-primary-bright' : 'text-zinc-800 dark:text-zinc-200'}
                   `}
                 >
@@ -400,34 +450,32 @@ export const Sidebar: React.FC = () => {
                 </button>
 
                 <div
-                  className={`
-                    transition-all duration-300 ease-in-out overflow-hidden
-                    ${
-                      isExpanded
-                        ? 'max-h-[300px] border-t border-border-light dark:border-border-dark bg-card-light dark:bg-bg-dark p-2'
-                        : 'max-h-0'
-                    }
-                  `}
+                  className={`grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
                 >
-                  <ul className="flex flex-col gap-1">
-                    {entry.items.map((sub) => (
-                      <li key={sub.path}>
-                        <NavLink
-                          to={sub.path}
-                          className={({ isActive: isSubActive }) => `
-                            block w-full py-2.5 px-3 font-sans font-medium text-xs transition-all duration-150
-                            ${
-                              isSubActive
-                                ? 'bg-primary/8 dark:bg-primary/15 text-primary dark:text-primary-bright font-semibold'
-                                : 'text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover hover:text-primary dark:hover:text-zinc-100'
-                            }
-                          `}
-                        >
-                          {sub.name}
-                        </NavLink>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="overflow-hidden">
+                    <ul className="border-t border-border-light dark:border-border-dark bg-card-light dark:bg-bg-dark p-2 flex flex-col gap-1">
+                      {entry.items.map((sub) => (
+                        <li key={sub.path}>
+                          <NavLink
+                            to={sub.path}
+                            onClick={() => setMobileDrawerOpen(false)}
+                            className={({ isActive: isSubActive }) => `
+                              block w-full py-2.5 px-3 font-sans font-medium text-xs transition-colors duration-150
+                              ${
+                                isSubActive
+                                  ? 'bg-primary/8 dark:bg-primary/15 text-primary dark:text-primary-bright font-semibold'
+                                  : 'text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover hover:text-primary dark:hover:text-zinc-100'
+                              }
+                            `}
+                          >
+                            {sub.name}
+                          </NavLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
             );
@@ -437,8 +485,9 @@ export const Sidebar: React.FC = () => {
             <NavLink
               key={entry.label}
               to={entry.path || '/'}
+              onClick={() => setMobileDrawerOpen(false)}
               className={({ isActive }) => `
-                flex items-center gap-3 w-full py-3.5 px-4 font-sans font-semibold text-sm border border-border-light dark:border-border-dark transition-all duration-150
+                flex items-center gap-3 w-full py-3.5 px-4 font-sans font-semibold text-sm border border-border-light dark:border-border-dark transition-colors duration-150
                 ${
                   isActive
                     ? 'text-primary dark:text-primary-bright bg-primary/8 dark:bg-primary/15 border-primary/30 dark:border-primary/40'

@@ -51,10 +51,10 @@ const AvatarCircle: React.FC<AvatarCircleProps> = ({
       aria-label={`${member.name} — ${member.role}`}
       className="group relative inline-flex items-center justify-center rounded-full focus:outline-none z-10 hover:z-40 focus-visible:z-40"
     >
-      {/* Floating Tooltip on Hover / Focus */}
+      {/* Floating Tooltip on Hover / Focus (desktop/tablet only to prevent mobile edge bleed) */}
       <span
         role="tooltip"
-        className={`pointer-events-none absolute -top-10 ${tooltipAlignClass} whitespace-nowrap px-2.5 py-1 bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-sans shadow-lg opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-150 z-50`}
+        className={`hidden md:inline-block pointer-events-none absolute -top-10 ${tooltipAlignClass} whitespace-nowrap px-2.5 py-1 bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-sans shadow-lg opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-150 z-50`}
       >
         <span className="font-bold">{member.name}</span>
         <span className="opacity-75">
@@ -132,9 +132,9 @@ export const TeamPrismCluster: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile (< md): clean wrapped circles */}
+      {/* Mobile (< md): compact single-row sample of avatars */}
       <div className="flex md:hidden flex-wrap items-center -space-x-1.5 gap-y-1 py-0.5">
-        {members.map((member, idx) => (
+        {members.slice(0, 8).map((member, idx) => (
           <AvatarCircle key={member.id} member={member} index={idx} align="center" />
         ))}
       </div>

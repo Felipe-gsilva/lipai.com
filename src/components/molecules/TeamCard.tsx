@@ -134,27 +134,27 @@ export const TeamCard: React.FC<TeamCardProps> = ({
         {hasLinks && (
           <div className="flex items-center gap-3 mt-auto pt-3 border-t border-border-light dark:border-border-dark">
             {github && (
-              <a href={github} target="_blank" rel="noopener noreferrer" className="text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" title="GitHub">
+              <a href={github} target="_blank" rel="noopener noreferrer" className="p-1 -m-1 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors" title="GitHub">
                 <Icon name="github" size={15} />
               </a>
             )}
             {linkedin && (
-              <a href={linkedin} target="_blank" rel="noopener noreferrer" className="text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" title="LinkedIn">
+              <a href={linkedin} target="_blank" rel="noopener noreferrer" className="p-1 -m-1 text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" title="LinkedIn">
                 <Icon name="linkedin" size={15} />
               </a>
             )}
             {lattes && (
-              <a href={lattes} target="_blank" rel="noopener noreferrer" className="text-zinc-500 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors" title="Lattes">
+              <a href={lattes} target="_blank" rel="noopener noreferrer" className="p-1 -m-1 text-zinc-500 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors" title="Lattes">
                 <Icon name="link" size={15} />
               </a>
             )}
             {scholar && (
-              <a href={scholar} target="_blank" rel="noopener noreferrer" className="text-zinc-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" title="Google Scholar">
+              <a href={scholar} target="_blank" rel="noopener noreferrer" className="p-1 -m-1 text-zinc-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" title="Google Scholar">
                 <Icon name="graduation-cap" size={15} />
               </a>
             )}
             {email && (
-              <a href={`mailto:${email}`} className="text-zinc-500 dark:text-zinc-400 hover:text-primary dark:hover:text-primary-bright transition-colors" title="Email">
+              <a href={`mailto:${email}`} className="p-1 -m-1 text-zinc-500 dark:text-zinc-400 hover:text-primary dark:hover:text-primary-bright transition-colors" title="Email">
                 <Icon name="mail" size={15} />
               </a>
             )}

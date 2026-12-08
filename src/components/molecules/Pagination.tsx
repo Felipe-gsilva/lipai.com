@@ -40,7 +40,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
         aria-label="Previous Page"
-        className={`p-2 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark flex items-center justify-center transition-colors duration-200 ${
+        className={`p-2.5 sm:p-2 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark flex items-center justify-center transition-colors duration-200 ${
           currentPage === 1
             ? 'text-zinc-300 dark:text-zinc-700 cursor-not-allowed'
             : 'text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover hover:text-primary dark:hover:text-zinc-100 cursor-pointer'
@@ -53,7 +53,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         <button
           key={page}
           onClick={() => onPageChange(page)}
-          className={`min-w-[36px] h-9 rounded-none border flex items-center justify-center text-sm font-bold font-mono transition-all duration-200 cursor-pointer ${
+          className={`min-w-[40px] h-10 sm:min-w-[36px] sm:h-9 rounded-none border flex items-center justify-center text-sm font-bold font-mono transition-all duration-200 cursor-pointer ${
             currentPage === page
               ? 'bg-primary text-white border-primary'
               : 'bg-card-light dark:bg-card-dark border-border-light dark:border-border-dark text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover hover:text-primary dark:hover:text-zinc-100'
@@ -67,7 +67,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         aria-label="Next Page"
-        className={`p-2 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark flex items-center justify-center transition-colors duration-200 ${
+        className={`p-2.5 sm:p-2 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark flex items-center justify-center transition-colors duration-200 ${
           currentPage === totalPages
             ? 'text-zinc-300 dark:text-zinc-700 cursor-not-allowed'
             : 'text-zinc-600 dark:text-zinc-400 hover:bg-surface-light dark:hover:bg-card-dark-hover hover:text-primary dark:hover:text-zinc-100 cursor-pointer'

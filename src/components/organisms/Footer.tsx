@@ -14,10 +14,10 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="shrink-0 bg-surface-light dark:bg-surface-dark border-t border-border-light-strong dark:border-border-dark-strong py-3.5 lg:py-2 lg:min-h-14 px-6 lg:px-10 mt-auto flex items-center transition-colors duration-300">
+    <footer className="shrink-0 bg-surface-light dark:bg-surface-dark border-t border-border-light-strong dark:border-border-dark-strong py-3.5 lg:py-2 lg:min-h-14 px-4 sm:px-6 lg:px-10 mt-auto flex items-center transition-colors duration-300">
       <div className="w-full max-w-[1680px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-3 xl:gap-4">
         {/* Left: Copyright & Contact Email */}
-        <div className="flex flex-wrap lg:flex-nowrap items-center gap-x-5 lg:gap-x-3 xl:gap-x-5 gap-y-1 text-xs sm:text-[13px] lg:text-xs xl:text-[13px] font-light text-zinc-500 dark:text-zinc-400 font-sans whitespace-nowrap shrink-0">
+        <div className="flex flex-wrap lg:flex-nowrap items-center gap-x-5 lg:gap-x-3 xl:gap-x-5 gap-y-1 text-xs sm:text-[13px] lg:text-xs xl:text-[13px] font-light text-zinc-500 dark:text-zinc-400 font-sans lg:whitespace-nowrap shrink-0">
           <span>
             &copy; {currentYear} {labInfo.acronym}
           </span>

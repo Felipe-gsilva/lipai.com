@@ -202,7 +202,7 @@ export const PublicationsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchParams({}, { replace: true })}
-                className="ml-auto px-2.5 py-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-primary dark:hover:text-primary-bright underline cursor-pointer"
+                className="sm:ml-auto px-2.5 py-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-primary dark:hover:text-primary-bright underline cursor-pointer"
               >
                 Clear filters
               </button>
