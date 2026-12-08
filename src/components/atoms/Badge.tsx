@@ -74,7 +74,7 @@ export const Badge: React.FC<BadgeProps> = ({ category, children }) => {
   const { classes, label } = getBadgeConfig();
 
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 text-xxs font-bold uppercase tracking-wider rounded-none font-sans select-none shrink-0 ${classes}`}>
+    <span className={`inline-flex items-center px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-none font-sans select-none shrink-0 ${classes}`}>
       {label}
     </span>
   );

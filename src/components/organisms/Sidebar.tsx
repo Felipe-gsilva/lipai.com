@@ -358,7 +358,7 @@ export const Sidebar: React.FC = () => {
       {/* Mobile Drawer */}
       <div
         className={`
-          fixed top-20 left-0 w-full h-[calc(100vh-80px)] bg-card-light dark:bg-surface-dark border-t border-border-light-strong dark:border-border-dark-strong z-45 p-6 flex flex-col gap-3 overflow-y-auto transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden
+          fixed top-20 left-0 w-full h-[calc(100vh-80px)] bg-card-light dark:bg-surface-dark border-t border-border-light-strong dark:border-border-dark-strong z-40 p-6 flex flex-col gap-3 overflow-y-auto transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden
           ${mobileDrawerOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
       >

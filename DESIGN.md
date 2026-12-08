@@ -7,7 +7,7 @@ O LIPAI é um nexo de inovação científica onde a inteligência artificial e a
 - **Clareza Científica:** Hierarquia limpa que facilita a leitura de publicações, repositórios, projetos e equipe.
 - **Rigor Arquitetônico (`0px` Sharp Geometry):** Elementos com cantos retos, divisórias de `1px`, botões planos sólidos e ausência de gradientes decorativos, sombras pesadas ou brilhos difusos (`blur`).
 - **Contenção da Textura de Prisma (Figure-Ground):** A textura de micro-triângulos equiláteros é reservada exclusivamente para os grids de vitrine visual com cards opacos, mantendo cabeçalhos, banners, textos, listas e formulários em fundo sólido limpo.
-- **Modo Escuro Obsidiana Neutro:** Preto e cinzas acromáticos de alto contraste no dark mode, evitando fundos azulados/lavados.
+- **Modo Escuro Obsidiana Neutro:** Preto e cinzas acromáticos de alto contraste no dark mode (com inicialização síncrona em `index.html` para evitar flash claro ao recarregar), evitando fundos azulados/lavados.
 - **Colaboração Institucional:** Destaque contínuo para as universidades parceiras (UNIFESP, USP, UNESP, UFU, IFTM, IFSP) e agências de fomento (CAPES, CNPq, FAPEMIG, FAPESP), com tratamento monocromático invertido (`dark:brightness-0 dark:invert`) no modo escuro.
 
 ---
@@ -94,7 +94,7 @@ Em vez de pontos circulares (`.neural-dots`), a textura de fundo utiliza um grid
 
 ### 4. Publications (`/publications` e `/publications/:section`)
 - Fundo sólido; barra compacta de filtros (`bg-surface-light dark:bg-surface-dark`) com busca textual, ano e tipo (`All`, `Journals`, `Conferences`, `Lectures & Defenses`).
-- Lista agrupada por ano com `PublicationItem` e paginação plana (`Pagination`).
+- Lista editorial compacta agrupada por ano com linhas divisórias (`divide-y`) em `PublicationItem` e paginação plana (`Pagination`).
 
 ### 5. Projects (`/projects` e `/projects/:section`)
 - Sub-abas integradas ao cabeçalho: `Research Projects` (`/projects`), `Code & Datasets` (`/projects/repository`), `Research Lines` (`/projects/lines`).

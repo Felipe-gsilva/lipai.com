@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { PageLayout } from '../templates/PageLayout';
 import { PublicationItem } from '../molecules/PublicationItem';
-import { ScrollReveal } from '../atoms/ScrollReveal';
 import { Pagination } from '../molecules/Pagination';
 import { publicationsData, type Publication } from '../../data/database';
 
@@ -164,25 +163,24 @@ export const PublicationsPage: React.FC = () => {
         {groupedByYear.length > 0 ? (
           <div className="flex flex-col gap-8">
             {groupedByYear.map((group) => (
-              <div key={group.label} className="flex flex-col gap-4">
-                <h2 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 border-b border-border-light-strong dark:border-border-dark-strong pb-2 font-mono">
+              <div key={group.label} className="flex flex-col gap-3">
+                <h2 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50 font-mono">
                   {group.label}
                 </h2>
-                <div className="flex flex-col gap-4">
-                  {group.items.map((pub, idx) => (
-                    <ScrollReveal key={pub.id} delay={Math.min(idx * 30, 180)}>
-                      <PublicationItem
-                        authors={pub.authors}
-                        title={pub.title}
-                        source={pub.source}
-                        year={pub.year}
-                        date={pub.date}
-                        type={pub.type}
-                        link={pub.link}
-                        resources={pub.resources}
-                        metrics={pub.metrics}
-                      />
-                    </ScrollReveal>
+                <div className="border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark divide-y divide-border-light dark:divide-border-dark">
+                  {group.items.map((pub) => (
+                    <PublicationItem
+                      key={pub.id}
+                      authors={pub.authors}
+                      title={pub.title}
+                      source={pub.source}
+                      year={pub.year}
+                      date={pub.date}
+                      type={pub.type}
+                      link={pub.link}
+                      resources={pub.resources}
+                      metrics={pub.metrics}
+                    />
                   ))}
                 </div>
               </div>

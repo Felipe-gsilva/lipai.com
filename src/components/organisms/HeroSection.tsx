@@ -7,6 +7,9 @@ export const HeroSection: React.FC = () => {
       <div className="w-full max-w-[1680px] mx-auto px-6 lg:px-10 relative z-10 flex flex-col gap-5">
         {/* Single-line full lab name + single-line English summary */}
         <div className="flex flex-col gap-2">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+            LIPAI · UNIFESP · USP · UNESP · UFU · IFTM · IFSP
+          </p>
           <h1 className="text-2xl sm:text-3xl lg:text-[32px] xl:text-[36px] 2xl:text-[40px] xl:whitespace-nowrap font-semibold leading-tight tracking-tight text-zinc-950 dark:text-zinc-50">
             Laboratório Interdisciplinar de{' '}
             <span className="text-primary dark:text-primary-bright font-semibold">

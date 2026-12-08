@@ -148,7 +148,7 @@ export const ProjectsPage: React.FC = () => {
                         <span className="inline-flex px-2 py-0.5 rounded-none bg-primary/8 text-primary dark:bg-primary/15 dark:text-primary-bright border border-primary/20 font-sans font-bold text-[10px] uppercase">
                           {project.agency}
                         </span>
-                        <span className="font-mono text-xxs font-semibold text-zinc-500 dark:text-zinc-400 tracking-wider">
+                        <span className="font-mono text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 tracking-wider">
                           {project.duration}
                         </span>
                       </div>

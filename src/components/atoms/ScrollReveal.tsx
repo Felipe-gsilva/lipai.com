@@ -7,15 +7,16 @@ interface ScrollRevealProps {
 }
 
 export const ScrollReveal: React.FC<ScrollRevealProps> = ({ children, className = '', delay = 0 }) => {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (isVisible) return;
     const currentRef = ref.current;
     if (!currentRef) return;
 
-    // Se o browser suportar nativamente (como implementado no CSS), podemos não precisar do observer.
-    // Mas para garantir que funciona em Firefox e outros, usamos IntersectionObserver como fallback principal.
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -26,7 +27,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({ children, className 
       {
         root: null,
         rootMargin: '0px',
-        threshold: 0.15,
+        threshold: 0.02,
       }
     );
 
@@ -35,13 +36,13 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({ children, className 
     return () => {
       if (currentRef) observer.unobserve(currentRef);
     };
-  }, []);
+  }, [isVisible]);
 
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-out ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+      className={`transition-all duration-300 ease-out ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
       } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
