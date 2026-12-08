@@ -5,6 +5,7 @@ import { AboutPage } from './components/pages/AboutPage';
 import { PeoplePage } from './components/pages/PeoplePage';
 import { PublicationsPage } from './components/pages/PublicationsPage';
 import { ProjectsPage } from './components/pages/ProjectsPage';
+import { TeachingPage } from './components/pages/TeachingPage';
 import { MediaPage } from './components/pages/MediaPage';
 import { ContactPage } from './components/pages/ContactPage';
 
@@ -34,6 +35,9 @@ function App() {
           {/* Projects */}
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:section" element={<ProjectsPage />} />
+
+          {/* Teaching */}
+          <Route path="/teaching" element={<TeachingPage />} />
 
           {/* Media */}
           <Route path="/media" element={<Navigate to="/media/news" replace />} />

@@ -71,6 +71,7 @@ export const ProjectsPage: React.FC = () => {
       title="Projects"
       desc="Research projects carried out at the lab, open-source repositories, public datasets, and core research lines."
       subTabs={subTabs}
+      textured
     >
       {activeTab === 'all' && (
         <ScrollReveal className="flex flex-col gap-6 text-left max-w-6xl">

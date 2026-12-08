@@ -25,7 +25,9 @@ export type IconType =
   | 'linkedin'
   | 'link'
   | 'award'
-  | 'database';
+  | 'database'
+  | 'copy'
+  | 'check';
 
 export interface IconProps {
   name: IconType;
@@ -213,6 +215,15 @@ export const Icon: React.FC<IconProps> = ({
             <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
           </>
         );
+      case 'copy':
+        return (
+          <>
+            <rect x="9" y="9" width="13" height="13" rx="0" ry="0" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </>
+        );
+      case 'check':
+        return <polyline points="20 6 9 17 4 12" />;
       default:
         return null;
     }

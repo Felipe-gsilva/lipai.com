@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export interface UpdateCardProps {
   title: string;
@@ -6,7 +7,8 @@ export interface UpdateCardProps {
   date: string;
   imageUrl: string;
   desc: string;
-  onClick?: () => void;
+  href: string;
+  external?: boolean;
 }
 
 export const UpdateCard: React.FC<UpdateCardProps> = ({
@@ -15,24 +17,29 @@ export const UpdateCard: React.FC<UpdateCardProps> = ({
   date,
   imageUrl,
   desc,
-  onClick,
+  href,
+  external = false,
 }) => {
   const getCategoryColor = () => {
     switch (category) {
-      case 'Publication': return 'text-primary dark:text-primary-bright';
-      case 'Event': return 'text-secondary dark:text-secondary-bright';
-      case 'Opportunity': return 'text-tertiary dark:text-rose-400';
-      case 'Repository': return 'text-accent dark:text-amber-400';
-      default: return 'text-primary dark:text-primary-bright';
+      case 'Publication':
+        return 'text-primary dark:text-primary-bright';
+      case 'Event':
+        return 'text-secondary dark:text-secondary-bright';
+      case 'Opportunity':
+        return 'text-tertiary dark:text-rose-400';
+      case 'Repository':
+        return 'text-accent dark:text-amber-400';
+      default:
+        return 'text-primary dark:text-primary-bright';
     }
   };
 
-  return (
-    <div
-      className="group bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark p-3 rounded-none hover:border-primary/50 dark:hover:border-primary-bright/50 flex flex-col text-left transition-colors duration-200 h-full"
-      onClick={onClick}
-      style={{ cursor: onClick ? 'pointer' : 'default' }}
-    >
+  const cardClasses =
+    'group bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark p-3 rounded-none hover:border-primary/60 dark:hover:border-primary-bright/60 flex flex-col text-left transition-colors duration-200 h-full';
+
+  const innerContent = (
+    <>
       {/* Sharp showcase image container */}
       <div className="relative w-full h-[155px] sm:h-[175px] lg:h-[195px] overflow-hidden rounded-none bg-surface-light dark:bg-surface-dark shrink-0 border border-border-light dark:border-border-dark">
         <img
@@ -60,6 +67,25 @@ export const UpdateCard: React.FC<UpdateCardProps> = ({
           {desc}
         </p>
       </div>
-    </div>
+    </>
+  );
+
+  if (external) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cardClasses}
+      >
+        {innerContent}
+      </a>
+    );
+  }
+
+  return (
+    <Link to={href} className={cardClasses}>
+      {innerContent}
+    </Link>
   );
 };

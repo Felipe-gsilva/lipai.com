@@ -109,12 +109,16 @@ export const Sidebar: React.FC = () => {
       icon: 'code',
     },
     {
+      label: 'Teaching',
+      path: '/teaching',
+      icon: 'graduation-cap',
+    },
+    {
       label: 'Media',
       basePath: '/media',
       icon: 'calendar',
       items: [
         { name: 'News', path: '/media/news' },
-        { name: 'Blog', path: '/media/blog' },
         { name: 'Gallery', path: '/media/gallery' },
         { name: 'Awards', path: '/media/awards' },
       ],

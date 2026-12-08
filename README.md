@@ -1,123 +1,117 @@
 # LIPAI | Interdisciplinary Image Processing & Analysis Lab
 
-Welcome to the official frontend portal of the **LIPAI** (Laboratório Interdisciplinar de Processamento e Análise de Imagens) research laboratory. This application is constructed as a 100% static, responsive, high-performance React + TypeScript Single Page Application (SPA), styled utilizing **Tailwind CSS v4.0** and following the **Atomic Design Pattern**.
+Official web portal for **LIPAI** (*Laboratório Interdisciplinar de Processamento e Análise de Imagens*), a multi-institutional research laboratory uniting researchers from UNIFESP, USP, UNESP, UFU, IFTM, and IFSP in computer vision, medical image computing, artificial intelligence, and machine learning.
+
+Built as a static, responsive Single Page Application (SPA) with **React 19**, **TypeScript**, **Vite 8**, **Tailwind CSS v4**, and **React Router v7** (`HashRouter`), following the **Atomic Design** pattern and the architectural minimalism documented in [DESIGN.md](./DESIGN.md).
 
 ---
 
 ## Architecture & Directory Structure
 
-We use the **Atomic Design pattern** to isolate layout boundaries and guarantee clean reusable structures:
+```text
+src/
+├── components/
+│   ├── atoms/          # Badge, Button, Icon, Logo, ScrollReveal
+│   ├── molecules/      # MissionCard, Pagination, PublicationItem, TeamCard, TeamPrismCluster, UpdateCard
+│   ├── organisms/      # Sidebar, HeroSection, MissionSection, UpdatesSection, RecentPublicationsSection,
+│   │                   # UniversitiesBar, FunderBar, Footer
+│   ├── templates/      # PageLayout (unified header, integrated bottom-border sub-tabs, optional textured canvas)
+│   └── pages/          # HomePage, AboutPage, PeoplePage, PublicationsPage, ProjectsPage,
+│                       # TeachingPage, MediaPage, ContactPage
+└── data/               # Modular static data stores re-exported through database.ts
+    ├── database.ts
+    ├── labInfo.ts, mission.ts, updates.ts
+    ├── team.ts, researchLines.ts, activeProjects.ts, repository.ts
+    ├── publications.ts, courses.ts, news.ts, awards.ts, openings.ts
+    └── universities.ts, funders.ts
+```
 
-* **Atoms (`src/components/atoms/`)**: Smallest indivisible UI units.
-  * `Button.tsx`: Interactive custom action buttons with scale feedback.
-  * `Badge.tsx`: Colorful category metadata badges.
-  * `Icon.tsx`: Premium custom SVG outline paths.
-  * `Logo.tsx`: Brand vector gradient rounded square logo matching the guidelines.
-* **Molecules (`src/components/molecules/`)**: Combinations of atoms working together.
-  * `MissionCard.tsx`: Grid blocks detailing educational and research targets.
-  * `UpdateCard.tsx`: horizontal/vertical cards with category badges and zoom image hover effects.
-  * `DropdownMenu.tsx`: Hover-triggered navigation selectors.
-  * `PublicationItem.tsx`: Citation listing for scientific paper logs.
-  * `TeamCard.tsx`: Researcher profile cards with status indicators, initials-based dynamic gradient fallbacks for missing avatars, and hover zoom animations.
-* **Organisms (`src/components/organisms/`)**: Complex components managing independent sections.
-  * `Sidebar.tsx`: Unified navigation manager providing a **left-aligned vertical collapsible sidebar** for desktop screens (with expanding accordion sub-menus, dark logo `/lipai_01_preto 1.svg`, and header-aligned icon actions) and a top sticky header bar for mobile drawer menus.
-  * `Footer.tsx`: Information columns and monospace copyright stamp.
-  * `HeroSection.tsx`: Core visual brand introduction with glowing accents and a prominent `200px` centered colored logo `/lipai_01_cor.png`.
-  * `FunderBar.tsx`: Grayscale supporting agency logos with colored hover filters.
-  * `UniversitiesBar.tsx`: Partner university grayscale logos with responsive layout and color filtering on hover.
-  * `MissionSection.tsx` & `UpdatesSection.tsx`: Layout sections wrapping grids.
-* **Templates (`src/components/templates/`)**: Content grids and layout shells.
-  * `PageLayout.tsx`: Common page skeleton with banner titles.
-* **Pages (`src/components/pages/`)**: Full matched routes.
-  * `HomePage.tsx`, `AboutPage.tsx`, `ResearchPage.tsx`, `PublicationsPage.tsx`, `NewsPage.tsx`, `JoinUsPage.tsx`.
-* **Data Stores (`src/data/`)**: Consolidated static structures and configurations.
-  * `database.ts`: The primary relational database containing 44 team member profiles (including detailed bios, GitHub, LinkedIn, Lattes, and email links), news, course schedules, publications, awards, and open positions.
-  * `funders.ts`: Supporting agency structural configurations and asset paths.
-  * `universities.ts`: Partner institution asset configurations and site links.
+* **Atoms (`src/components/atoms/`)**:
+  * `Badge.tsx`: Sharp `0px` category metadata tags (`Publication`, `Event`, `Opportunity`, `Repository`, `Dataset`, `Code`, member levels).
+  * `Button.tsx`: Flat solid and `1px`-bordered action buttons (`primary`, `secondary`, `tertiary`, `accent`, `outline`, `ghost`).
+  * `Icon.tsx`: Custom inline SVG icon library (`lucide`-style stroke paths).
+  * `Logo.tsx`: LIPAI mark (`/lipai_01_preto 1.svg` with `dark:invert`, or `/lipai_01_cor.png`).
+  * `ScrollReveal.tsx`: Lightweight `IntersectionObserver` reveal (`duration-300`, `prefers-reduced-motion` aware).
+* **Molecules (`src/components/molecules/`)**:
+  * `MissionCard.tsx`: Flat `1px`-bordered mission pillars.
+  * `PublicationItem.tsx`: Compact editorial citation row with direct link, resource tags (GitHub/Zenodo), award metrics, and one-click **BibTeX** copy.
+  * `TeamCard.tsx`: Left-aligned member card with `4:3` portrait (or compact typographic monogram strip when no photo is present), clickable institutional affiliation (`institutionUrl`), and academic links (GitHub, LinkedIn, Lattes, Google Scholar, Email).
+  * `TeamPrismCluster.tsx`: Overlapping circular member avatars/monograms in the Hero with hover tooltips.
+  * `UpdateCard.tsx`: Direct-linked news/highlight showcase cards.
+  * `Pagination.tsx`: Flat square page controls.
+* **Organisms (`src/components/organisms/`)**:
+  * `Sidebar.tsx`: Fixed `80px` (`w-20`) desktop left rail that smoothly expands on hover/focus (`240px`, `w-60`) while keeping the logo, nav icons, and bottom theme toggle permanently anchored; includes a sticky top bar and slide-in drawer on mobile (`< lg`).
+  * `HeroSection.tsx`, `MissionSection.tsx`, `UpdatesSection.tsx`, `RecentPublicationsSection.tsx`: Modular Home page bands.
+  * `UniversitiesBar.tsx` & `FunderBar.tsx`: Partner university and funding agency grids with dark-mode monochrome inversion (`dark:brightness-0 dark:invert`).
+  * `Footer.tsx`: Single-row footer with copyright, lab contact email, partner university marks, and funder marks.
+* **Templates (`src/components/templates/`)**:
+  * `PageLayout.tsx`: Shared `max-w-[1680px]` layout rail with solid header banner, bottom-underlined `subTabs`, and `textured` prop to enable the full-bleed prism-triangle canvas on catalog/showcase pages.
 
 ---
 
 ## Routing System
 
-The routing is powered by `react-router-dom` using `<HashRouter>` to guarantee client-side route persistence and 100% static host compatibility (avoiding 404 server reload errors):
-* Home: `/`
-* About Us: `/about-us/history`, `/about-us/team`, `/about-us/teaching`, `/about-us/awards`
-* Research Core: `/research/lines`, `/research/projects`, `/research/repository`
-* Publications: `/publications/journals`, `/publications/conferences`, `/publications/books`, `/publications/talks`
-* News & Events: `/news/announcements`, `/news/participations`
-* Join Us: `/join-us/information`, `/join-us/openings`, `/join-us/contact`
+Client-side routing uses `<HashRouter>` in `src/main.tsx` for static hosting compatibility:
+
+* **Home**: `/` (`HeroSection` → `MissionSection` → `UpdatesSection` → `RecentPublicationsSection`)
+* **About**: `/about`
+* **People**: `/people/professors`, `/people/students` (grouped by `PhD Students`, `MSc Students`, `Undergraduate Students`), `/people/partnerships`
+* **Publications**: `/publications`, `/publications/journals`, `/publications/conferences`, `/publications/talks` (supports URL query params `?q=`, `?year=`, `?type=`, `?code=1`, `?page=`)
+* **Projects**: `/projects`, `/projects/repository` (Code & Datasets), `/projects/lines`
+* **Teaching**: `/teaching` (courses with Google Drive slides and Eduplay video links)
+* **Media**: `/media/news`, `/media/gallery`, `/media/awards`
+* **Contact & Join Us**: `/contact`
+* **Legacy Redirects**: `/about-us/*`, `/research/*`, `/news/*`, `/join-us/*` automatically redirect to their current routes.
 
 ---
 
-## Core UI & Branding Features
+## Design System & UX Highlights
 
-This portal incorporates modern, premium responsive layout features matching strict visual design parameters:
+See [DESIGN.md](./DESIGN.md) for the full visual specification:
 
-* **Left Collapsible Vertical Sidebar (`Sidebar.tsx`)**:
-  * **Expanded (`w-64`)**: Displays the dark brand logo `/lipai_01_preto 1.svg`, sitemap label, navigation items with custom outlines, and accordion click sub-menus. The Theme Toggler (icon-only) and Collapse trigger (icon-only) buttons are placed horizontally beside the logo (on its right side).
-  * **Collapsed (`w-20`)**: Hides text descriptions, expand markers, and sub-menus to keep only the compact, centered icons. The logo and the two header buttons automatically re-arrange vertically into a centered column layout (`flex-col items-center gap-3`).
-* **Dark Mode Inversion**: Inside `Logo.tsx`, the dark logo uses the `dark:invert` utility class to ensure `/lipai_01_preto 1.svg` instantly shifts to white in dark mode, maintaining high contrast against dark surface panels.
-* **Centered Colored Logo**: Rendered prominent at `200px` in the center of the Home page Hero banner, creating a beautiful first impression.
-
-* **Branded Favicon**: Linked to `/lipai-mini.png` inside `index.html` to natively display the LIPAI visual crest on browser tabs.
+* **Achromatic Light & Obsidian Dark Mode**: Pure `#000000` / `#0A0A0B` / `#111113` dark surfaces (`#FAFAFA` / `#F4F4F5` / `#FFFFFF` in light mode), initialized synchronously in `index.html` from `localStorage` (`lipai-theme`) to prevent light-mode flash (FOUC) on reload.
+* **Prism-Triangle Matrix (`.bg-prism-grid`)**: A `20px × 20px` repeating micro-triangle SVG pattern applied full-bleed across `Home > UpdatesSection` and catalog/card pages (`People`, `Publications`, `Projects`, `Teaching`, `Media`), contrasted with opaque `1px`-bordered cards and kept off headers, prose, and forms.
+* **Sharp `0px` Geometry**: Zero border-radius across cards, buttons, badges, inputs, tabs, and scrollbars (with the sole intentional exception of the circular hero avatars in `TeamPrismCluster`).
+* **Publications Power Features**: URL-synced search/year/type filters, **With Code / Dataset** toggle, `divide-y` editorial rows, and one-click **BibTeX** clipboard copy.
+* **Contact & Open Positions**: Displays `openingsData` research tracks, recommended coursework (`labInfo.recommendedCourses`), and an inquiry composer that launches a pre-filled `mailto:` draft with a copy-to-clipboard fallback.
 
 ---
 
-## Getting Started & Execution
+## Getting Started
 
-To run this application locally, you will need **Node.js** (v18+ recommended) and **npm** installed on your system.
+Requires **Node.js** (v18+ recommended) and **npm**.
 
-### 1. Install Dependencies
-First, restore all project dependencies defined in `package.json`:
 ```bash
+# 1. Install dependencies
 npm install
-```
 
-### 2. Local Development Server
-Start the local Vite development server to view the website with hot-reloading support:
-```bash
+# 2. Start Vite dev server (http://localhost:5173)
 npm run dev
-```
-By default, the application will be available at `http://localhost:5173`. Open this URL in your web browser to interact with the responsive, high-performance portal!
 
-### 3. Production Build & Bundling
-To generate a fully optimized static production build:
-```bash
+# 3. Type-check and build static production bundle (dist/)
 npm run build
-```
-This compiles the TypeScript code and bundles assets under the `dist/` directory. The generated files are 100% static and ready to be hosted on any web server or static platform (like GitHub Pages, Netlify, or Vercel).
 
-### 4. Preview the Production Build
-To preview the production bundle locally before deploying it:
-```bash
+# 4. Preview production build locally
 npm run preview
-```
 
-### 5. Code Linting
-Run ESLint to check for code format or potential runtime issues:
-```bash
+# 5. Run ESLint
 npm run lint
 ```
 
 ---
 
-## Data Scrapers & Automation
+## Data Scrapers & Maintenance Scripts
 
-The project includes core automation and scraper utilities in the `scripts/` directory for data synchronization:
-* **Scraping**: Run custom puppeteer routines to pull from source portals:
-  ```bash
-  node scripts/scrape.mjs
-  node scripts/scrapeRepos.mjs
-  ```
-* **Parsing & Injection**: After scraping, you can parse the raw data directly into the structured data format located at `src/data/database.ts`:
-  ```bash
-  node scripts/parseTeam.mjs
-  node scripts/parsePublications.mjs
-  ```
+The `scripts/` directory contains Node.js utilities used to scrape and synchronize lab records from the original portals into `src/data/`:
 
--- 
+* `scrape.mjs`, `scrapeRepos.mjs` — Puppeteer-based scrapers for site content and repositories.
+* `parseTeam.mjs`, `parsePublications.mjs`, `appendTeam.mjs` — Parsers for team and publication entries.
+* `updateAwards.mjs`, `updateCourses.mjs`, `updateDb.mjs`, `updatePubs.mjs` — Incremental data store updaters.
+
+---
 
 ## References
 
-- https://scenerepresentations.org/
-- https://www.lidia.dcce.ibilce.unesp.br/
+* https://scenerepresentations.org/
+* https://www.lidia.dcce.ibilce.unesp.br/
+* https://lipai.unifesp.br/

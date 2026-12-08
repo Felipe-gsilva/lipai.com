@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { useParams, Navigate, Link } from 'react-router-dom';
+import { useParams, Navigate } from 'react-router-dom';
 import { PageLayout } from '../templates/PageLayout';
 import { Badge } from '../atoms/Badge';
 import { Icon } from '../atoms/Icon';
@@ -37,7 +37,6 @@ export const MediaPage: React.FC = () => {
 
   const subTabs = [
     { name: `News (${newsData.length})`, path: '/media/news' },
-    { name: 'Blog (0)', path: '/media/blog' },
     { name: `Gallery (${talksAndDefenses.length})`, path: '/media/gallery' },
     { name: `Awards (${awardsData.length})`, path: '/media/awards' },
   ];
@@ -46,10 +45,6 @@ export const MediaPage: React.FC = () => {
     news: {
       title: 'News',
       desc: 'News, upcoming scientific events, reviewer calls, and highlights from LIPAI.',
-    },
-    blog: {
-      title: 'Blog',
-      desc: 'Technical articles, research notes, and scientific outreach from lab members.',
     },
     gallery: {
       title: 'Gallery',
@@ -123,96 +118,61 @@ export const MediaPage: React.FC = () => {
           </ScrollReveal>
         );
 
-      case 'blog':
-        return (
-          <ScrollReveal className="flex flex-col gap-6 text-left max-w-3xl">
-            <div className="p-10 rounded-none border border-dashed border-border-light-strong dark:border-border-dark-strong bg-card-light dark:bg-card-dark flex flex-col items-start gap-3">
-              <div className="p-3 rounded-none bg-primary/8 text-primary dark:bg-primary/15 dark:text-primary-bright">
-                <Icon name="book" size={22} />
-              </div>
-              <h3 className="text-lg font-semibold text-zinc-950 dark:text-zinc-50">
-                No blog posts published yet
-              </h3>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Research articles, tutorials, and scientific communication posts will be published here soon. In the meantime, explore our recent papers and recorded presentations.
-              </p>
-              <div className="flex flex-wrap gap-4 pt-2">
-                <Link
-                  to="/publications"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-primary dark:text-primary-bright hover:underline"
-                >
-                  <span>Browse Publications</span>
-                  <Icon name="chevron-right" size={14} />
-                </Link>
-                <Link
-                  to="/media/gallery"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-secondary dark:text-secondary-bright hover:underline"
-                >
-                  <span>Watch Lectures &amp; Defenses</span>
-                  <Icon name="chevron-right" size={14} />
-                </Link>
-              </div>
-            </div>
-          </ScrollReveal>
-        );
-
       case 'gallery':
         return (
           <ScrollReveal className="flex flex-col gap-6 text-left">
             <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl">
               Recorded lectures, PhD and MSc defenses, qualification exams, and scientific initiation presentations from LIPAI members.
             </p>
-            <div className="p-5 sm:p-6 border border-border-light-strong dark:border-border-dark-strong bg-prism-grid">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                {talksAndDefenses.map((video, idx) => {
-                  const ytId = extractYoutubeId(video.link);
-                  const thumbUrl = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : null;
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              {talksAndDefenses.map((video, idx) => {
+                const ytId = extractYoutubeId(video.link);
+                const thumbUrl = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : null;
 
-                  return (
-                    <ScrollReveal key={video.id} delay={Math.min(idx * 40, 240)}>
-                      <a
-                        href={video.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark overflow-hidden hover:border-primary/60 dark:hover:border-primary-bright/60 transition-colors duration-200 flex flex-col h-full"
-                      >
-                        <div className="relative aspect-video bg-zinc-900 overflow-hidden">
-                          {thumbUrl && (
-                            <img
-                              src={thumbUrl}
-                              alt={video.title}
-                              loading="lazy"
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            />
-                          )}
-                          <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-none bg-black/80 text-white font-mono text-[10px] font-bold uppercase tracking-wider">
-                            {video.talkCategory || 'Video'}
+                return (
+                  <ScrollReveal key={video.id} delay={Math.min(idx * 40, 240)}>
+                    <a
+                      href={video.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark overflow-hidden hover:border-primary/60 dark:hover:border-primary-bright/60 transition-colors duration-200 flex flex-col h-full"
+                    >
+                      <div className="relative aspect-video bg-zinc-900 overflow-hidden">
+                        {thumbUrl && (
+                          <img
+                            src={thumbUrl}
+                            alt={video.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        )}
+                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-none bg-black/80 text-white font-mono text-[10px] font-bold uppercase tracking-wider">
+                          {video.talkCategory || 'Video'}
+                        </span>
+                      </div>
+                      <div className="p-4 flex flex-col gap-1.5 flex-grow">
+                        {video.date && (
+                          <span className="font-mono text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
+                            {video.date}
                           </span>
-                        </div>
-                        <div className="p-4 flex flex-col gap-1.5 flex-grow">
-                          {video.date && (
-                            <span className="font-mono text-[11px] font-bold text-zinc-500 dark:text-zinc-400">
-                              {video.date}
-                            </span>
-                          )}
-                          <h3 className="font-semibold text-sm text-zinc-950 dark:text-zinc-50 group-hover:text-primary dark:group-hover:text-primary-bright transition-colors leading-snug">
-                            {video.title}
-                          </h3>
-                          <p className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                            {video.authors}
-                          </p>
-                          <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-auto pt-2 flex items-center justify-between">
-                            <span>{video.source}</span>
-                            <span className="inline-flex items-center gap-1 font-bold text-primary dark:text-primary-bright">
-                              Watch <Icon name="external-link" size={12} />
-                            </span>
-                          </p>
-                        </div>
-                      </a>
-                    </ScrollReveal>
-                  );
-                })}
-              </div>
+                        )}
+                        <h3 className="font-semibold text-sm text-zinc-950 dark:text-zinc-50 group-hover:text-primary dark:group-hover:text-primary-bright transition-colors leading-snug">
+                          {video.title}
+                        </h3>
+                        <p className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                          {video.authors}
+                        </p>
+                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-auto pt-2 flex items-center justify-between">
+                          <span>{video.source}</span>
+                          <span className="inline-flex items-center gap-1 font-bold text-primary dark:text-primary-bright">
+                            Watch <Icon name="external-link" size={12} />
+                          </span>
+                        </p>
+                      </div>
+                    </a>
+                  </ScrollReveal>
+                );
+              })}
             </div>
           </ScrollReveal>
         );
@@ -253,7 +213,12 @@ export const MediaPage: React.FC = () => {
   };
 
   return (
-    <PageLayout title={currentMeta.title} desc={currentMeta.desc} subTabs={subTabs}>
+    <PageLayout
+      title={currentMeta.title}
+      desc={currentMeta.desc}
+      subTabs={subTabs}
+      textured
+    >
       {renderContent()}
     </PageLayout>
   );

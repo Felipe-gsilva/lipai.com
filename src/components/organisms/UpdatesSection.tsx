@@ -1,35 +1,15 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { UpdateCard } from '../molecules/UpdateCard';
 import { updatesData } from '../../data/database';
 import { Icon } from '../atoms/Icon';
 import { ScrollReveal } from '../atoms/ScrollReveal';
 
 export const UpdatesSection: React.FC = () => {
-  const navigate = useNavigate();
   const recentUpdates = updatesData.slice(0, 4);
 
-  const handleCardClick = (category: string) => {
-    switch (category) {
-      case 'Publication':
-        navigate('/publications');
-        break;
-      case 'Event':
-        navigate('/media/news');
-        break;
-      case 'Opportunity':
-        navigate('/contact');
-        break;
-      case 'Repository':
-        navigate('/projects/repository');
-        break;
-      default:
-        navigate('/media/news');
-    }
-  };
-
   return (
-    <section className="flex-grow py-8 lg:py-10 bg-prism-grid transition-all duration-300">
+    <section className="py-8 lg:py-10 bg-prism-grid border-b border-border-light-strong dark:border-border-dark-strong transition-all duration-300">
       <ScrollReveal className="w-full max-w-[1680px] mx-auto px-6 lg:px-10 flex flex-col gap-5">
         {/* Inline section header */}
         <div className="flex items-baseline justify-between gap-4">
@@ -64,7 +44,8 @@ export const UpdatesSection: React.FC = () => {
               date={update.date}
               imageUrl={update.imageUrl}
               desc={update.desc}
-              onClick={() => handleCardClick(update.category)}
+              href={update.href}
+              external={update.external}
             />
           ))}
         </div>

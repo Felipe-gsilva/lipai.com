@@ -105,12 +105,12 @@
 /* Subtle repeating prism-triangle grid texture (for dedicated visual showcase grids only) */
 .bg-prism-grid {
   background-color: var(--color-bg-light);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='10,8.2 12,11.7 8,11.7' fill='%2309090B' fill-opacity='0.09'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='10,7.8 12.4,12 7.6,12' fill='%2309090B' fill-opacity='0.11'/%3E%3C/svg%3E");
   background-size: 20px 20px;
 }
 :is(.dark, [data-theme="dark"]) .bg-prism-grid {
   background-color: var(--color-bg-dark);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='10,8.2 12,11.7 8,11.7' fill='%23FFFFFF' fill-opacity='0.10'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpolygon points='10,7.8 12.4,12 7.6,12' fill='%23FFFFFF' fill-opacity='0.12'/%3E%3C/svg%3E");
 }
 
 .gradient-text-brand {

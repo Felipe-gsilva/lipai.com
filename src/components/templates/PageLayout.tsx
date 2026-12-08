@@ -12,6 +12,7 @@ export interface PageLayoutProps {
   title: string;
   desc: string;
   subTabs?: SubTab[];
+  textured?: boolean;
 }
 
 export const PageLayout: React.FC<PageLayoutProps> = ({
@@ -19,6 +20,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   title,
   desc,
   subTabs,
+  textured = false,
 }) => {
   const hasSubTabs = Boolean(subTabs && subTabs.length > 0);
 
@@ -61,7 +63,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
       </section>
 
       {/* Main Content Boundary */}
-      <main className="flex-grow w-full bg-bg-light dark:bg-bg-dark">
+      <main className={`flex-grow w-full ${textured ? 'bg-prism-grid' : 'bg-bg-light dark:bg-bg-dark'}`}>
         <div className="max-w-[1680px] w-full mx-auto px-6 lg:px-10 py-8 lg:py-10 flex flex-col gap-10">
           {children}
         </div>

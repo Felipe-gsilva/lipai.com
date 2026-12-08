@@ -1,11 +1,13 @@
-import React, { useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import React, { useMemo } from 'react';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { PageLayout } from '../templates/PageLayout';
 import { PublicationItem } from '../molecules/PublicationItem';
 import { Pagination } from '../molecules/Pagination';
 import { publicationsData, type Publication } from '../../data/database';
 
 type FilterType = 'All' | 'Journal' | 'Conference' | 'Talk';
+
+const VALID_TYPES: FilterType[] = ['All', 'Journal', 'Conference', 'Talk'];
 
 const mapSectionToType = (section?: string): FilterType => {
   switch (section) {
@@ -22,19 +24,35 @@ const mapSectionToType = (section?: string): FilterType => {
 
 export const PublicationsPage: React.FC = () => {
   const { section } = useParams<{ section?: string }>();
-  const [selectedType, setSelectedType] = useState<FilterType>(() => mapSectionToType(section));
-  const [prevSection, setPrevSection] = useState(section);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedYear, setSelectedYear] = useState<string>('all');
-  const [currentPage, setCurrentPage] = useState(1);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const typeParam = searchParams.get('type') as FilterType | null;
+  const selectedType: FilterType =
+    typeParam && VALID_TYPES.includes(typeParam) ? typeParam : mapSectionToType(section);
+  const searchQuery = searchParams.get('q') ?? '';
+  const selectedYear = searchParams.get('year') ?? 'all';
+  const onlyWithResources = searchParams.get('code') === '1';
+  const parsedPage = Number.parseInt(searchParams.get('page') ?? '1', 10);
+  const currentPage = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
   const ITEMS_PER_PAGE = 15;
 
-  if (section !== prevSection) {
-    setPrevSection(section);
-    setSelectedType(mapSectionToType(section));
-    setCurrentPage(1);
-  }
+  const updateParams = (updates: Record<string, string | null>) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        for (const [k, v] of Object.entries(updates)) {
+          if (v === null || v === '') {
+            next.delete(k);
+          } else {
+            next.set(k, v);
+          }
+        }
+        return next;
+      },
+      { replace: true }
+    );
+  };
 
   const counts = useMemo(
     () => ({
@@ -42,6 +60,7 @@ export const PublicationsPage: React.FC = () => {
       Journal: publicationsData.filter((p) => p.type === 'Journal').length,
       Conference: publicationsData.filter((p) => p.type === 'Conference').length,
       Talk: publicationsData.filter((p) => p.type === 'Talk').length,
+      WithResources: publicationsData.filter((p) => Boolean(p.resources && p.resources.length > 0)).length,
     }),
     []
   );
@@ -58,6 +77,7 @@ export const PublicationsPage: React.FC = () => {
     return publicationsData.filter((pub) => {
       if (selectedType !== 'All' && pub.type !== selectedType) return false;
       if (selectedYear !== 'all' && String(pub.year ?? '') !== selectedYear) return false;
+      if (onlyWithResources && (!pub.resources || pub.resources.length === 0)) return false;
       if (!q) return true;
       return (
         pub.title.toLowerCase().includes(q) ||
@@ -65,7 +85,7 @@ export const PublicationsPage: React.FC = () => {
         pub.source.toLowerCase().includes(q)
       );
     });
-  }, [selectedType, selectedYear, searchQuery]);
+  }, [selectedType, selectedYear, onlyWithResources, searchQuery]);
 
   const totalPages = Math.max(1, Math.ceil(filteredPubs.length / ITEMS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
@@ -74,7 +94,7 @@ export const PublicationsPage: React.FC = () => {
     safePage * ITEMS_PER_PAGE
   );
 
-  // Group visible chunk by year (mirroring LIDIA's year-grouped Publications view)
+  // Group visible chunk by year
   const groupedByYear = useMemo(() => {
     const groups: { label: string; items: Publication[] }[] = [];
     for (const pub of currentChunk) {
@@ -96,21 +116,28 @@ export const PublicationsPage: React.FC = () => {
     { key: 'Talk', label: `Lectures & Defenses (${counts.Talk})` },
   ];
 
+  const hasActiveFilters =
+    Boolean(searchQuery.trim()) ||
+    selectedYear !== 'all' ||
+    selectedType !== 'All' ||
+    onlyWithResources;
+
   return (
     <PageLayout
       title="Publications"
       desc="Papers published by lab members in scientific journals, conference proceedings, and recorded lectures & defenses."
+      textured
     >
       <div className="flex flex-col gap-6 text-left max-w-6xl">
-        {/* LIDIA-style Search + Year + Type Filter Bar */}
+        {/* URL-synced Search + Year + Type + Code/Dataset Filter Bar */}
         <div className="p-4 rounded-none border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row gap-3">
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => {
-                setSearchQuery(e.target.value);
-                setCurrentPage(1);
+                const val = e.target.value;
+                updateParams({ q: val || null, page: null });
               }}
               placeholder="Search by title, venue or author..."
               className="flex-grow px-4 py-2.5 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-bg-dark text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-primary/60 dark:focus:border-primary-bright/60 focus:ring-1 focus:ring-primary/40"
@@ -118,8 +145,8 @@ export const PublicationsPage: React.FC = () => {
             <select
               value={selectedYear}
               onChange={(e) => {
-                setSelectedYear(e.target.value);
-                setCurrentPage(1);
+                const yr = e.target.value;
+                updateParams({ year: yr === 'all' ? null : yr, page: null });
               }}
               aria-label="Filter by year"
               className="px-4 py-2.5 rounded-none border border-border-light dark:border-border-dark bg-card-light dark:bg-bg-dark text-sm font-semibold text-zinc-700 dark:text-zinc-200 focus:outline-none focus:border-primary/60 dark:focus:border-primary-bright/60"
@@ -138,10 +165,12 @@ export const PublicationsPage: React.FC = () => {
               <button
                 key={btn.key}
                 type="button"
-                onClick={() => {
-                  setSelectedType(btn.key);
-                  setCurrentPage(1);
-                }}
+                onClick={() =>
+                  updateParams({
+                    type: btn.key === 'All' ? null : btn.key,
+                    page: null,
+                  })
+                }
                 className={`px-3.5 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border ${
                   selectedType === btn.key
                     ? 'bg-primary text-white border-primary'
@@ -151,6 +180,33 @@ export const PublicationsPage: React.FC = () => {
                 {btn.label}
               </button>
             ))}
+
+            <button
+              type="button"
+              onClick={() =>
+                updateParams({
+                  code: onlyWithResources ? null : '1',
+                  page: null,
+                })
+              }
+              className={`px-3.5 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer border ${
+                onlyWithResources
+                  ? 'bg-secondary text-zinc-950 border-secondary'
+                  : 'bg-card-light dark:bg-card-dark text-zinc-700 dark:text-zinc-300 border-border-light dark:border-border-dark hover:border-secondary/60 dark:hover:border-secondary-bright/60 hover:text-secondary dark:hover:text-secondary-bright'
+              }`}
+            >
+              With Code / Dataset ({counts.WithResources})
+            </button>
+
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={() => setSearchParams({}, { replace: true })}
+                className="ml-auto px-2.5 py-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-primary dark:hover:text-primary-bright underline cursor-pointer"
+              >
+                Clear filters
+              </button>
+            )}
           </div>
         </div>
 
@@ -190,7 +246,7 @@ export const PublicationsPage: React.FC = () => {
               currentPage={safePage}
               totalPages={totalPages}
               onPageChange={(page) => {
-                setCurrentPage(page);
+                updateParams({ page: page <= 1 ? null : String(page) });
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />

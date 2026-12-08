@@ -1,7 +1,8 @@
 import React from 'react';
 import { HeroSection } from '../organisms/HeroSection';
-import { MissionSection } from '../organisms/MissionSection';
+import { RecentPublicationsSection } from '../organisms/RecentPublicationsSection';
 import { UpdatesSection } from '../organisms/UpdatesSection';
+import { MissionSection } from '../organisms/MissionSection';
 import { Footer } from '../organisms/Footer';
 
 export const HomePage: React.FC = () => {
@@ -12,6 +13,7 @@ export const HomePage: React.FC = () => {
         <HeroSection />
         <MissionSection />
         <UpdatesSection />
+        <RecentPublicationsSection />
       </main>
 
       {/* MIT Scene Representation Group inspired single-row Footer with logos */}
