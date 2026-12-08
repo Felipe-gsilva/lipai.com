@@ -162,7 +162,7 @@ export const Sidebar: React.FC = () => {
         <div className="h-20 border-b border-border-light dark:border-border-dark shrink-0 flex items-center overflow-hidden">
           <Link to="/" className="flex items-center h-full w-full" aria-label="LIPAI Home">
             <span className="w-[79px] shrink-0 flex items-center justify-center">
-              <Logo size={36} showText={false} variant="dark" />
+              <Logo size={48} showText={false} variant="color" />
             </span>
             <span
               className={`font-sans font-semibold text-base tracking-tight text-zinc-950 dark:text-zinc-50 whitespace-nowrap transition-all ${
@@ -305,12 +305,12 @@ export const Sidebar: React.FC = () => {
           })}
         </nav>
 
-        {/* Bottom Theme Toggle (permanently anchored on the 79px rail) */}
-        <div className="border-t border-border-light dark:border-border-dark shrink-0">
+        {/* Bottom Theme Toggle (permanently anchored on the 79px rail, height aligned with Footer) */}
+        <div className="h-14 border-t border-border-light-strong dark:border-border-dark-strong shrink-0">
           <button
             type="button"
             onClick={toggleTheme}
-            className="w-full h-14 flex items-center text-zinc-600 hover:text-primary hover:bg-surface-light dark:text-zinc-400 dark:hover:text-primary-bright dark:hover:bg-card-dark-hover cursor-pointer transition-colors"
+            className="w-full h-full flex items-center text-zinc-600 hover:text-primary hover:bg-surface-light dark:text-zinc-400 dark:hover:text-primary-bright dark:hover:bg-card-dark-hover cursor-pointer transition-colors"
             title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
             aria-label="Toggle dark mode theme"
           >
@@ -335,7 +335,7 @@ export const Sidebar: React.FC = () => {
       {/* =================================================================== */}
       <header className="lg:hidden sticky top-0 z-50 bg-card-light/95 dark:bg-surface-dark/95 backdrop-blur-xl border-b border-border-light-strong dark:border-border-dark-strong transition-all duration-300 h-20 w-full flex items-center justify-between px-6 shrink-0">
         <Link to="/" className="flex items-center shrink-0" aria-label="LIPAI Home">
-          <Logo size={40} showText={false} variant="dark" />
+          <Logo size={48} showText={false} variant="color" />
         </Link>
 
         <div className="flex items-center gap-3">

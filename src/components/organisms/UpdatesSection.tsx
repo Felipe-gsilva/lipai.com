@@ -9,18 +9,13 @@ export const UpdatesSection: React.FC = () => {
   const recentUpdates = updatesData.slice(0, 4);
 
   return (
-    <section className="py-8 lg:py-10 bg-prism-grid border-b border-border-light-strong dark:border-border-dark-strong transition-all duration-300">
-      <ScrollReveal className="w-full max-w-[1680px] mx-auto px-6 lg:px-10 flex flex-col gap-5">
+    <section className="flex-1 min-h-0 flex flex-col py-4 lg:py-5 bg-prism-grid transition-all duration-300">
+      <ScrollReveal className="w-full max-w-[1680px] mx-auto px-6 lg:px-10 flex flex-col gap-3.5 flex-1 min-h-0">
         {/* Inline section header */}
-        <div className="flex items-baseline justify-between gap-4">
-          <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 text-left">
-            <h2 className="text-xl sm:text-2xl font-semibold text-zinc-950 dark:text-zinc-50 tracking-tight">
-              Latest Updates
-            </h2>
-            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 font-sans font-normal">
-              Recent news, milestones, and active scientific releases.
-            </p>
-          </div>
+        <div className="flex items-baseline justify-between gap-4 shrink-0">
+          <h2 className="text-xl sm:text-[22px] font-semibold text-zinc-950 dark:text-zinc-50 tracking-tight text-left">
+            Latest Updates
+          </h2>
           <Link
             to="/media/news"
             className="group shrink-0 inline-flex items-center gap-1 font-sans font-medium text-sm text-primary dark:text-primary-bright hover:text-primary-hover transition-all duration-200"
@@ -35,7 +30,7 @@ export const UpdatesSection: React.FC = () => {
         </div>
 
         {/* 4-Card Responsive Grid Layout */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:flex-1 lg:min-h-0 lg:max-h-[380px]">
           {recentUpdates.map((update) => (
             <UpdateCard
               key={update.id}

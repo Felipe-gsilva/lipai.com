@@ -22,7 +22,7 @@ export const Logo: React.FC<LogoProps> = ({
       <img
         src={logoSrc}
         alt="LIPAI Logo"
-        style={{ width: size, height: size }}
+        style={{ width: size, height: 'auto' }}
         className={`rounded-none shrink-0 hover:scale-105 transition-transform duration-300 object-contain ${variant === 'dark' ? 'dark:invert' : ''}`}
       />
 

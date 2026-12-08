@@ -20,7 +20,7 @@ export const labInfo = {
   contact: {
     email: 'lipai.group@gmail.com',
     instagram: 'https://www.instagram.com/lipai.group/',
-    linkedin: 'https://www.linkedin.com/in/lipai-group-940496262/',
+    linkedin: 'https://www.linkedin.com/company/lipai-research-group',
     github: 'https://github.com/LIPAI-Org',
   },
   joinUsIntro:

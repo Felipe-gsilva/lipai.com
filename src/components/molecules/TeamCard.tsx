@@ -76,9 +76,9 @@ export const TeamCard: React.FC<TeamCardProps> = ({
 
   return (
     <div className="group bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-none hover:border-primary/60 dark:hover:border-primary-bright/60 transition-colors duration-200 flex flex-col text-left h-full w-full overflow-hidden">
-      {/* Editorial portrait (when available) or compact monogram header strip */}
+      {/* Square editorial portrait frame */}
       {hasImage ? (
-        <div className="w-full aspect-[4/3] bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark overflow-hidden shrink-0">
+        <div className="w-full aspect-square bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark overflow-hidden shrink-0">
           <img
             src={imageUrl}
             alt={name}

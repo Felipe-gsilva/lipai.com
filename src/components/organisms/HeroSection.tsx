@@ -3,21 +3,19 @@ import { TeamPrismCluster } from '../molecules/TeamPrismCluster';
 
 export const HeroSection: React.FC = () => {
   return (
-    <section className="relative py-8 lg:py-10 text-left bg-bg-light dark:bg-bg-dark transition-colors duration-300 border-b border-border-light-strong dark:border-border-dark-strong">
-      <div className="w-full max-w-[1680px] mx-auto px-6 lg:px-10 relative z-10 flex flex-col gap-5">
-        {/* Single-line full lab name + single-line English summary */}
+    <section className="relative shrink-0 py-6 lg:py-6 xl:py-7 text-left bg-bg-light dark:bg-bg-dark transition-colors duration-300 border-b border-border-light-strong dark:border-border-dark-strong">
+      <div className="w-full max-w-[1680px] mx-auto px-6 lg:px-10 relative z-10 flex flex-col gap-4 xl:gap-5">
+        {/* Full lab name + English summary */}
         <div className="flex flex-col gap-2">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
-            LIPAI · UNIFESP · USP · UNESP · UFU · IFTM · IFSP
-          </p>
-          <h1 className="text-2xl sm:text-3xl lg:text-[32px] xl:text-[36px] 2xl:text-[40px] xl:whitespace-nowrap font-semibold leading-tight tracking-tight text-zinc-950 dark:text-zinc-50">
-            Laboratório Interdisciplinar de{' '}
-            <span className="text-primary dark:text-primary-bright font-semibold">
-              Processamento
-            </span>{' '}
-            e{' '}
-            <span className="text-secondary dark:text-secondary-bright font-semibold">
-              Análise de Imagens
+          <h1 className="text-3xl sm:text-4xl lg:text-[36px] xl:text-[40px] 2xl:text-[44px] min-[1400px]:whitespace-nowrap font-semibold leading-tight tracking-tight">
+            <span
+              className="inline-block pb-0.5 bg-clip-text text-transparent bg-[linear-gradient(90deg,#E7021B_0%,#8A0855_25%,#1D1BA8_50%,#00665E_75%,#00891A_100%)] dark:bg-[linear-gradient(90deg,#FF2438_0%,#C83296_25%,#4764FF_50%,#00A88A_75%,#10C94A_100%)]"
+              style={{
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+              }}
+            >
+              Laboratório Interdisciplinar de Processamento e Análise de Imagens
             </span>
           </h1>
 
@@ -31,7 +29,7 @@ export const HeroSection: React.FC = () => {
         </div>
 
         {/* Circular team avatars */}
-        <div className="flex flex-wrap items-center gap-4 pt-1">
+        <div className="flex flex-wrap items-center gap-4">
           <TeamPrismCluster />
         </div>
       </div>

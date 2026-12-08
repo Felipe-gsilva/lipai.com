@@ -2,29 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { teamData, type TeamMember } from '../../data/database';
 
-const getInitials = (fullName: string): string => {
-  const cleanName = fullName.split(',')[0].trim();
-  const parts = cleanName.split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return '';
-  if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
-
-  const prepositions = ['de', 'da', 'do', 'dos', 'e'];
-  const first = parts[0][0];
-  let last = '';
-
-  for (let i = parts.length - 1; i > 0; i--) {
-    if (!prepositions.includes(parts[i].toLowerCase())) {
-      last = parts[i][0];
-      break;
-    }
-  }
-
-  if (!last) {
-    last = parts[parts.length - 1][0];
-  }
-
-  return (first + last).toUpperCase();
-};
+const FALLBACK_AVATARS = [
+  '/icons/ex1.png',
+  '/icons/ex2.png',
+  '/icons/ex3.png',
+  '/icons/ex4.png',
+  '/icons/ex5.png',
+  '/icons/ex6.png',
+];
 
 const getMemberRoute = (member: TeamMember): string => {
   switch (member.category) {
@@ -39,14 +24,19 @@ const getMemberRoute = (member: TeamMember): string => {
 
 interface AvatarCircleProps {
   member: TeamMember;
+  index: number;
   align?: 'left' | 'center' | 'right';
 }
 
 const AvatarCircle: React.FC<AvatarCircleProps> = ({
   member,
+  index,
   align = 'center',
 }) => {
-  const hasImage = Boolean(member.imageUrl && member.imageUrl.trim().length > 0);
+  const src =
+    member.imageUrl && member.imageUrl.trim().length > 0
+      ? member.imageUrl
+      : FALLBACK_AVATARS[index % FALLBACK_AVATARS.length];
 
   const tooltipAlignClass =
     align === 'left'
@@ -78,20 +68,14 @@ const AvatarCircle: React.FC<AvatarCircleProps> = ({
         </span>
       </span>
 
-      {/* Overlapping circular portrait or typographic monogram */}
+      {/* Overlapping circular portrait */}
       <span className="relative block w-9 h-9 xl:w-10 xl:h-10 2xl:w-11 2xl:h-11 rounded-full overflow-hidden ring-2 ring-bg-light dark:ring-bg-dark bg-surface-light dark:bg-card-dark shadow-sm transition-transform duration-150 ease-out group-hover:scale-120 group-hover:-translate-y-0.5 group-hover:ring-primary dark:group-hover:ring-primary-bright group-focus-visible:scale-120">
-        {hasImage ? (
-          <img
-            src={member.imageUrl}
-            alt={member.name}
-            className="w-full h-full object-cover"
-            loading="lazy"
-          />
-        ) : (
-          <span className="w-full h-full flex items-center justify-center font-mono text-[11px] font-semibold tracking-tight text-zinc-700 dark:text-zinc-200 bg-surface-light dark:bg-card-dark">
-            {getInitials(member.name)}
-          </span>
-        )}
+        <img
+          src={src}
+          alt={member.name}
+          className="w-full h-full object-cover"
+          loading="lazy"
+        />
       </span>
     </Link>
   );
@@ -118,6 +102,7 @@ export const TeamPrismCluster: React.FC = () => {
           <AvatarCircle
             key={member.id}
             member={member}
+            index={idx}
             align={idx < 2 ? 'left' : idx >= members.length - 3 ? 'right' : 'center'}
           />
         ))}
@@ -130,6 +115,7 @@ export const TeamPrismCluster: React.FC = () => {
             <AvatarCircle
               key={member.id}
               member={member}
+              index={idx}
               align={idx < 2 ? 'left' : idx >= topRow.length - 2 ? 'right' : 'center'}
             />
           ))}
@@ -139,6 +125,7 @@ export const TeamPrismCluster: React.FC = () => {
             <AvatarCircle
               key={member.id}
               member={member}
+              index={topRowCount + idx}
               align={idx < 2 ? 'left' : idx >= bottomRow.length - 2 ? 'right' : 'center'}
             />
           ))}
@@ -147,8 +134,8 @@ export const TeamPrismCluster: React.FC = () => {
 
       {/* Mobile (< md): clean wrapped circles */}
       <div className="flex md:hidden flex-wrap items-center -space-x-1.5 gap-y-1 py-0.5">
-        {members.map((member) => (
-          <AvatarCircle key={member.id} member={member} align="center" />
+        {members.map((member, idx) => (
+          <AvatarCircle key={member.id} member={member} index={idx} align="center" />
         ))}
       </div>
 
