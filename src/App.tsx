@@ -4,6 +4,7 @@ import { Sidebar } from './components/organisms/Sidebar';
 import { HomePage } from './components/pages/HomePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { PeoplePage } from './components/pages/PeoplePage';
+import { PersonPage } from './components/pages/PersonPage';
 import { PublicationsPage } from './components/pages/PublicationsPage';
 import { ProjectsPage } from './components/pages/ProjectsPage';
 import { TeachingPage } from './components/pages/TeachingPage';
@@ -40,6 +41,7 @@ function App() {
           {/* People */}
           <Route path="/people" element={<Navigate to="/people/professors" replace />} />
           <Route path="/people/:section" element={<PeoplePage />} />
+          <Route path="/people/:section/:slug" element={<PersonPage />} />
 
           {/* Publications */}
           <Route path="/publications" element={<PublicationsPage />} />

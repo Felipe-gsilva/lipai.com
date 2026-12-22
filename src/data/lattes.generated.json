@@ -1,0 +1,1463 @@
+{
+  "0038449177338647": {
+    "name": "Guilherme Freire Roberto",
+    "updatedAt": "2026-12-19",
+    "orcid": "https://orcid.org/0000-0001-5883-2983",
+    "summary": "Atualmente, é Professor Assistente Doutor no Departamento de Ciências de Computação e Estatística (DDCE) da Universidade Estadual Paulista Júlio de Mesquita Filho, Unesp-São José do Rio Preto. Concluiu pesquisa de de Pós-doutorado no Instituto de Ciências Matemáticas e Computação (ICMC), da Universidade de São Paulo (USP). Também foi pesquisador e professor na Faculdade de Engenharia da Universidade do Porto (FEUP), em Portugal. É doutor em Ciência da Computação pela Universidade Federal de Uberlândia (UFU) e mestre em Ciência da Computação pela Universidade Estadual Paulista ''Júlio de Mesquita Filho'' (UNESP) na área de Matemática e Inteligência Computacional. Possui graduação em Bacharelado em Ciência da Computação com ênfase em Sistemas de Automação e Controle Digital pela Universidade Estadual Paulista Júlio de Mesquita Filho (UNESP). Também realizou pesquisa na Università di Bologna (UNIBO) em modalidade de doutorado-sanduíche. Tem experiência na área de Redes de Sensores sem Fio, Aprendizado de Máquina, Processamento de Imagens, Ciência de Dados e Reconhecimento de Padrões.",
+    "citationNames": [
+      "ROBERTO, G. F.",
+      "Guilherme Freire",
+      "FREIRE, G.",
+      "ROBERTO, GUILHERME FREIRE",
+      "ROBERTO, GUILHERME",
+      "ROBERTO, GUILHERME F.",
+      "FREIRE ROBERTO, GUILHERME",
+      "F. ROBERTO, G.",
+      "F. Roberto, Guilherme"
+    ],
+    "education": [
+      {
+        "degree": "Postdoctoral research",
+        "institution": "Universidade de São Paulo",
+        "start": 2024,
+        "end": 2026
+      },
+      {
+        "degree": "Postdoctoral research",
+        "institution": "Faculdade de Engenharia da Universidade do Porto",
+        "start": 2023,
+        "end": 2024
+      },
+      {
+        "degree": "Postdoctoral research",
+        "institution": "Universidade de São Paulo",
+        "start": 2021,
+        "end": 2022
+      },
+      {
+        "degree": "PhD",
+        "course": "Computer Science",
+        "institution": "Universidade Federal de Uberlândia",
+        "start": 2017,
+        "end": 2021,
+        "advisor": "Marcelo Zanchetta do Nascimento",
+        "title": "Associação entre atributos manuais e aprendizado profundo baseada em geometria fractal para classificação de imagens histológicas"
+      },
+      {
+        "degree": "MSc",
+        "course": "Computer Science",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "start": 2015,
+        "end": 2017,
+        "advisor": "Leandro Alves Neves",
+        "title": "Percolação Multidimensional e Multiescala para Quantificação de Imagens Histológicas de Linfomas"
+      },
+      {
+        "degree": "BSc",
+        "course": "Bacharelado em Ciência da Computação",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "start": 2011,
+        "end": 2015,
+        "advisor": "Leandro Alves Neves",
+        "title": "Modelo de Redes de Sensores Sem Fio Móveis Inspirada em Colônia de Abelhas para Redução do Tráfego de Mensagens"
+      }
+    ],
+    "areas": [
+      "Reconhecimento de Padrões",
+      "Redes de Sensores Sem Fio",
+      "Computer Graphics"
+    ],
+    "awards": [
+      {
+        "year": 2023,
+        "title": "Best Paper Award - Detection of Covid-19 in Chest X-Ray Images Using Percolation Features and Hermite Polynomial Classification",
+        "entity": "26th Iberoamerican Congress on Pattern Recognition - CIARP 2023"
+      },
+      {
+        "year": 2019,
+        "title": "Melhores Trabalhos - 1° lugar (Doutorado): Classificação de tumores de mama e colorretais baseada em percolação de imagens normalizadas",
+        "entity": "XIII Workshop de Teses e Dissertações em Ciência da Computação - FACOM TechWeek"
+      },
+      {
+        "year": 2018,
+        "title": "3º lugar concedido ao trabalho \"An Investigation of Jaya Optimization for non-Hodgkin Lymphoma Classification\"",
+        "entity": "XIV Workshop de Visão Computacional - WVC"
+      }
+    ]
+  },
+  "0558727786432116": {
+    "name": "Felipe Gomes da Silva",
+    "updatedAt": "2026-11-11",
+    "summary": "Graduando em Ciência da Computação pela Universidade Estadual Paulista Júlio de Mesquita Filho (UNESP), campus de São José do Rio Preto (conclusão prevista para 2026). Durante o ano de 2026, cursou disciplinas como aluno especial no Programa de Pós-Graduação em Ciência da Computação (PPGCC - UNESP), com vistas ao ingresso como aluno regular em 2027 sob a orientação do Prof. Dr. Leandro Alves Neves, na linha de pesquisa de Visão Computacional. Foi pesquisador de Iniciação Científica (20252026), investigando abordagens híbridas (GAN-NeRF) para aumento de dados em imagens histopatológicas, e possui produção científica publicada e apresentada no SIBGRAPI 2026 voltada ao benchmarking sistemático de arquiteturas de Campos de Radiância Neural (NeRFs) sob condições de vistas esparsas. No âmbito profissional, atua como Software Engineer Jr. na GoCache e possui experiência prévia no desenvolvimento de sistemas distribuídos, aplicações backend escaláveis, otimização de busca vetorial e integração de modelos de aprendizado de máquina. Também atua na organização de eventos científicos e tecnológicos (como a ERAD-SP 2025 e o Ferpa TechDay 2026) e como co-criador da comunidade tecnológica codingferpa. Tem experiência na área de Ciência da Computação, com ênfase em Processamento Gráfico, Visão Computacional e Aprendizado de Máquina, atuando principalmente nos seguintes temas: Neural Radiance Fields (NeRFs), síntese de novas vistas, virtual slicing, imagens histopatológicas e benchmarking de arquiteturas profundas.",
+    "citationNames": [
+      "SILVA, F. G."
+    ],
+    "education": [
+      {
+        "degree": "BSc",
+        "course": "Ciência da Computação",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "start": 2023,
+        "inProgress": true
+      }
+    ],
+    "areas": [
+      "Computer Graphics"
+    ],
+    "awards": []
+  },
+  "1829895129933155": {
+    "name": "Matheus Henrique Ribeiro Cardoso",
+    "updatedAt": "2025-12-10",
+    "citationNames": [
+      "CARDOSO, M. H. R."
+    ],
+    "education": [
+      {
+        "degree": "BSc",
+        "course": "Ciência da Computação",
+        "institution": "Universidade Federal de Uberlândia",
+        "start": 2025,
+        "inProgress": true
+      }
+    ],
+    "areas": [
+      "Computer Science"
+    ],
+    "awards": []
+  },
+  "2139053814879312": {
+    "name": "Leandro Alves Neves",
+    "updatedAt": "2026-11-11",
+    "orcid": "https://orcid.org/0000-0001-8580-7054",
+    "summary": "Atualmente, é Professor Associado no Departamento de Ciências de Computação e Estatística (DDCE) da Universidade Estadual Paulista Júlio de Mesquita Filho, Unesp-São José do Rio Preto. Possui graduação em Tecnologia em Processamento de Dados pelo Centro Universitário de Rio Preto (1998), Mestrado em Engenharia Elétrica pela Universidade de São Paulo (2001), Doutorado pela Universidade de São Paulo (2005) e Pós-doutorado pela Faculdade de Medicina de São José do Rio Preto, no Departamento de Cardiologia e Cirurgia Cardiovascular, com o trabalho intitulado ''Técnicas Computacionais Não-Lineares para Análise da Rejeição Cardíaca em Imagens de Biópsias Miocárdicas de Transplantados Cardíacos''. Livre-docência em Computação Aplicada pela Universidade Estadual Paulista Júlio de Mesquita Filho (UNESP). Credenciado como Docente e Orientador no Programa de Pós-Graduação em Ciência da Computação (PPGCC) da Unesp (Campus de São José do Rio Preto), atuando na linha de pesquisa de Inteligência Computacional. Membro de Comitês Científicos de Conferências Nacionais e Internacionais, bem como de Corpo Editorial de Periódicos Internacionais. Atuou como Pesquisador Associado junto à Rede/Aliança de Pesquisa Internacional (CAPES-PRINT, de 05/2022 a 10/2024. Adicionalmente, é Revisor de Periódicos Internacionais de diferentes Editoras (Elsevier, IEEE, Springer, Frontiers, MDPI, Science Publications). Com experiência na área de Ciência da Computação, ênfase em Sistemas de Computação, atua principalmente em Processamento Digital de Imagens, Aprendizado de Máquina e Inteligência Computacional, com aplicações em Imagens Médicas e Sistemas Biológicos.",
+    "citationNames": [
+      "NEVES, Leandro Alves",
+      "Neves, L A",
+      "Neves, L. A.",
+      "Leandro A. Neves",
+      "Leandro Alves Neves",
+      "NEVES, LEANDRO ALVES",
+      "ALVES NEVES, LEANDRO",
+      "NEVES, L.A.",
+      "NEVES, LEANDRO A.",
+      "NEVES, L",
+      "Neves, Laendro Alves",
+      "NEVES, LEANDRO"
+    ],
+    "scholarship": "Produtividade em Pesquisa",
+    "education": [
+      {
+        "degree": "Habilitation (Livre-docência)",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "end": 2025,
+        "title": "Computação em Imagens Médicas: Metodologias e Algoritmos para Sistemas de Apoio ao Diagnóstico"
+      },
+      {
+        "degree": "Postdoctoral research",
+        "institution": "FAMERP, Depto. de Cardiologia e Cirurgia Cardiovascular, NUTECC",
+        "start": 2010,
+        "end": 2011
+      },
+      {
+        "degree": "PhD",
+        "course": "Electric Engineering",
+        "institution": "Universidade de São Paulo",
+        "start": 2002,
+        "end": 2005,
+        "advisor": "Annie France Frere Slaets",
+        "title": "Modelagem Computacional das Estruturas Torácicas, Pulmonares e Simulação de suas Imagens Radiográficas"
+      },
+      {
+        "degree": "MSc",
+        "course": "Electric Engineering",
+        "institution": "Universidade de São Paulo",
+        "start": 2000,
+        "end": 2001,
+        "advisor": "Annie France Frere Slaets",
+        "title": "Simulação computacional de uma estrutura anatômica - o pulmão - para processamento e controle de qualidade"
+      },
+      {
+        "degree": "BSc",
+        "course": "Tecnologia em Processamento de Dados",
+        "institution": "Centro Universitário de Rio Preto",
+        "start": 1996,
+        "end": 1998,
+        "advisor": "Luiz Afonso Peccini",
+        "title": "Sistema para Controle de Estoque, Contas a Pagar e Receber"
+      }
+    ],
+    "areas": [
+      "Computer Graphics",
+      "Processamento de Imagens e Sinais",
+      "Reconhecimento de Padrões"
+    ],
+    "awards": [
+      {
+        "year": 2026,
+        "title": "Best Paper Award - Cross-Magnification Distillation from Pathology Foundation Models - WIP at SIBGRAPI 2026",
+        "entity": "SIBGRAPI"
+      },
+      {
+        "year": 2025,
+        "title": "Honorable Mention Lightweight Hybrid Ensemble for Ameloblastoma and Ameloblastic Carcinoma Classification",
+        "entity": "Awarded at hte CV/PR/IP/ of the SIBGRAPI 2025 in recognition of the outstanding contribution"
+      },
+      {
+        "year": 2023,
+        "title": "Best Paper Award - Detection of Covid-19 in Chest X-Ray Images Using Percolation Features and Hermite Polynomial Classification, 26th Iberoamerican Congress on Pattern Recognition - CIARP 2023.",
+        "entity": "International Association for Pattern Recognition (IAPR)"
+      },
+      {
+        "year": 2022,
+        "title": "Trabalho selecionado: Grande Área Ciências Exatas, da Terra e Engenharias, 2a Fase do XXXIV Congresso de Iniciação Científica (UNESP)",
+        "entity": "PROPe Pró-Reitoria de Pesquisa"
+      },
+      {
+        "year": 2021,
+        "title": "Trabalho selecionado: Grande Área Ciências Exatas, da Terra e Engenharias, 2a Fase do XXXIII Congresso de Iniciação Científica da Unesp",
+        "entity": "Pró-Reitoria de Pesquisa (UNESP"
+      },
+      {
+        "year": 2020,
+        "title": "Paraninfo da turma do Bacharelado em Ciência da Computação, IBILCE/UNESP, ingressantes 2016",
+        "entity": "Ibilce/UNESP"
+      },
+      {
+        "year": 2020,
+        "title": "Paraninfo da turmas dos Cursos de Tecnologias em Agronegócio, Gestão Empresarial e Análise e Desenvolvimento de Sistemas da FATEC-Rio Preto",
+        "entity": "Faculdade de Tecnologia de São José do Rio Preto - Fatec Rio Preto"
+      },
+      {
+        "year": 2019,
+        "title": "Paraninfo da turma do Bacharelado em Ciência da Computação, IBILCE/UNESP, ingressantes 2015",
+        "entity": "Ibilce/UNESP"
+      },
+      {
+        "year": 2019,
+        "title": "Melhor trabalho de Doutorado Apresentado no XIII Workshop de Teses e Dissertações em Ciência da Computação, Faculdade de Computação, Universidade Federal de Uberlândia",
+        "entity": "FACOM, Universidade Federal de Uberlândia"
+      },
+      {
+        "year": 2019,
+        "title": "Menção Honrosa na Grande Área Ciências Exatas, da Terra e Engenharias no XXI Congresso de Inicial Científica (CIC) da UNESP",
+        "entity": "Pró-Reitoria de Pesquisa (PROPe) - UNESP"
+      },
+      {
+        "year": 2018,
+        "title": "3º lugar concedido ao trabalho \"An Investigation of Jaya Optimization for non-Hodgkin Lymphoma Classification\", XIV Workshop de Visão Computacional - WVC.",
+        "entity": "XIV Workshop de Visão Computacional"
+      },
+      {
+        "year": 2017,
+        "title": "Melhor Artigo do 17º Workshop de Imagens Médicas, 37ª edição do Congresso da Sociedade Brasileira de Computação",
+        "entity": "Sociedade Brasileira de Computação"
+      },
+      {
+        "year": 2017,
+        "title": "Paraninfo da turma do Bacharelado em Ciência da Computação, IBILCE/UNESP, ingressantes 2014",
+        "entity": "Ibilce/UNESP"
+      },
+      {
+        "year": 2015,
+        "title": "Menção Honrosa \"Sensor deployment 3D para redes de sensores sem fio (RSSF)\"",
+        "entity": "Programa de Pós-Graduação em Ciência da Computação da UNESP (V WPPGCC-UNESP)"
+      },
+      {
+        "year": 2015,
+        "title": "Professor homenageado da turma do Bacharelado em Ciência da Computação, IBILCE/UNESP, ingressantes 2012",
+        "entity": "Ibilce/UNESP"
+      },
+      {
+        "year": 2012,
+        "title": "Melhor Projeto na Área Engenharias do Fórum de Discussão do Programa Primeiros Projetos",
+        "entity": "Pró-Reitoria de Pesquisa da UNESP"
+      },
+      {
+        "year": 2012,
+        "title": "Trabalhos selecionados: Grande Área Ciências Exatas, da Terra e Engenharias, 2a Fase do XXIV Congresso de Iniciação Científica (UNESP)",
+        "entity": "Pró-Reitoria de Pesquisa (UNESP)"
+      },
+      {
+        "year": 2006,
+        "title": "Melhor Trabalho de Conclusao de Curso",
+        "entity": "Faculdade de Tecnologia de São José do Rio Preto"
+      },
+      {
+        "year": 2005,
+        "title": "Certificado de Mérito",
+        "entity": "Unirp - Centro Universitário de Rio Preto"
+      },
+      {
+        "year": 2002,
+        "title": "Melhor trabalho na categoria Modelagem e Simulação",
+        "entity": "SBEB - Sociedade Brasileira de Engenharia Biomédica"
+      },
+      {
+        "year": 2002,
+        "title": "Certificado de Mérito por conquista de melhor trabalho",
+        "entity": "Escola de Engenharia de São Carlos da Universidade de São Paulo"
+      }
+    ]
+  },
+  "2220712879678742": {
+    "name": "Daniel Borges Gonçalves",
+    "updatedAt": "2025-05-07",
+    "citationNames": [
+      "GONÇALVES, D. B."
+    ],
+    "education": [
+      {
+        "degree": "BSc",
+        "course": "Ciência da Computação",
+        "institution": "Universidade Federal de Uberlândia",
+        "start": 2023,
+        "inProgress": true
+      }
+    ],
+    "areas": [
+      "Computer Science"
+    ],
+    "awards": []
+  },
+  "2508259629077295": {
+    "name": "Zilliana Sousa Santos de Jesus",
+    "updatedAt": "2026-09-29",
+    "orcid": "https://orcid.org/0009-0002-1932-5297",
+    "summary": "Mestranda em Computação Aplicada pela Universidade de São Paulo (USP). Graduada em Gestão Empresarial pela FATEC Piracicaba. Analista de e-commerce e desenvolvedora front-end.",
+    "citationNames": [
+      "JESUS, Z. S. S."
+    ],
+    "education": [
+      {
+        "degree": "MSc",
+        "course": "Computação Aplicada",
+        "institution": "Universidade de São Paulo",
+        "start": 2026,
+        "inProgress": true,
+        "advisor": "Thaína Aparecida Azevedo Tosta"
+      },
+      {
+        "degree": "BSc",
+        "course": "Tecnologia em Gestão Empresarial",
+        "institution": "FATEC - FACULDADE DE TEOLOGIA E CIÊNCIAS",
+        "start": 2022,
+        "end": 2025,
+        "advisor": "Ivan Menerval da Silva",
+        "title": "A efetividade da gamificação no processo motivacional das pessoas no meio corporativo: Estudo de caso Viação Piracicabana"
+      }
+    ],
+    "areas": [
+      "Human Anatomy"
+    ],
+    "awards": []
+  },
+  "3326209293690103": {
+    "name": "Domingos Lucas Latorre de Oliveira",
+    "updatedAt": "2026-01-19",
+    "summary": "Possui graduação em Informática com ênfase em gestão de negócios pela Faculdade de Tecnologia de Praia Grande. (2006) e mestrado em Engenharia da Informação pela Universidade Federal do ABC (2013). Atualmente é professor do Instituto Federal de Ciências e Tecnologia de São Paulo (IFSP).",
+    "citationNames": [
+      "OLIVEIRA, D. L. L.",
+      "OLIVEIRA, D.L.L.",
+      "OLIVEIRA, D L L",
+      "OLIVEIRA, D L",
+      "DE OLIVEIRA, DOMINGOS L. L.",
+      "OLIVEIRA, DOMINGOS L. L. DE",
+      "OLIVEIRA, DOMINGOS LUCAS LATORRE DE",
+      "DE OLIVEIRA, DOMINGOS LUCAS LATORRE"
+    ],
+    "education": [
+      {
+        "degree": "PhD",
+        "course": "Ciência da Computação",
+        "institution": "Universidade Federal de Uberlândia",
+        "start": 2023,
+        "inProgress": true,
+        "advisor": "Marcelo Zanchetta do Nascimento"
+      },
+      {
+        "degree": "MSc",
+        "course": "Information Science",
+        "institution": "Universidade Federal do ABC",
+        "start": 2011,
+        "end": 2013,
+        "advisor": "Marcelo Zanchetta do Nascimento",
+        "title": "Método Computacional para Segmentação Não Supervisionada de Componentes Histológicos da Próstata"
+      },
+      {
+        "degree": "BSc",
+        "course": "Informática com ênfase em gestão de negócios",
+        "institution": "Faculdade de Tecnologia de Praia Grande.",
+        "start": 2004,
+        "end": 2006,
+        "advisor": "Simone Maria Viana",
+        "title": "Desenvolvendo um Aplicativo Utilizando Plataforma Web e Arquitetura J2EE."
+      }
+    ],
+    "areas": [],
+    "awards": []
+  },
+  "3618944237090356": {
+    "name": "Wagner Lopes Cardozo",
+    "updatedAt": "2026-12-08",
+    "orcid": "https://orcid.org/0009-0008-7019-2016",
+    "summary": "Mestrando em Ciência da Computação subárea Sistemas Inteligentes pela UniFeSP Campus São José dos Campos, Graduado em Ciência de Dados pela FaTec Ourinhos CPS, onde desenvolvi e implementei o Projeto Acadêmico Científico ''Águeda - Uma Inteligência Artificial IA Para Detecção Precoce do Câncer de Mama'', fomentado por meio de uma Bolsa CNPq - PIBIT para o desenvolvimento e implementação do Projeto Acadêmico Científico Águeda. Possuo especialização em Física Médica pela Universidade do Estado do Rio de Janeiro (UERJ). Atuei no Laboratório de Ciências Radiológicas (LCR - UERJ), no Instituto de Radioproteção e Dosimetria da Comissão Nacional de Energia Nuclear (IRD - CNEN), no Programa de Controle da Qualidade em Mamografia na Superintendência de Vigilância Sanitária do Estado do Rio de Janeiro (PCQM - SuViSa - SES RJ). Atualmente Graduado em Tecnologia em Ciência de Dados, na Faculdade de Tecnologia de Ourinhos SP do Centro Paula Souza (FaTec - CPS). Atualmente, desenvolvendo e implementando o Projeto de Trabalho e Pesquisa ''Classificação Multiclasse de Imagens Histológicas HE de Lesões Colorretais Por Aprendizagem Profunda em Comitê''. Tenho experiência na área de Física, com ênfase em Física Médica e experiência na área de Ciência de Dados com ênfase em Inteligência Artificial IA, Visão computacional, Processamento de Imagem, Reconhecimento de Padrões, Aprendizado Guiado por Explicação EGL, Matemática e Estatística, atuando principalmente nos seguintes temas: imagem de diagnóstico médico, ciência da computação, inteligência artificial, linguagem de programação Python, teoria do aprendizado estatístico, inteligência computacional, redes neurais artificiais convolucionais CNN, aprendizado de máquina (machine learning) e aprendizado profundo (deep learning), bem como também, controle da qualidade em mamografia, física das radiações iônizantes, metrologia, dosimetria e radioproteção da radiação ionizante em mamografia.",
+    "citationNames": [
+      "CARDOZO, Wagner Lopes",
+      "Cardozo, Wagner Lopes"
+    ],
+    "education": [
+      {
+        "degree": "Habilitation (Livre-docência)",
+        "institution": "Universidade Federal de São Paulo",
+        "end": 2026,
+        "title": "Docência em Inteligência Artificial no Bacharel em Ciência e Tecnologia"
+      },
+      {
+        "degree": "MSc",
+        "course": "Ciência da Computação",
+        "institution": "Universidade Federal de São Paulo",
+        "start": 2025,
+        "inProgress": true,
+        "advisor": "Thaína Aparecida Azevedo Tosta",
+        "title": "Classificação Multiclasse de Imagens Histológicas H&E de Lesões Colorretais Por Aprendizagem Profunda em Comitê"
+      },
+      {
+        "degree": "BSc",
+        "course": "Ciência de Dados",
+        "institution": "Faculdade de Tecnologia de Ourinhos Centro Paula Souza",
+        "start": 2021,
+        "end": 2024,
+        "advisor": "Robson Parmezan Bonidia e Rosemeiry de Castro Prado",
+        "title": "Águeda - Uma Inteligência Artificial IA Para Detecção Precoce do Câncer de Mama"
+      },
+      {
+        "degree": "BSc",
+        "course": "Especialização em Física Médica",
+        "institution": "Universidade do Estado do Rio de Janeiro",
+        "start": 1997,
+        "end": 2004,
+        "advisor": "Carlos Eduardo Veloso de Almeida",
+        "title": "Controle Sensitométrico Como Meio Indicativo da Qualidade da Imagem de Mamografia / Controle dos Parâmetros Físicos Metrológicos como HVL, Reprodutibilidade, Lineariedade e Rendimento em uma Fonte Primária de Raios X para Radiodiagnóstico Médico Geral"
+      }
+    ],
+    "areas": [
+      "Ciência da Computação",
+      "Ciência de Dados",
+      "Visão Computacional",
+      "Aprendizado de Máquina (Machine Learning) e Aprendizado Profundo (Deep Learning)",
+      "Redes Neurais Artificiais Convolucionais CNN",
+      "Educação"
+    ],
+    "awards": [
+      {
+        "year": 2024,
+        "title": "Menção Honrosa Por Ter se Destacado no Desempenho das Atividades Discentes",
+        "entity": "Faculdade de Tecnologia de Ourinhos - Centro Paula Souza (FaTec-CPS-SP)"
+      },
+      {
+        "year": 2023,
+        "title": "3º Lugar na 1ª Feira de Ideias de Soluções Inovadoras e Tecnológicas de Cambará PR (Águeda)",
+        "entity": "Sistema Regional de Inovação - Norte Pioneiro - PR (SRI - NP - PIINC Cambará)"
+      },
+      {
+        "year": 2023,
+        "title": "1º Lugar na Genius Trila 2023 Norte Pioneiro (Águeda)",
+        "entity": "SRI SEBRAE/PR"
+      },
+      {
+        "year": 2023,
+        "title": "10 primeiros na Genius Con 2023 NP (Águeda)",
+        "entity": "SRI SEBRAE/PR"
+      },
+      {
+        "year": 2023,
+        "title": "1º Lugar Classificado como o melhor Trabalho de Iniciação Científica do Brasil (Águeda), área Ciências Exatas e da Terra, subárea Computação e Infor., no 23º Congresso de I.C. Promovido pelo SeMESP",
+        "entity": "CoNIC - SeMESP"
+      },
+      {
+        "year": 2023,
+        "title": "Bolsista CNPq - PIBIT",
+        "entity": "CNPq"
+      },
+      {
+        "year": 2001,
+        "title": "Iniciação a Ciência",
+        "entity": "Universidade do Eatado do Rio de Janeiro"
+      }
+    ]
+  },
+  "3699840550870215": {
+    "name": "Anna Clara Medina Roissmann",
+    "updatedAt": "2024-03-06",
+    "citationNames": [
+      "ROISSMANN, A. C. M."
+    ],
+    "education": [
+      {
+        "degree": "BSc",
+        "course": "Interdisciplinar em Ciência e Tecnologia",
+        "institution": "Universidade Federal de São Paulo",
+        "start": 2022,
+        "inProgress": true
+      }
+    ],
+    "areas": [],
+    "awards": []
+  },
+  "4250913877020693": {
+    "name": "Gustavo dos Santos Ferreira",
+    "updatedAt": "2025-12-11",
+    "summary": "Experiência na área de Engenharia da Computação.Graduado em Bacharel em Ciência e Tecnologia pela UNIFESP em 2022.Graduado em Engenharia da Computação pela UNIFESP em 2025.",
+    "citationNames": [
+      "FERREIRA, G. S."
+    ],
+    "education": [
+      {
+        "degree": "BSc",
+        "course": "Engenharia da Computação",
+        "institution": "Universidade Federal de São Paulo",
+        "start": 2023,
+        "end": 2025,
+        "advisor": "André Marcorin de Oliveira",
+        "title": "Controle de Veículo Robótico de Baixo Custo Através de RSSI"
+      },
+      {
+        "degree": "BSc",
+        "course": "Ciência e Tecnologia",
+        "institution": "Universidade Federal de São Paulo",
+        "start": 2019,
+        "end": 2022
+      }
+    ],
+    "areas": [
+      "Computer Science"
+    ],
+    "awards": []
+  },
+  "4356087560272126": {
+    "name": "Thaína Aparecida Azevedo Tosta",
+    "updatedAt": "2026-12-15",
+    "orcid": "https://orcid.org/0000-0002-9291-8892",
+    "summary": "Professora Doutora na Faculdade de Filosofia, Ciências e Letras de Ribeirão Preto (FFCLRP) da Universidade de São Paulo (USP), com graduação e mestrado em Ciência da Computação pela Universidade Federal de Uberlândia (UFU), e doutorado em Engenharia da Informação pela Universidade Federal do ABC (UFABC) pelo Centro de Matemática, Computação e Cognição. Com experiência nas áreas de Ciência da Computação e Engenharia da Informação, com ênfase em Processamento Digital de Imagens/ Processamento Multimídia, atua no desenvolvimento de sistemas de apoio a diagnósticos (do inglês, Computer-Aided Diagnosis - CAD). Tem pesquisas desenvolvidas e em desenvolvimento para normalização, segmentação, extração e seleção de características, e classificação com aplicações em saúde, incluindo o processamento de imagens histológicas coradas com hematoxilina-eosina (HE), hematológicas, de ressonância magnética e de insetos. Seus interesses de pesquisa englobam ainda técnicas de inteligência artificial, aprendizado de máquina e reconhecimento de padrões. É integrante do Laboratório Interdisciplinar de Processamento e Análise de Imagens (LIPAI - https://lipai.unifesp.br/), Interdisciplinary Research group in Digital Dentistry (InReDD), colaboradora do Projeto de Extensão CodeLab (https://www.codelab-unifesp.org/) e coordenadora do Projeto de Extensão Iris USP, em Ribeirão Preto, para apoio a mulheres em STEM.",
+    "citationNames": [
+      "TOSTA, T. A. A.",
+      "AZEVEDO TOSTA, THAÍNA A.",
+      "AZEVEDO TOSTA, THA?NA A.",
+      "TOSTA, THAÍNA A.A.",
+      "Tosta, Thaína A. A.",
+      "TOSTA, THAINA APARECIDA AZEVEDO",
+      "AZEVEDO TOSTA, THAÍNA APARECIDA",
+      "TOSTA, THAÍNA A. AZEVEDO",
+      "Tosta, Thaína A.",
+      "TOSTA, THAINA A. A.",
+      "TOSTA, THAÍNA APARECIDA AZEVEDO",
+      "Tosta, Thaína"
+    ],
+    "education": [
+      {
+        "degree": "PhD",
+        "course": "Engenharia da Informação",
+        "institution": "Universidade Federal do ABC",
+        "start": 2016,
+        "end": 2020,
+        "advisor": "Marcelo Zanchetta do Nascimento",
+        "title": "Algoritmos computacionais para normalização de corantes de hematoxilina e eosina em imagens histológicas digitais"
+      },
+      {
+        "degree": "MSc",
+        "course": "Computer Science",
+        "institution": "Universidade Federal de Uberlândia",
+        "start": 2014,
+        "end": 2016,
+        "advisor": "Marcelo Zanchetta do Nascimento",
+        "title": "Método Computacional para Segmentação não Supervisionada de Imagens Histológicas de Linfoma"
+      },
+      {
+        "degree": "BSc",
+        "course": "Ciência da Computação",
+        "institution": "Universidade Federal de Uberlândia",
+        "start": 2010,
+        "end": 2014
+      }
+    ],
+    "areas": [
+      "Processamento Digital de Imagens",
+      "Reconhecimento de padrões",
+      "Inteligência Artificial, Reconhecimento de Padrões, Imagens Médicas"
+    ],
+    "awards": [
+      {
+        "year": 2025,
+        "title": "Professora paraninfa e homenageada da turma de 2024 do curso de Engenharia de Computação",
+        "entity": "Universidade Federal de São Paulo"
+      },
+      {
+        "year": 2023,
+        "title": "Best Paper Award - Detection of Covid-19 in chest X-ray images using percolation features and Hermite polynomial classification",
+        "entity": "26th Iberoamerican Congress on Pattern Recognition"
+      },
+      {
+        "year": 2019,
+        "title": "Melhor trabalho apresentado no XIII Workshop de Teses e Dissertações em Ciência da Computação - Classificação de tumores de mama e colorretais baseda em percolação de imagens normalizadas",
+        "entity": "Faculdade de Computação, Universidade Federal de Uberlândia"
+      },
+      {
+        "year": 2018,
+        "title": "3º melhor pôster apresentado no XIV Workshop de Visão Computacional - An Investigation of Jaya Optimization for non-Hodgkin Lymphoma Classification",
+        "entity": "Sociedade Brasileira de Computação"
+      },
+      {
+        "year": 2017,
+        "title": "Melhor Artigo do 17º Workshop de Imagens Médicas - Avaliação de Atributos de Textura de Núcleos Neoplásicos para a Classificação de Imagens Histológicas de Linfoma",
+        "entity": "37ª edição do Congresso da Sociedade Brasileira de Computação"
+      },
+      {
+        "year": 2017,
+        "title": "Top-30 referees for international journal",
+        "entity": "Information Processing in Agriculture"
+      }
+    ]
+  },
+  "4600883544057646": {
+    "name": "Vitória Fernandes Costa Silva",
+    "updatedAt": "2026-02-09",
+    "citationNames": [
+      "SILVA, V. F. C."
+    ],
+    "education": [
+      {
+        "degree": "BSc",
+        "course": "Ciência da Computação",
+        "institution": "Universidade Federal de Uberlândia",
+        "start": 2023,
+        "inProgress": true
+      }
+    ],
+    "areas": [
+      "Computer Science"
+    ],
+    "awards": []
+  },
+  "4932630202732874": {
+    "name": "Gabriel Martins Brum",
+    "updatedAt": "2026-11-11",
+    "summary": "Graduando em Ciência da Computação pela Universidade Estadual Paulista (UNESP), campus de São José do Rio Preto. Durante o ano de 2026, participou como aluno especial no Programa de Pós-Graduação em Ciência da Computação (PPGCC - UNESP), com intenção de ingresso como aluno regular no ano de 2027, sob a orientação do Prof. Dr. Leandro Alves Neves na linha de pesquisa de Visão Computacional. Como desdobramento de uma das disciplinas cursadas na pós-graduação, publicou um artigo na trilha Work In Progress da conferência SIBGRAPI (2026). Possui experiência como pesquisador, tendo sido bolsista de Iniciação Científica (CNPq) de outubro de 2025 a setembro de 2026, investigando o uso de redes complexas como forma de aumento de dados para imagens histopatológicas. Possui experiência técnica como Desenvolvedor Full Stack junto ao Grupo de Banco de Dados da UNESP, com foco em Java, Spring Boot e bancos de dados relacionais. Apresenta forte engajamento em gestão acadêmica e extensão universitária, exercendo o cargo de Diretor Financeiro do Centro Acadêmico de Ciência da Computação (CACIC) nas gestões de 2024 e 2025. Atuou também na organização de eventos relevantes, como o XVI Evento Regional de Alto Desempenho de São Paulo (ERAD-SP) e a Semana da Computação (SEMAC) de 2025, onde foi Diretor de Patrocínio. Tem interesse nas áreas de Inteligência Artificial, Aprendizado de Máquina e Ciência de Dados, com foco especial em análise de imagens histopatológicas.",
+    "citationNames": [
+      "BRUM, G. M."
+    ],
+    "education": [
+      {
+        "degree": "BSc",
+        "course": "Ciência da Computação",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "start": 2023,
+        "inProgress": true,
+        "advisor": "Leandro Alves Neves",
+        "title": "Classificação de Imagens Médicas via Fusão de Deep Learning e Redes Complexas utilizando Redes Neurais Recorrentes"
+      }
+    ],
+    "areas": [
+      "Computer Science",
+      "Visão Computacional",
+      "Aprendizado de Máquina"
+    ],
+    "awards": []
+  },
+  "5800175874658088": {
+    "name": "Marcelo Zanchetta do Nascimento",
+    "updatedAt": "2026-11-12",
+    "orcid": "https://orcid.org/0000-0003-3537-0178",
+    "citationNames": [
+      "NASCIMENTO, M. Z.",
+      "Nascimento, Marcelo Zanchetta do",
+      "Zanchetta do Nascimento, Marcelo",
+      "DO NASCIMENTO, MARCELO ZANCHETTA",
+      "NASCIMENTO, M Z",
+      "NASCIMENTO, M Z DO",
+      "NASCIMENTO, M.Z.",
+      "DO NASCIMENTO, MARCELO Z.",
+      "Marcelo Zanchetta do Nascimento",
+      "NASCIMENTO, MARCELO Z.",
+      "Z. NASCIMENTO, M.",
+      "NASCIMENTO, MARCELO Z. DO",
+      "DO NASCIMENTO, M. Z.",
+      "DO NASCIMENTO, MARCELO",
+      "Z. DO NASCIMENTO, MARCELO",
+      "ZANCHETTA, MARCELO",
+      "NASCIMENTO, MARCELO"
+    ],
+    "scholarship": "Produtividade em Pesquisa",
+    "education": [
+      {
+        "degree": "PhD",
+        "course": "Engenharia Eletrica (S.Carlos)",
+        "institution": "Universidade de São Paulo",
+        "start": 2002,
+        "end": 2005,
+        "advisor": "Annie France Frère Slaets",
+        "title": "Método Computacional Automático para Correção do Efeito Heel nas Imagens Radiográficas"
+      },
+      {
+        "degree": "MSc",
+        "course": "Electric Engineering",
+        "institution": "Universidade de São Paulo",
+        "start": 2000,
+        "end": 2002,
+        "advisor": "Profª Drº Annie France Frère Slaets",
+        "title": "Desenvolvimento de Algoritmos para Correção do Efeito 'Heel'nas Imagens Mamográficas"
+      },
+      {
+        "degree": "BSc",
+        "course": "Tecnologia em Processamentos de Dados",
+        "institution": "Centro Universitário de Rio Preto",
+        "start": 1996,
+        "end": 1998,
+        "advisor": "Luiz Afonso Peccini",
+        "title": "Sistemas de Controle de Estoque, Contas a Pagar e Receber de Serralheria"
+      },
+      {
+        "degree": "Technical degree",
+        "institution": "Centro Estadual de Educação Tecnológica Paula Souza",
+        "start": 1991,
+        "end": 1994
+      }
+    ],
+    "areas": [
+      "Imagens Médicas",
+      "Computer Vision",
+      "Processamento de Imagens Digitais",
+      "Reconhecimento de Padrões"
+    ],
+    "awards": [
+      {
+        "year": 2026,
+        "title": "Menção Honrosa do Artigo Destilação de Conhecimento Evidencial Adaptativa Empregada na Classificação de Imagens da Cavidade Oral",
+        "entity": "XXVI Simpósio Brasileiro de Computação Aplicada à Saúde (SBCAS 2026)."
+      },
+      {
+        "year": 2026,
+        "title": "Melhor Artigo Classificação de Displasias Epitelias Orais Utilizando MobileNetV3-Small: Uma Abordagem com Learning Rate Decay e Cross-Valadation",
+        "entity": "Primeira Escola Regional de Informática do Triângulo Mineiro"
+      },
+      {
+        "year": 2026,
+        "title": "Melhor Trabalho intitulado com Cross-Magnification Distillation from Pathology Foundation Models",
+        "entity": "Workshop of Works in Progress at SIBGRAPI 2026  Conference on Graphics, Patterns and Images"
+      },
+      {
+        "year": 2026,
+        "title": "3º Melhor Artigo Completo na trilha Educação intutulado Designing a Decision-Making Game for Childrens Financial Literacy: Game Mechanics, OECD Alignment, and Empirical Evidence from Brazilian School",
+        "entity": "SBGames 2026  Simpósio Brasileiro de Jogos e Entretenimento Digital"
+      },
+      {
+        "year": 2026,
+        "title": "2º Melhor Artigo Curto na trilha Educação intutulado EEG-Based Brain-Computer Interface for Educational Games: Cognitive State Monitoring in AI-Driven Financial Literacy Learning",
+        "entity": "SBGames 2026  Simpósio Brasileiro de Jogos e Entretenimento Digital"
+      },
+      {
+        "year": 2025,
+        "title": "Honoroble MentIon - Paper: Lightweight Hybrid Ensemble for Ameloblastoma and Ameloblastic Carcinoma Classification",
+        "entity": "Conference on Graphics, Patterns and Images"
+      },
+      {
+        "year": 2023,
+        "title": "Finalista do Doctoral Consortium do VISIGRAPP 2023 - Proposal of an Adaptive Learning System Applied in Games for Children with Down Syndrome",
+        "entity": "VISIGRAPP"
+      },
+      {
+        "year": 2023,
+        "title": "Best Paper Award - Detection of Covid-19 in chest X-ray images using percolation features and Hermite polynomial classification",
+        "entity": "26th Iberoamerican Congress on Pattern Recognition"
+      },
+      {
+        "year": 2019,
+        "title": "Melhor Trabalho - 1º Lugar (Doutorado) intitulado com Classificação de tumores de mama e colorretais baseda em percolação de imagens normalizadas",
+        "entity": "XIII Workshop de Teses e Dissertações em Ciência da Computação - UFU"
+      },
+      {
+        "year": 2018,
+        "title": "Terceiro melhor artigo intitulado com \"An Investigation of Jaya Optimization for non-Hodgkin Lymphoma Classification\" no",
+        "entity": "XIV Workshop de Visão Computacional"
+      },
+      {
+        "year": 2018,
+        "title": "Melhor Pôster - 3ª Lugar (Iniciação Ciêntifica) - Uso de Dispositivos Móveis para Ensino de Biologia Celular e Histologia no Âmbito da UFU, XII Workshop de Teses e Dissertações em Ciência da Co",
+        "entity": "XIII Workshop de Teses e Dissertações em Ciência da Computação - UFU"
+      },
+      {
+        "year": 2017,
+        "title": "Melhor Artigo intitulado com \"Avaliação de Atributos de Textura de Núcleos Neoplásicos para a Classificação de Imagens Histológicas de Linfoma\" do 17º Workshop de Imagens Médicas",
+        "entity": "37ª edição do Congresso da Sociedade Brasileira de Computação"
+      },
+      {
+        "year": 2016,
+        "title": "Prêmio UFABC de Inovação,",
+        "entity": "UFABC."
+      },
+      {
+        "year": 2011,
+        "title": "Segundo melhor trabalho de Iniciação Científica do eixo de Comunicação e Informação no IV Simpósio de Iniciação Científica da UFABC, Universidade Federal do ABC",
+        "entity": "UFABC"
+      },
+      {
+        "year": 2006,
+        "title": "CCNA - Cisco Certified Network Associate",
+        "entity": "Cisco Systems"
+      },
+      {
+        "year": 2005,
+        "title": "Certificado de Merito",
+        "entity": "Centro Universitãrio de Rio Preto - UNIRP"
+      }
+    ]
+  },
+  "5831002627296597": {
+    "name": "Sérgio Augusto Pelicano Junior",
+    "updatedAt": "2026-04-27",
+    "orcid": "https://orcid.org/0009-0009-3290-1640",
+    "summary": "Mestre em Gestão e Tecnologia em Sistemas Produtivos pelo Centro Paula Souza, com ênfase em Ciência da Computação e especialização em Sistemas de Informação. Atualmente é doutorando no Programa de Pós-Graduação da UNESP de São José do Rio Preto, com pesquisa voltada à aplicação de Inteligência Artificial em imagens médicas.Seu projeto de doutorado concentra-se no uso de Vision Transformers combinados a técnicas de geometria fractal para análise de imagens médicas, visando aprimorar métodos de detecção e diagnóstico de doenças por meio de abordagens avançadas de aprendizado profundo e processamento de imagens.Possui experiência como docente nas áreas de desenvolvimento e análise de sistemas, banco de dados e programação web, além de atuação em projetos aplicados envolvendo desenvolvimento de soluções tecnológicas e aplicações para gestão da informação.",
+    "citationNames": [
+      "PELICANO S.A.",
+      "PELICANO JÚNIOR, S. A.",
+      "PELICANO JUNIOR, SÉRGIO",
+      "PELICANO JÚNIOR, SÉRGIO"
+    ],
+    "education": [
+      {
+        "degree": "Professional MSc",
+        "course": "Gestão de Sistema Produtivos",
+        "institution": "Centro Estadual de Educação Tecnológica Paula Souza",
+        "start": 2014,
+        "end": 2016,
+        "advisor": "Prof. Dr José Manoel Souza das Neves",
+        "title": "BENEFÍCIOS DA TECNOLOGIA MÓVEL NA GESTÃO DE SERVIÇOS DE MANUTENÇÃO DE MÁQUINAS, EQUIPAMENTOS E VEICULOS NO SETOR SUCROENERGETICO  UM ESTUDO DE CASO"
+      },
+      {
+        "degree": "Specialization",
+        "course": "Administração com Ênfase em Informática",
+        "institution": "Centro Universitário Padre Albino",
+        "start": 1998,
+        "end": 1999,
+        "advisor": "-",
+        "title": "-"
+      },
+      {
+        "degree": "BSc",
+        "course": "TECNOLOGIA EM PROCESSAMENTO DE DADOS",
+        "institution": "FACULDADES INTEGRADAS RIOPRETENSE",
+        "start": 1993,
+        "end": 1995
+      }
+    ],
+    "areas": [
+      "Information Systems"
+    ],
+    "awards": []
+  },
+  "5858025881688783": {
+    "name": "Alessandro Santana Martins",
+    "updatedAt": "2026-07-29",
+    "summary": "Possui graduação em Licenciatura em Matematica pela Universidade Estadual Paulista Júlio de Mesquita Filho (2002), mestrado em Matemática pela Universidade Estadual Paulista Júlio de Mesquita Filho (2005) e doutorado em Engenharia Elétrica pela Universidade Federal de Uberlândia (2013). Atualmente é professor ensino básico tecnico tecnológico do Instituto Federal do Triângulo Mineiro. Tem experiência na área de Matemática, com ênfase em Análise Numérica, atuando principalmente nos seguintes temas: polinômios ortogonais, matrizes, sistemas lineares, interpretação eletrostática e classificador polinomial.",
+    "citationNames": [
+      "MARTINS, A. S.",
+      "SANTANA MARTINS, ALESSANDRO",
+      "MARTINS, ALESSANDRO SANTANA",
+      "MARTINS, A.S.",
+      "MARTINS, ALESSANDRO S.",
+      "MARTINS, ALESSANDRO",
+      "S. Martins, Alessandro"
+    ],
+    "education": [
+      {
+        "degree": "PhD",
+        "course": "Electric Engineering",
+        "institution": "Universidade Federal de Uberlândia",
+        "start": 2009,
+        "end": 2013,
+        "advisor": "Edna Lucia Flores",
+        "title": "Separação em Duas ou Mais Classes Utilizando o Classificador Polinomial"
+      },
+      {
+        "degree": "MSc",
+        "course": "Applied Mathematics",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "start": 2003,
+        "end": 2005,
+        "advisor": "Eliana Xavier Linhares de Andrade",
+        "title": "Interpretação eletrostática e zeros de polinômios"
+      },
+      {
+        "degree": "BSc",
+        "course": "Licenciatura em Matematica",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "start": 1999,
+        "end": 2002
+      }
+    ],
+    "areas": [
+      "Computability and Computational Models",
+      "Information Systems",
+      "Graphical Processing (Graphics)",
+      "Mathematics of the Computation",
+      "Numerical Analysis",
+      "Discrete and Combinatorial Mathematics"
+    ],
+    "awards": [
+      {
+        "year": 2018,
+        "title": "3º Lugar na apresentação de pôster",
+        "entity": "XIV WVC 2018 - Ilhéus-BA"
+      },
+      {
+        "year": 2010,
+        "title": "Professor Homenagiado",
+        "entity": "1ª Turma do Cruso Superior de Tecnologia em Processos Sucroalcooleiro"
+      },
+      {
+        "year": 2008,
+        "title": "Professor Homenagiado",
+        "entity": "1ª Turma de Administração"
+      }
+    ]
+  },
+  "6638563602602519": {
+    "name": "Luiz Fernando Segato dos Santos",
+    "updatedAt": "2025-03-20",
+    "orcid": "https://orcid.org/0009-0008-0851-4379",
+    "summary": "Tenho experiência na área de Desenvolvimento Desktop e Web, Segurança da Informação, Configuração de Servidores e Redes, Robótica Educacional, Análise e Projeto de Sistemas, Suporte a Sistemas e Demandas em Órgãos Públicos e Ministro aulas de Informática Básica em Cursos Técnicos de Nível Médio, além de conteúdos tecnológicos diversos simples e avançados da área de redes, que também são ministrados em Cursos de Graduação (IFMS - Campus Três Lagoas). Além disso também tenho experiência na coordenação de Cursos de Graduação.",
+    "citationNames": [
+      "SANTOS, L. F. S.",
+      "SANTOS, LUIZ FERNANDO SEGATO DOS",
+      "DOS SANTOS, LUIZ FERNANDO SEGATO"
+    ],
+    "education": [
+      {
+        "degree": "PhD",
+        "course": "Ciência da Computação",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "start": 2022,
+        "inProgress": true,
+        "advisor": "Leandro Alves Neves"
+      },
+      {
+        "degree": "MSc",
+        "course": "Computer Science",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "start": 2015,
+        "end": 2018,
+        "advisor": "Leandro Alves Neves",
+        "title": "Entropias Fuzzy e Multidimensionais para Quantificação de Imagens Histológicas Colorretais"
+      },
+      {
+        "degree": "BSc",
+        "course": "Pedagogia",
+        "institution": "Universidade Paulista",
+        "start": 2012,
+        "end": 2013
+      },
+      {
+        "degree": "Professional development",
+        "course": "Programa Especial Formação Pedagógica de Docentes",
+        "institution": "FATEC DE SÃO JOSÉ DO RIO PRETO",
+        "start": 2010,
+        "end": 2010,
+        "title": "Relatório de Estágio Supervisionado"
+      },
+      {
+        "degree": "Specialization",
+        "course": "MBA - Gestão da Segurança da Informação",
+        "institution": "Fundação Educacional de Fernandópolis",
+        "start": 2008,
+        "end": 2009,
+        "advisor": "Fabiano Augusto Miotto da Costa",
+        "title": "DHCP"
+      },
+      {
+        "degree": "BSc",
+        "course": "Sistemas de Informação",
+        "institution": "Fundação Educacional de Fernandópolis",
+        "start": 2004,
+        "end": 2007,
+        "advisor": "Marcelo Tadeu Boer",
+        "title": "Computação Quântica"
+      }
+    ],
+    "areas": [
+      "Redes de Computadores",
+      "Linguagens de Programação",
+      "Processamento Gráfico (Graphics)",
+      "Robótica, Mecatrônica e Automação"
+    ],
+    "awards": []
+  },
+  "6655431627472189": {
+    "name": "Gustavo Costa Miranda",
+    "updatedAt": "2026-05-19",
+    "citationNames": [
+      "MIRANDA, G. C."
+    ],
+    "education": [
+      {
+        "degree": "BSc",
+        "course": "Ciência da Computação",
+        "institution": "Universidade Federal de Uberlândia",
+        "start": 2023,
+        "inProgress": true
+      }
+    ],
+    "areas": [],
+    "awards": []
+  },
+  "6911813099802191": {
+    "name": "Matheus Thomé da Silva",
+    "updatedAt": "2026-02-10",
+    "summary": "Graduando em Bacharelado em Ciência da Computação pela Universidade Estadual Paulista ''Júlio de Mesquita Filho'' (UNESP), no Instituto de Biociências, Letras e Ciências Exatas (IBILCE). Possui formação técnica em Química pela Escola Técnica Estadual (Etec) Elias Nechar. Desenvolve estudos acadêmicos na área de Visão Computacional e Processamento de Imagens. Tem experiência na área de Ciência da Computação, com ênfase em Linguagens de Programação e Desenvolvimento de Software, atuando principalmente nos seguintes temas: Python, C, Java, JavaScript, MySQL e controle de versão.",
+    "citationNames": [
+      "SILVA, M. T."
+    ],
+    "education": [
+      {
+        "degree": "BSc",
+        "course": "Ciências da Computação",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "start": 2023,
+        "inProgress": true
+      }
+    ],
+    "areas": [],
+    "awards": []
+  },
+  "7133534737492297": {
+    "name": "Felipe Braga Alves da Silva",
+    "updatedAt": "2026-04-14",
+    "summary": "Aluno do primeiro semestre do curso de Matemática Aplicada a Negócios, da Faculdade de Filosofia, Ciências e Letras de Ribeirão Preto, da Universidade de São Paulo (USP-RP).",
+    "citationNames": [
+      "SILVA, F. B. A."
+    ],
+    "education": [
+      {
+        "degree": "BSc",
+        "course": "Matemática Aplicada A Negócios",
+        "institution": "Universidade de São Paulo",
+        "start": 2026,
+        "inProgress": true
+      },
+      {
+        "degree": "BSc",
+        "course": "Engenharia de Biossistemas",
+        "institution": "Universidade de São Paulo",
+        "start": 2025,
+        "end": 2026
+      },
+      {
+        "degree": "BSc",
+        "course": "Análise e Desenvolvimento de Sistemas",
+        "institution": "Centro Estadual de Educação Tecnológica Paula Souza",
+        "start": 2024,
+        "end": 2025
+      }
+    ],
+    "areas": [
+      "Applied Mathematics"
+    ],
+    "awards": [
+      {
+        "year": 2018,
+        "title": "Mérito Estadual na Olimpíada Brasileira de Robótica na modalidade teórica",
+        "entity": "Olímpiada Brasileira de Robótica"
+      },
+      {
+        "year": 2018,
+        "title": "Medalha de Bronze Nacional na modalidade téorica da Olimpíada Brasileira de Robótica",
+        "entity": "Olimpíada Brasileira de Robótica"
+      }
+    ]
+  },
+  "7291747873099876": {
+    "name": "Matheus Gomes Andreaça",
+    "updatedAt": "2026-06-02",
+    "summary": "Graduando em Ciência da Computação, com foco e pesquisa em Visão Computacional.",
+    "citationNames": [
+      "ANDREAÇA, M. G."
+    ],
+    "scholarship": "Iniciação Científica",
+    "education": [
+      {
+        "degree": "BSc",
+        "course": "Ciência da Computação",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "start": 2025,
+        "inProgress": true
+      }
+    ],
+    "areas": [
+      "Computer Science"
+    ],
+    "awards": []
+  },
+  "7718917049966895": {
+    "name": "Bianca Lançoni de Oliveira Garcia",
+    "updatedAt": "2026-03-18",
+    "orcid": "https://orcid.org/0009-0007-3758-7457",
+    "summary": "Possui graduação em Ciência da Computação pela Universidade Estadual Paulista Júlio de Mesquita Filho (2025). Tem experiência na área de Ciência da Computação, com ênfase em Inteligência Computacional, atuando principalmente nos seguintes temas: generative adversarial networks, diffusion models, vision transformers, explainable artificial intelligence e classificação de imagens médicas.",
+    "citationNames": [
+      "GARCIA, B. L. O.",
+      "GARCIA, BIANCA LANÇONI DE OLIVEIRA",
+      "GARCIA, BIANCA"
+    ],
+    "education": [
+      {
+        "degree": "PhD",
+        "course": "Ciência da Computação",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "start": 2026,
+        "inProgress": true,
+        "advisor": "Leandro Alves Neves"
+      },
+      {
+        "degree": "BSc",
+        "course": "Ciência da Computação",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "start": 2022,
+        "end": 2025,
+        "advisor": "Leandro Alves Neves",
+        "title": "GANs e diffusion models para o aumento artificial de datasets histológicos H&E"
+      }
+    ],
+    "areas": [
+      "Computer Science"
+    ],
+    "awards": []
+  },
+  "7862099925808472": {
+    "name": "Adriano Barbosa Silva",
+    "updatedAt": "2026-12-18",
+    "summary": "Possui graduação em Análise e Desenvolvimento de Sistemas pelo Instituto Federal de São Paulo (2015), mestrado em Ciência da Computação pela Universidade Federal de Uberlândia (2019) e doutorado em Ciência da Computação pela Universidade Federal de Uberlândia (2025). Tem experiência na área de Ciência da Computação, com ênfase em Sistemas de Computação, atuando principalmente nos seguintes temas: processamento de imagens, métodos computacionais aplicados a histologia, comitês de redes neurais artificiais, segmentação de estruturas microscópicas e sistemas para gerenciamento e controle de dados.",
+    "citationNames": [
+      "SILVA, A. B.",
+      "Silva, Adriano Barbosa",
+      "SILVA, ADRIANO B.",
+      "SILVA, ADRIANO"
+    ],
+    "education": [
+      {
+        "degree": "PhD",
+        "course": "Computer Science",
+        "institution": "Universidade Federal de Uberlândia",
+        "start": 2020,
+        "end": 2025,
+        "advisor": "Marcelo Zanchetta do Nascimento",
+        "title": "Comitês de Redes Neurais Convolucionais para a Segmentação de Núcleos em Imagens Histológicas de Displasias Epiteliais Orais"
+      },
+      {
+        "degree": "Postdoctoral research",
+        "institution": "Universidade Federal de Uberlândia",
+        "start": 2025,
+        "inProgress": true
+      },
+      {
+        "degree": "MSc",
+        "course": "Computer Science",
+        "institution": "Universidade Federal de Uberlândia",
+        "start": 2017,
+        "end": 2019,
+        "advisor": "Marcelo Zanchetta do Nascimento",
+        "title": "Métodos computacionais para análise de displasias orais em imagens histológicas"
+      },
+      {
+        "degree": "BSc",
+        "course": "Análise e Desenvolvimento de Sistemas",
+        "institution": "Instituto Federal de São Paulo",
+        "start": 2013,
+        "end": 2015
+      }
+    ],
+    "areas": [
+      "Computer Systems"
+    ],
+    "awards": []
+  },
+  "8221556036771096": {
+    "name": "Danilo César Pereira",
+    "updatedAt": "2026-09-13",
+    "summary": "Pesquisador e desenvolvedor focado em inovação tecnológica, Inteligência Artificial e soluções escaláveis para a administração pública e setor privado. Doutor em Ciência da Computação pela Universidade Federal de Uberlândia (UFU, 2026) , Mestre em Engenharia da Informação pela UFABC (2009) e Bacharel em Engenharia de Computação pela UNIFEV (2006). Atualmente é Professor da carreira de Ensino Básico, Técnico e Tecnológico (EBTT) no Instituto Federal de São Paulo (Campus Campinas) e Avaliador Institucional do INEP/MEC. Com um perfil multidisciplinar que une a pesquisa acadêmica à engenharia de software moderna, atua no ciclo completo de desenvolvimento de produtos digitais. Possui forte expertise na criação de aplicativos móveis multiplataforma (Flutter/Dart), automação de processos e web scraping (Python/Selenium), além de implantação e gestão de infraestrutura em nuvem (AWS). Na área de Pesquisa e Desenvolvimento (PD), concentra seus estudos em Machine Learning, Inteligência Artificial Explicável (XAI), Visão Computacional e Processamento de Imagens Médicas. Possui sólida experiência na concepção de plataformas tecnológicas de impacto, com destaque para o desenvolvimento de soluções voltadas à otimização de processos para servidores públicos federais e estratégias de growth marketing para retenção de usuários. Sua trajetória de excelência é chancelada por reconhecimentos internacionais, como o Best Paper Award no 26th Iberoamerican Congress on Pattern Recognition (CIARP 2023). Acumula extensa vivência nos setores público e privado, com atuações de destaque no IFMS , IFTM e SENAI-SP (como Analista de Segurança e Docente). É um profissional orientado a resultados que busca aplicar a ciência de dados, o desenvolvimento ágil e a segurança da informação para resolver problemas complexos e impulsionar a transformação digital em organizações de alto desempenho.",
+    "citationNames": [
+      "PEREIRA, D. C.",
+      "PEREIRA, DANILO CESAR",
+      "PEREIRA, DANILO CÉSAR",
+      "PEREIRA, DANILO C.",
+      "Pereira, Danilo"
+    ],
+    "education": [
+      {
+        "degree": "PhD",
+        "course": "Computer Science",
+        "institution": "Universidade Federal de Uberlândia",
+        "start": 2020,
+        "end": 2026,
+        "advisor": "Marcelo Zanchetta do Nascimento",
+        "title": "Classificação de Imagens Histológicas Utilizando Algoritmo Polinomial de Base Hermite e Regularizador"
+      },
+      {
+        "degree": "BSc",
+        "course": "Complementação Pedagógica - Matemática",
+        "institution": "Universidade Cruzeiro do Sul",
+        "start": 2017,
+        "end": 2018
+      },
+      {
+        "degree": "MSc",
+        "course": "Information Science",
+        "institution": "Universidade Federal do ABC",
+        "start": 2007,
+        "end": 2009,
+        "advisor": "Marcelo Zanchetta do Nascimento",
+        "title": "Técnica automática de detecção de nódulo mamário usando informações de multivisão"
+      },
+      {
+        "degree": "BSc",
+        "course": "Engenharia de Computação",
+        "institution": "Centro Universitário de Votuporanga",
+        "start": 2002,
+        "end": 2006,
+        "advisor": "Evanivaldo Castro Silva Junior",
+        "title": "Processamento de imagens mamográficas através de filtros de suavização no espaço de freqüência"
+      }
+    ],
+    "areas": [
+      "Computer Systems Architecture",
+      "Computing Methodology and Techniques",
+      "Computer Systems",
+      "Imagens Médicas",
+      "Mathematical Foundations of Computer Science",
+      "Information Systems"
+    ],
+    "awards": [
+      {
+        "year": 2023,
+        "title": "Best Paper Award - Detection of Covid-19 in Chest X-Ray Images Using Percolation Features and Hermite Polynomial Classification",
+        "entity": "26th Iberoamerican Congress on Pattern Recognition - CIARP 2023"
+      },
+      {
+        "year": 2014,
+        "title": "Professor Homenageado - Turma de Redes de Computadores",
+        "entity": "Faculdade Anhanguera de São Caetano do Sul"
+      },
+      {
+        "year": 2012,
+        "title": "Professor Paraninfo - Tuma de Sistemas de Informação",
+        "entity": "Faculdade de Mauá - SP"
+      },
+      {
+        "year": 2011,
+        "title": "Professor Homenageado de Turma de Sistema de Informação",
+        "entity": "FAMA - Faculdade de Mauá"
+      }
+    ]
+  },
+  "8835663863344182": {
+    "name": "Vicente Buzo Frias",
+    "updatedAt": "2026-05-27",
+    "summary": "Tem experiência na área de Ciência da Computação, com ênfase em Algoritmos Otimizados, Visão Computacional e Redes Neurais.",
+    "citationNames": [
+      "FRIAS, V. B."
+    ],
+    "scholarship": "Iniciação Científica",
+    "education": [
+      {
+        "degree": "BSc",
+        "course": "Ciência da Computação",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "start": 2025,
+        "inProgress": true
+      }
+    ],
+    "areas": [
+      "Computer Science",
+      "Visão Computacional"
+    ],
+    "awards": []
+  },
+  "9329811091261080": {
+    "name": "Thiago Leal Pozati",
+    "updatedAt": "2022-11-29",
+    "citationNames": [
+      "POZATI, T. L."
+    ],
+    "education": [
+      {
+        "degree": "BSc",
+        "course": "Ciências da Computação",
+        "institution": "Universidade Estadual Paulista Júlio de Mesquita Filho",
+        "start": 2017,
+        "end": 2021,
+        "advisor": "Adriano Mauro Cansian",
+        "title": "Classificação de Nomes de Domínio Utilizando Modelos de Representação de Linguagem"
+      }
+    ],
+    "areas": [
+      "Computer Science"
+    ],
+    "awards": []
+  },
+  "9929793565253378": {
+    "name": "Paulo Rogério de Faria",
+    "updatedAt": "2026-12-12",
+    "orcid": "https://orcid.org/0000-0003-2650-3960",
+    "summary": "Professor Titular na UFU. Atuou como professor e pesquisador no Instituto de Ciências Biomédicas da UFU de junho de 2008 a dezembro de 2023. Desde janeiro de 2024 é Professor e Pesquisador da Faculdade de Odontologia da UFU onde atua no ensino, pesquisa e extensão e como coordenador da Área de Patologia Bucal. Docente permanente nos Programas de Pós-graduação em Biologia Celular e Estrutural Aplicadas. Foi coordenador do Programa de Pós-graduação em Biologia Celular e Estrutural Aplicadas do ICBIM de 2010 a 2014 e membro de colegiado. Coordenador de projetos aprovados em Editais da FAPEMIG e CNPq. Graduado em Odontologia pela Universidade Federal de Uberlândia (2000), período em que foi bolsista de iniciação científica pelo CNPq. Mestre em Estomatopatologia pela Faculdade de Odontologia da UNICAMP (2002) sob orientação do Prof. Dr. Pablo Agustin Vargas, e doutor em Patologia pela Universidade Federal do Triângulo Mineiro (2006) sob orientação do Prof. Dr. Adriano Mota Loyola. Tem Pós-doutorado em Oncologia Experimental pela Faculdade de Medicina da USP, com bolsa PDJ-CNPq e supervisão do Prof. Dr. Roger Chammas, e pela The University of Michigan, School of Dentistry, com bolsa PDE-CNPq sob supervisão do Prof. Dr. Jacques E Nör. Tem experiência na área de patologia geral e bucal com ênfase em tumores de cabeça e pescoço em especial tumores malignos de glândula salivar, de cavidade bucal, diagnóstico histopatológico de lesões que acometem o complexo crânio-maxilo-facial, processo de imagem e uso de inteligência artificial para fins de diagnóstico de lesões de boca e carcinogênese bucal em modelos de animais. E-mail: paulo.faria@ufu.br",
+    "citationNames": [
+      "FARIA, P.R.",
+      "Faria, Paulo Rogerio",
+      "De Faria, Paulo Rogério",
+      "Faria, P R",
+      "Faria, P. R.",
+      "FARIA, P",
+      "De Faria, P.R.",
+      "P. R. Faria",
+      "FARIA, P.",
+      "FARIA, PAULO R.",
+      "de Faria, P.R.",
+      "de Faria, PR",
+      "Faria, PR",
+      "Faria, P.R.",
+      "de Faria, Paulo R",
+      "FARIA, PAULO ROGÉRIO",
+      "DE FARIA, PAULO R.",
+      "DE FARIA, PAULO",
+      "DE FARIA, PAULO ROGERIO",
+      "FARIA, PAULO R. DE",
+      "R. de Faria, Paulo",
+      "Faria, Paulo Rogério",
+      "FARIA, PAULO ROGÉRIO DE",
+      "Paulo R. de Fariall",
+      "DE FARIALL, PAULO R."
+    ],
+    "scholarship": "Produtividade em Pesquisa",
+    "education": [
+      {
+        "degree": "Postdoctoral research",
+        "institution": "The University of Michigan",
+        "start": 2015,
+        "end": 2016
+      },
+      {
+        "degree": "Postdoctoral research",
+        "institution": "Universidade de São Paulo",
+        "start": 2007,
+        "end": 2008
+      },
+      {
+        "degree": "PhD",
+        "course": "Pathological Anatomy and Clinical Pathology",
+        "institution": "Universidade Federal do Triângulo Mineiro",
+        "start": 2002,
+        "end": 2006,
+        "advisor": "Prof Dr. Adriano Mota Loyola",
+        "title": "Carcinogênese bucal induzida pelo 4NQO em língua de camundongos knock-out para o gene da galectina-3"
+      },
+      {
+        "degree": "MSc",
+        "course": "Odontology",
+        "institution": "Universidade Estadual de Campinas",
+        "start": 2000,
+        "end": 2002,
+        "advisor": "Prof Dr. Pablo Agustin Vargas",
+        "title": "Estudo histopatologico da língua de 92 pacientes aidéticos autopsiados."
+      },
+      {
+        "degree": "BSc",
+        "course": "Odontology",
+        "institution": "Universidade Federal de Uberlândia",
+        "start": 1996,
+        "end": 2000,
+        "advisor": "Prof. Dr. Adriano Mota Loyola",
+        "title": "Estudo clínico-patológico dos fatores de atraso de carcinomas epidermóides diagnosticados e tratados em Uberlânida entre 1978 a 1999"
+      }
+    ],
+    "areas": [
+      "Patologia Bucal",
+      "Patologia Geral",
+      "Estomatologia",
+      "Semiologia",
+      "Histology"
+    ],
+    "awards": [
+      {
+        "year": 2025,
+        "title": "2º LUGAR AO TRABALHO INTITULADO EXPRESSÃO IMUNO-HISTOQUÍMICA DA HDAC2 NA CARCINOGÊNESE DO CARCINOMA DE CÉLULAS ESCAMOSAS ORAL INDUZIDA POR 4NQO E ETANOL EM MODELO MURINO",
+        "entity": "XX Jornada Odontológica da UNITRI"
+      },
+      {
+        "year": 2025,
+        "title": "Honorable Mention to the study Lightweight Hybrid Ensemble for Ameloblastoma and Ameloblastic Carcinoma Classification",
+        "entity": "Conference on Graphics, Patterns and Images (SIBGRAPI)"
+      },
+      {
+        "year": 2024,
+        "title": "1 Lugar Apresentação de Trabalho na Categoria Pós-Graduação",
+        "entity": "XXVII JORNADA ODONTOLÓGICA DA UNIVERSIDADE DE BRASÍLIA."
+      },
+      {
+        "year": 2024,
+        "title": "PRIMEIRO LUGAR pelo trabalho intitulado \"Prevalência dos tumores odontogênicos em pacientes pediátricos: experiência de 45 anos do Laboratório de Patologia Bucal da Universidade Federal de Uberlândia\"",
+        "entity": "46 Jornada Odontológica de Ribeirão Preto"
+      },
+      {
+        "year": 2020,
+        "title": "3 Lugar na Categoria Básica: Pós-graduação",
+        "entity": "44 Congresso Universitário Brasileiro de Odontologia"
+      },
+      {
+        "year": 2017,
+        "title": "Melhor Trabalho ao Artigo \"Avaliação de Atributos de Textura de Núcleos Neoplásicos para Classificação de Imagens Histológicas de Linfoma\"",
+        "entity": "Sociedade Brasileira de Computação"
+      },
+      {
+        "year": 2015,
+        "title": "VI Prêmio 2015 Octávio Frias de Oliveira, Modalidade Inovação Tecnológica em Oncologia",
+        "entity": "Instituto do Câncer do Estado de São Paulo"
+      },
+      {
+        "year": 2015,
+        "title": "First Place in the V International Symposium on Translational Oncology of the Barretos Cancer Hospital",
+        "entity": "Barretos Cancer Hospital"
+      },
+      {
+        "year": 2007,
+        "title": "Menção honrosa pelo trabalho Descompressão de extenso queratocisto odontogênico mandidibular: controle de 5 anos",
+        "entity": "Sociedade Brasileira de Estomatologia"
+      },
+      {
+        "year": 2007,
+        "title": "Menção Honrosa",
+        "entity": "Sociedade Brasileira de Genética"
+      },
+      {
+        "year": 2006,
+        "title": "Prêmio Ivan Miguel Costa pelo trabalho SINDROME DE GORLIN-GOLTZ: RELATO DE CASO CLINICO",
+        "entity": "29° Jornada Odontológica da Universidade Federal de Uberlândia"
+      },
+      {
+        "year": 2006,
+        "title": "1° Lugar no Prêmio ANTONIO FERNANDO TOMMASI na categoria Caso Clínico com título MANIFESTAÇÃO DA OSTEODISTROFIA RENAL NOS OSSOS FACIAIS",
+        "entity": "Sociedade Brasileira de Estomatologia"
+      },
+      {
+        "year": 2005,
+        "title": "Membro fundador da LIGA ACADEMICA DE DIAGNÓSTICO E PATOLOGIA BUCAL",
+        "entity": "Faculdade de Odontologia da Universidade Federal de Uberlândia."
+      },
+      {
+        "year": 2003,
+        "title": "1° lugar na Categoria Painel de Pesquisa intitulado EXPRESSÃO DE P53 EM NEOPLASIAS EPITELIAIS DE GLÂNDULA SALIVAR METASTATIZANTES E METASTÁTICAS.",
+        "entity": "Sociedade Brasileira de Estomatologia"
+      },
+      {
+        "year": 2001,
+        "title": "2° lugar na categoria painel do trabalho AMILOIDOSE BUCAL ASSOCIADO AO MIELOMA MÚLTIPLO: RELATO DE CASO CLÍNICO na VIII Jornada Odontológica de Piracicaba, 2001.",
+        "entity": "UNICAMP"
+      }
+    ]
+  }
+}

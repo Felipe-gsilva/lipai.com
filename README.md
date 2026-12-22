@@ -11,17 +11,17 @@ Built as a static, responsive Single Page Application (SPA) with **React 19**, *
 ```text
 src/
 ├── components/
-│   ├── atoms/          # Badge, Button, Icon, Logo, ScrollReveal
+│   ├── atoms/          # Badge, Button, Icon, Logo, MemberAvatar, ScrollReveal
 │   ├── molecules/      # MissionCard, Pagination, PublicationItem, TeamCard, TeamPrismCluster, UpdateCard
 │   ├── organisms/      # Sidebar, HeroSection, MissionSection, UpdatesSection, RecentPublicationsSection,
 │   │                   # UniversitiesBar, FunderBar, Footer
 │   ├── templates/      # PageLayout (unified header, integrated bottom-border sub-tabs, optional textured canvas)
-│   └── pages/          # HomePage, AboutPage, PeoplePage, PublicationsPage, ProjectsPage,
+│   └── pages/          # HomePage, AboutPage, PeoplePage, PersonPage, PublicationsPage, ProjectsPage,
 │                       # TeachingPage, MediaPage, ContactPage
 └── data/               # Modular static data stores re-exported through database.ts
     ├── database.ts
     ├── labInfo.ts, mission.ts, updates.ts
-    ├── team.ts, researchLines.ts, activeProjects.ts, repository.ts
+    ├── team.ts, people.ts (slugs, portrait fallback, cross-references), researchLines.ts, activeProjects.ts, repository.ts
     ├── publications.ts, courses.ts, news.ts, awards.ts, openings.ts
     └── universities.ts, funders.ts
 ```
@@ -31,11 +31,12 @@ src/
   * `Button.tsx`: Flat solid and `1px`-bordered action buttons (`primary`, `secondary`, `tertiary`, `accent`, `outline`, `ghost`).
   * `Icon.tsx`: Custom inline SVG icon library (`lucide`-style stroke paths).
   * `Logo.tsx`: LIPAI mark (`/lipai_01_preto 1.svg` with `dark:invert`, or `/lipai_01_cor.png`).
+  * `MemberAvatar.tsx`: Member portrait with a runtime fallback chain built from the profiles each member provides — explicit `imageUrl` → Lattes CV photo → GitHub avatar → Google Scholar photo → typographic monogram (ORCID and LinkedIn expose no hot-linkable photo). Sources are tried in order and skipped on load error.
   * `ScrollReveal.tsx`: Lightweight `IntersectionObserver` reveal (`duration-300`, `prefers-reduced-motion` aware).
 * **Molecules (`src/components/molecules/`)**:
   * `MissionCard.tsx`: Flat `1px`-bordered mission pillars.
   * `PublicationItem.tsx`: Compact editorial citation row with direct link, resource tags (GitHub/Zenodo), award metrics, and one-click **BibTeX** copy.
-  * `TeamCard.tsx`: Left-aligned member card with `4:3` portrait (or compact typographic monogram strip when no photo is present), clickable institutional affiliation (`institutionUrl`), and academic links (GitHub, LinkedIn, Lattes, Google Scholar, Email).
+  * `TeamCard.tsx`: Left-aligned member card with a compact header portrait (or typographic monogram when no photo resolves), a link to the member profile, clickable institutional affiliation (`institutionUrl`), and academic links (GitHub, LinkedIn, Lattes, Google Scholar, Email).
   * `TeamPrismCluster.tsx`: Overlapping circular member avatars/monograms in the Hero with hover tooltips.
   * `UpdateCard.tsx`: Direct-linked news/highlight showcase cards.
   * `Pagination.tsx`: Flat square page controls.
@@ -56,6 +57,7 @@ Client-side routing uses `<HashRouter>` in `src/main.tsx` for static hosting com
 * **Home**: `/` (`HeroSection` → `MissionSection` → `UpdatesSection` → `RecentPublicationsSection`)
 * **About**: `/about`
 * **People**: `/people/professors`, `/people/students` (grouped by `PhD Students`, `MSc Students`, `Undergraduate Students`), `/people/partnerships`
+* **Person profile**: `/people/:section/:slug` (e.g. `/people/professors/leandro-alves-neves`) — portrait, contact links, extended description (`about`, falling back to `bio`), research interests (`interests`), and the projects and publications automatically matched to the member. The slug is derived from the member's name.
 * **Publications**: `/publications`, `/publications/journals`, `/publications/conferences`, `/publications/talks` (supports URL query params `?q=`, `?year=`, `?type=`, `?code=1`, `?page=`)
 * **Projects**: `/projects`, `/projects/repository` (Code & Datasets), `/projects/lines`
 * **Teaching**: `/teaching` (courses with Google Drive slides and Eduplay video links)
@@ -106,6 +108,7 @@ The `scripts/` directory contains Node.js utilities used to scrape and synchroni
 
 * `scrape.mjs`, `scrapeRepos.mjs` — Puppeteer-based scrapers for site content and repositories.
 * `parseTeam.mjs`, `parsePublications.mjs`, `appendTeam.mjs` — Parsers for team and publication entries.
+* `syncLattes.mjs` (`npm run sync:lattes`) — Pulls each member's public Lattes CV (summary, ORCID, education, research areas, awards, citation names) into `src/data/lattes.generated.json`, which the profile page merges with `team.ts`. Run it after adding a member or changing a Lattes link; it also flags links that point to another person's CV. It runs at maintenance time because the CNPq API sends no CORS headers (the browser cannot call it).
 * `updateAwards.mjs`, `updateCourses.mjs`, `updateDb.mjs`, `updatePubs.mjs` — Incremental data store updaters.
 
 ---

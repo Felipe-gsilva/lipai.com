@@ -1,43 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { teamData, type TeamMember } from '../../data/database';
-
-const FALLBACK_AVATARS = [
-  '/icons/ex1.png',
-  '/icons/ex2.png',
-  '/icons/ex3.png',
-  '/icons/ex4.png',
-  '/icons/ex5.png',
-  '/icons/ex6.png',
-];
-
-const getMemberRoute = (member: TeamMember): string => {
-  switch (member.category) {
-    case 'Leadership':
-      return '/people/professors';
-    case 'Collaborators':
-      return '/people/partnerships';
-    default:
-      return '/people/students';
-  }
-};
+import { MemberAvatar } from '../atoms/MemberAvatar';
+import { getInitials, getMemberPath } from '../../data/people';
 
 interface AvatarCircleProps {
   member: TeamMember;
-  index: number;
   align?: 'left' | 'center' | 'right';
 }
 
 const AvatarCircle: React.FC<AvatarCircleProps> = ({
   member,
-  index,
   align = 'center',
 }) => {
-  const src =
-    member.imageUrl && member.imageUrl.trim().length > 0
-      ? member.imageUrl
-      : FALLBACK_AVATARS[index % FALLBACK_AVATARS.length];
-
   const tooltipAlignClass =
     align === 'left'
       ? 'left-0'
@@ -47,7 +22,7 @@ const AvatarCircle: React.FC<AvatarCircleProps> = ({
 
   return (
     <Link
-      to={getMemberRoute(member)}
+      to={getMemberPath(member)}
       aria-label={`${member.name} — ${member.role}`}
       className="group relative inline-flex items-center justify-center rounded-full focus:outline-none z-10 hover:z-40 focus-visible:z-40"
     >
@@ -70,11 +45,14 @@ const AvatarCircle: React.FC<AvatarCircleProps> = ({
 
       {/* Overlapping circular portrait */}
       <span className="relative block w-9 h-9 xl:w-10 xl:h-10 2xl:w-11 2xl:h-11 rounded-full overflow-hidden ring-2 ring-bg-light dark:ring-bg-dark bg-surface-light dark:bg-card-dark shadow-sm transition-transform duration-150 ease-out group-hover:scale-120 group-hover:-translate-y-0.5 group-hover:ring-primary dark:group-hover:ring-primary-bright group-focus-visible:scale-120">
-        <img
-          src={src}
-          alt={member.name}
-          className="w-full h-full object-cover"
-          loading="lazy"
+        <MemberAvatar
+          member={member}
+          className="w-full h-full object-cover object-top"
+          fallback={
+            <span className="w-full h-full flex items-center justify-center font-mono font-semibold text-[11px] tracking-wide text-zinc-600 dark:text-zinc-300 select-none">
+              {getInitials(member.name)}
+            </span>
+          }
         />
       </span>
     </Link>
@@ -102,7 +80,6 @@ export const TeamPrismCluster: React.FC = () => {
           <AvatarCircle
             key={member.id}
             member={member}
-            index={idx}
             align={idx < 2 ? 'left' : idx >= members.length - 3 ? 'right' : 'center'}
           />
         ))}
@@ -115,7 +92,6 @@ export const TeamPrismCluster: React.FC = () => {
             <AvatarCircle
               key={member.id}
               member={member}
-              index={idx}
               align={idx < 2 ? 'left' : idx >= topRow.length - 2 ? 'right' : 'center'}
             />
           ))}
@@ -125,7 +101,6 @@ export const TeamPrismCluster: React.FC = () => {
             <AvatarCircle
               key={member.id}
               member={member}
-              index={topRowCount + idx}
               align={idx < 2 ? 'left' : idx >= bottomRow.length - 2 ? 'right' : 'center'}
             />
           ))}
@@ -134,8 +109,8 @@ export const TeamPrismCluster: React.FC = () => {
 
       {/* Mobile (< md): compact single-row sample of avatars */}
       <div className="flex md:hidden flex-wrap items-center -space-x-1.5 gap-y-1 py-0.5">
-        {members.slice(0, 8).map((member, idx) => (
-          <AvatarCircle key={member.id} member={member} index={idx} align="center" />
+        {members.slice(0, 8).map((member) => (
+          <AvatarCircle key={member.id} member={member} align="center" />
         ))}
       </div>
 

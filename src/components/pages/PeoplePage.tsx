@@ -23,7 +23,7 @@ const MemberGrid: React.FC<{ title?: string; members: TeamMember[] }> = ({ title
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
         {members.map((member) => (
-          <TeamCard key={member.id} {...member} />
+          <TeamCard key={member.id} member={member} />
         ))}
       </div>
     </div>

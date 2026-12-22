@@ -13,6 +13,8 @@ export interface PageLayoutProps {
   desc: string;
   subTabs?: SubTab[];
   textured?: boolean;
+  /** Optional content rendered above the title (e.g. a breadcrumb). */
+  eyebrow?: React.ReactNode;
 }
 
 export const PageLayout: React.FC<PageLayoutProps> = ({
@@ -21,6 +23,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   desc,
   subTabs,
   textured = false,
+  eyebrow,
 }) => {
   const hasSubTabs = Boolean(subTabs && subTabs.length > 0);
 
@@ -32,6 +35,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
         <div
           className={`max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8 lg:pt-10 ${hasSubTabs ? 'pb-0' : 'pb-6 sm:pb-7 lg:pb-8'} text-left`}
         >
+          {eyebrow && <div className="mb-3">{eyebrow}</div>}
           <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-semibold text-zinc-950 dark:text-zinc-50 mb-1.5 tracking-tight">
             {title}
           </h1>
